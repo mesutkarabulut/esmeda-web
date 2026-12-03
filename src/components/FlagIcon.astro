@@ -1,0 +1,66 @@
+---
+interface Props {
+  code: string;
+  class?: string;
+}
+
+const { code, class: className = 'h-3.5 w-5 rounded-[3px] shrink-0 overflow-hidden ring-1 ring-black/10' } = Astro.props;
+const normalized = code.toLowerCase();
+---
+
+<span class={`inline-flex items-center justify-center ${className}`} aria-hidden="true">
+  {normalized === 'tr' && (
+    <svg viewBox="0 0 24 16" class="h-full w-full">
+      <rect width="24" height="16" fill="#E30A17" />
+      <circle cx="9.6" cy="8" r="4" fill="#FFFFFF" />
+      <circle cx="10.7" cy="8" r="3.2" fill="#E30A17" />
+      <polygon points="14.2,8 16.1,7.4 15,9 15,7 16.1,8.6" fill="#FFFFFF" />
+    </svg>
+  )}
+  {normalized === 'de' && (
+    <svg viewBox="0 0 24 16" class="h-full w-full">
+      <rect width="24" height="5.33" y="0" fill="#111827" />
+      <rect width="24" height="5.34" y="5.33" fill="#DC2626" />
+      <rect width="24" height="5.33" y="10.67" fill="#FACC15" />
+    </svg>
+  )}
+  {normalized === 'en' && (
+    <svg viewBox="0 0 24 16" class="h-full w-full">
+      <rect width="24" height="16" fill="#012169" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4" />
+      <path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="5" />
+      <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="3" />
+    </svg>
+  )}
+  {normalized === 'fr' && (
+    <svg viewBox="0 0 24 16" class="h-full w-full">
+      <rect width="8" height="16" x="0" fill="#002395" />
+      <rect width="8" height="16" x="8" fill="#FFFFFF" />
+      <rect width="8" height="16" x="16" fill="#ED2939" />
+    </svg>
+  )}
+  {normalized === 'it' && (
+    <svg viewBox="0 0 24 16" class="h-full w-full">
+      <rect width="8" height="16" x="0" fill="#009246" />
+      <rect width="8" height="16" x="8" fill="#FFFFFF" />
+      <rect width="8" height="16" x="16" fill="#CE2B37" />
+    </svg>
+  )}
+  {normalized === 'es' && (
+    <svg viewBox="0 0 24 16" class="h-full w-full">
+      <rect width="24" height="4" y="0" fill="#AA151B" />
+      <rect width="24" height="8" y="4" fill="#F1BF00" />
+      <rect width="24" height="4" y="12" fill="#AA151B" />
+      <rect x="5.5" y="6" width="2.4" height="4" rx="0.6" fill="#AA151B" />
+    </svg>
+  )}
+  {normalized === 'pt' && (
+    <svg viewBox="0 0 24 16" class="h-full w-full">
+      <rect width="9.5" height="16" x="0" fill="#046A38" />
+      <rect width="14.5" height="16" x="9.5" fill="#DA291C" />
+      <circle cx="9.5" cy="8" r="3" fill="#FFCD00" />
+      <rect x="8.3" y="6.8" width="2.4" height="2.4" rx="0.4" fill="#FFFFFF" />
+    </svg>
+  )}
+</span>

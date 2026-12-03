@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/sections/Navbar.astro';
+import Hero from '../../components/sections/Hero.astro';
+import PromoVideo from '../../components/sections/PromoVideo.astro';
+import WorkflowChapters from '../../components/sections/WorkflowChapters.astro';
+import ModulesAndPrivacy from '../../components/sections/ModulesAndPrivacy.astro';
+import Pricing from '../../components/sections/Pricing.astro';
+import DownloadAndFaq from '../../components/sections/DownloadAndFaq.astro';
+import Footer from '../../components/sections/Footer.astro';
+import { SUPPORTED_LANGUAGES } from '../../i18n/languages';
+import { getTranslations } from '../../i18n';
+import { getLatestRelease } from '../../lib/releases';
+
+export function getStaticPaths() {
+  return SUPPORTED_LANGUAGES.map((item) => ({
+    params: { lang: item.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const t = getTranslations(lang);
+const release = await getLatestRelease();
+---
+
+<BaseLayout lang={lang} t={t}>
+  <Navbar lang={lang} t={t} />
+  <main id="top">
+    <Hero t={t} windowsUrl={release.windowsUrl} />
+    <PromoVideo lang={lang} t={t} />
+    <WorkflowChapters t={t} />
+    <ModulesAndPrivacy t={t} />
+    <Pricing t={t} />
+    <DownloadAndFaq t={t} windowsUrl={release.windowsUrl} />
+  </main>
+  <Footer lang={lang} t={t} />
+</BaseLayout>

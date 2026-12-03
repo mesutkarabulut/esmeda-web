@@ -1,0 +1,108 @@
+---
+import { getImage, Image } from 'astro:assets';
+import financeLight from '../../assets/esmeda/05_Finance.png';
+import healthTheme from '../../assets/esmeda/themes/Theme_Alpine_Sage_Light_Health.png';
+import taxLight from '../../assets/esmeda/07b_Tax_Saeule3a.png';
+import contractsTheme from '../../assets/esmeda/themes/Theme_Dusty_Rose_Light_Contracts.png';
+import aiLight from '../../assets/esmeda/09_AI_Assistant.png';
+import settingsLight from '../../assets/esmeda/10_Settings_General.png';
+import EsmedaModuleGrid, { type ModuleCardItem } from '../react-bits/EsmedaModuleGrid';
+import type { TranslationDictionary } from '../../i18n';
+
+interface Props {
+  t: TranslationDictionary;
+}
+
+const { t } = Astro.props;
+
+const rawImages = {
+  finance: financeLight,
+  health: healthTheme,
+  tax: taxLight,
+  contracts: contractsTheme,
+  ai: aiLight,
+} as const;
+
+const cards: ModuleCardItem[] = await Promise.all(
+  t.modules.items.map(async (item, idx) => {
+    const key = (item.imageKey in rawImages ? item.imageKey : 'finance') as keyof typeof rawImages;
+    const optimized = await getImage({ src: rawImages[key], width: idx < 2 ? 1200 : 880, format: 'webp' });
+    return {
+      tag: item.tag,
+      title: item.title,
+      body: item.body,
+      imageSrc: optimized.src,
+      imageAlt: item.title,
+    };
+  })
+);
+
+const providers = ['Google Gemini', 'OpenAI', 'Anthropic Claude', 'Groq', 'DeepSeek', 'Local Ollama'];
+---
+
+<section id="modules" class="scroll-mt-[72px] border-t border-[#e2e8f0] bg-[#f4f7fa] py-20 text-[#0f172a] lg:py-24" aria-labelledby="modules-heading">
+  <div class="site-wrap">
+    <div class="max-w-2xl">
+      <h2 id="modules-heading" class="text-[30px] font-medium leading-[1.12] tracking-[-0.025em] text-[#0f172a] sm:text-[40px]">
+        {t.modules.heading}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-[#5a6b82] sm:text-lg">
+        {t.modules.subheading}
+      </p>
+    </div>
+
+    <div class="mt-12">
+      <EsmedaModuleGrid client:visible items={cards} />
+    </div>
+  </div>
+</section>
+
+<section class="bg-[#060913] py-20 text-white swiss-grid-dark lg:py-24" aria-labelledby="privacy-heading">
+  <div class="site-wrap">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <h2 id="privacy-heading" class="text-[30px] font-medium leading-[1.12] tracking-[-0.025em] text-white sm:text-[38px]">
+          {t.modules.privacyHeading}
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-[#94a3b8] sm:text-lg">
+          {t.modules.privacyBody}
+        </p>
+
+        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {
+            t.modules.privacyPoints.map((pt) => (
+              <div class="rounded-xl border border-white/10 bg-[#0b1120] p-4">
+                <h3 class="text-[15px] font-semibold text-white">{pt.title}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-[#94a3b8]">{pt.body}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-7">
+          <p class="font-mono text-xs uppercase tracking-wider text-[#94a3b8]">{t.modules.providersLabel}</p>
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            {
+              providers.map((provider) => (
+                <span class="rounded-md border border-white/15 bg-white/5 px-3 py-1 font-mono text-[12px] font-medium text-[#e2e8f0]">
+                  {provider}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl">
+          <Image
+            src={settingsLight}
+            alt="Esmeda settings, 7 built-in languages and local controls"
+            width={1280}
+            class="aspect-video w-full object-contain"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

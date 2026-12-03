@@ -1,0 +1,90 @@
+---
+import CountUp from '../react-bits/CountUp';
+import type { TranslationDictionary } from '../../i18n';
+
+interface Props {
+  t: TranslationDictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="pricing" class="scroll-mt-[72px] bg-white py-20 text-[#0f172a] lg:py-28" aria-labelledby="pricing-heading">
+  <div class="site-wrap">
+    <div class="max-w-2xl">
+      <h2 id="pricing-heading" class="text-[30px] font-medium leading-[1.12] tracking-[-0.025em] text-[#0f172a] sm:text-[40px]">
+        {t.pricing.heading}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-[#5a6b82] sm:text-lg">
+        {t.pricing.subheading}
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div class="rounded-2xl border border-[#e2e8f0] bg-[#f4f7fa] p-6 sm:p-8">
+        <span class="inline-block rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1 font-mono text-[12px] font-medium text-[#334155]">
+          {t.pricing.trial.badge}
+        </span>
+        <h3 class="mt-4 text-2xl font-medium tracking-tight text-[#0f172a]">{t.pricing.trial.title}</h3>
+
+        <div class="mt-5 flex items-baseline gap-2">
+          <span class="font-mono text-4xl font-semibold tracking-tight text-[#0f172a] tabular-nums sm:text-5xl">
+            {t.pricing.trial.price}
+          </span>
+          <span class="font-mono text-lg font-medium text-[#334155]">{t.pricing.trial.currency}</span>
+          <span class="text-base text-[#5a6b82]">/ {t.pricing.trial.period}</span>
+        </div>
+
+        <p class="mt-4 text-base leading-relaxed text-[#5a6b82]">{t.pricing.trial.summary}</p>
+
+        <ul class="mt-6 space-y-3 border-t border-[#e2e8f0] pt-6 p-0 list-none">
+          {
+            t.pricing.trial.points.map((point) => (
+              <li class="flex items-start gap-2.5 text-base text-[#334155]">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10b981]" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border-2 border-[#2563eb] bg-[#060913] p-6 text-[#f8fafc] sm:p-8">
+        <span class="inline-block rounded-md bg-[#2563eb]/20 px-2.5 py-1 font-mono text-[12px] font-medium text-[#38bdf8]">
+          {t.pricing.annual.badge}
+        </span>
+        <h3 class="mt-4 text-2xl font-medium tracking-tight text-white">{t.pricing.annual.title}</h3>
+
+        <div class="mt-5 flex items-baseline gap-2">
+          <span class="font-mono text-4xl font-semibold tracking-tight text-white tabular-nums sm:text-5xl">
+            <CountUp
+              client:visible
+              from={98.8}
+              to={118.8}
+              decimals={2}
+              duration={1.1}
+              mode="roll"
+              easing="easeOut"
+            />
+          </span>
+          <span class="font-mono text-lg font-medium text-[#38bdf8]">{t.pricing.annual.currency}</span>
+          <span class="text-base text-[#94a3b8]">/ {t.pricing.annual.period}</span>
+        </div>
+
+        <p class="mt-2 font-mono text-sm text-[#38bdf8]">{t.pricing.annual.monthlyNote}</p>
+        <p class="mt-3 text-base leading-relaxed text-[#cbd5e1]">{t.pricing.annual.summary}</p>
+
+        <ul class="mt-6 space-y-3 border-t border-white/10 pt-6 p-0 list-none">
+          {
+            t.pricing.annual.points.map((point) => (
+              <li class="flex items-start gap-2.5 text-base text-[#e2e8f0]">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#38bdf8]" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

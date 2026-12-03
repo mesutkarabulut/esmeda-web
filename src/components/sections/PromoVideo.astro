@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import logoBanner from '../../assets/esmeda/00_Esmeda_Logo.png';
+import { PROMO_VIDEOS } from '../../config/videos';
+import type { TranslationDictionary } from '../../i18n';
+
+interface Props {
+  lang: string;
+  t: TranslationDictionary;
+}
+
+const { lang, t } = Astro.props;
+const videoEntry = PROMO_VIDEOS[lang] ?? { youtubeId: null, localSrc: null, produced: false };
+const hasYoutube = Boolean(videoEntry.youtubeId);
+const hasLocal = !hasYoutube && Boolean(videoEntry.localSrc);
+---
+
+<section id="video" class="border-t border-white/10 bg-[#0a0f1e] py-16 text-[#f8fafc] lg:py-20" aria-labelledby="video-heading">
+  <div class="site-wrap">
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-5">
+        <h2 id="video-heading" class="text-[28px] font-medium leading-[1.12] tracking-[-0.025em] text-white sm:text-[36px]">
+          {t.video.heading}
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-[#cbd5e1]">
+          {t.video.subheading}
+        </p>
+        <p class="mt-4 text-sm text-[#94a3b8]">{t.video.readyNote}</p>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="mx-auto max-w-[660px]">
+          {
+            hasYoutube ? (
+              <div
+                class="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-[#060913] shadow-2xl"
+                data-yt-facade
+                data-yt-id={videoEntry.youtubeId}
+              >
+                <Image
+                  src={logoBanner}
+                  alt="Esmeda promo video preview"
+                  width={1280}
+                  class="h-full w-full object-cover opacity-85"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-[#060913]/90 via-[#060913]/35 to-transparent"
+                  aria-hidden="true"
+                />
+                <button
+                  type="button"
+                  class="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white focus-visible:outline-offset-[-4px]"
+                  aria-label={t.video.watchLabel}
+                  data-yt-play
+                >
+                  <span class="flex h-16 w-16 items-center justify-center rounded-full border border-white/25 bg-[#2563eb] shadow-2xl transition-transform duration-150 group-hover:scale-105">
+                    <svg class="ml-1 h-7 w-7 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  <span class="rounded-full border border-white/15 bg-[#060913]/80 px-3.5 py-1 text-xs font-medium text-white">
+                    {t.video.watchLabel}
+                  </span>
+                </button>
+              </div>
+            ) : hasLocal ? (
+              <div class="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-[#060913] shadow-2xl" data-local-player>
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster={logoBanner.src}
+                  class="h-full w-full bg-[#060913] object-cover"
+                  data-local-video
+                >
+                  <source src={videoEntry.localSrc!} type="video/mp4" />
+                </video>
+                <button
+                  type="button"
+                  class="group absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#060913]/45 text-white transition-opacity duration-200 hover:bg-[#060913]/30"
+                  aria-label={t.video.watchLabel}
+                  data-local-play
+                >
+                  <span class="flex h-16 w-16 items-center justify-center rounded-full border border-[#38bdf8]/40 bg-[#2563eb] shadow-[0_0_32px_rgba(37,99,235,0.65)] transition-transform duration-150 group-hover:scale-105">
+                    <svg class="ml-1 h-7 w-7 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  <span class="rounded-full border border-white/20 bg-[#060913]/85 px-3.5 py-1 text-xs font-medium text-white">
+                    {t.video.watchLabel}
+                  </span>
+                </button>
+              </div>
+            ) : (
+              <div class="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-[#060913]">
+                <Image
+                  src={logoBanner}
+                  alt="Esmeda Document and Finance OS"
+                  width={1280}
+                  class="h-full w-full object-cover opacity-45"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-[#060913] via-[#060913]/75 to-[#060913]/40"
+                  aria-hidden="true"
+                />
+                <div class="absolute inset-0 flex flex-col items-start justify-end p-6 sm:p-8">
+                  <span class="inline-flex items-center gap-2 rounded-full border border-[#38bdf8]/40 bg-[#2563eb]/20 px-3 py-1 text-xs font-medium text-[#38bdf8]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#38bdf8]" aria-hidden="true" />
+                    {t.video.comingSoonBadge}
+                  </span>
+                  <h3 class="mt-3 max-w-lg text-xl font-medium tracking-tight text-white sm:text-2xl">
+                    {t.video.comingSoonTitle}
+                  </h3>
+                  <p class="mt-1.5 max-w-xl text-sm leading-relaxed text-[#cbd5e1] sm:text-base">
+                    {t.video.comingSoonBody}
+                  </p>
+                </div>
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-yt-facade]').forEach((wrapper) => {
+    const playBtn = wrapper.querySelector('[data-yt-play]');
+    const ytId = wrapper.getAttribute('data-yt-id');
+    if (!playBtn || !ytId) return;
+
+    playBtn.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
+      iframe.title = 'Esmeda Promo Video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'absolute inset-0 h-full w-full border-0';
+      wrapper.innerHTML = '';
+      wrapper.appendChild(iframe);
+    });
+  });
+
+  document.querySelectorAll('[data-local-player]').forEach((wrapper) => {
+    const video = wrapper.querySelector('[data-local-video]') as HTMLVideoElement | null;
+    const playBtn = wrapper.querySelector('[data-local-play]');
+    if (!video || !playBtn) return;
+
+    const hideOverlay = () => playBtn.classList.add('hidden');
+    playBtn.addEventListener('click', () => {
+      hideOverlay();
+      video.play().catch(() => {});
+    });
+    video.addEventListener('play', hideOverlay);
+  });
+</script>

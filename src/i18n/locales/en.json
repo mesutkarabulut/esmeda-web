@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "title": "Esmeda — Swiss Documents and Finances on Your PC",
+    "description": "Esmeda reads German, French and Italian Swiss letters, drafts DIN 5008 replies and tracks QR-Bills offline in local SQLite. 14-day free trial, 118.80 CHF per year."
+  },
+  "nav": {
+    "skipToContent": "Skip to content",
+    "workflow": "Workflow",
+    "modules": "Modules",
+    "pricing": "Pricing",
+    "download": "Download",
+    "languageLabel": "Language",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
+  },
+  "hero": {
+    "kicker": "Document & Finance OS",
+    "h1": "Swiss paperwork, solved locally on your PC",
+    "lead": "Read German, French and Italian official letters in your language, generate DIN 5008 replies and track Swiss QR-Bills without sending a single file to the cloud.",
+    "primaryCta": "Download for Windows",
+    "secondaryCta": "Watch promo film",
+    "macosNote": "macOS: Coming soon",
+    "trustItems": [
+      "100% Local SQLite",
+      "7 Built-in Languages",
+      "14-Day Free Trial"
+    ],
+    "cardTitle": "Steueramt Zürich · Ref. ZH-2025-94812",
+    "cardSteps": [
+      {
+        "label": "PDF scanned locally",
+        "detail": "OCR extracted deadline: 31 Jan",
+        "status": "Done"
+      },
+      {
+        "label": "Summary in your language",
+        "detail": "Missing Pillar 3a certificate flagged",
+        "status": "Done"
+      },
+      {
+        "label": "DIN 5008 extension letter",
+        "detail": "A4 Einschreibe draft ready to print",
+        "status": "Ready"
+      }
+    ],
+    "pauseLabel": "Pause live card loop",
+    "playLabel": "Resume live card loop"
+  },
+  "video": {
+    "heading": "Promo Film",
+    "subheading": "From Swiss mail and QR-Bills to local SQLite backup, inside one desktop workspace.",
+    "comingSoonBadge": "Coming soon",
+    "comingSoonTitle": "English promo film is in production",
+    "comingSoonBody": "The Turkish promo film is live now. English, German, French, Italian, Spanish and Portuguese versions follow shortly.",
+    "watchLabel": "Play promo film",
+    "readyNote": "Hosted locally during preview; YouTube stream switches on automatically once published."
+  },
+  "workflow": {
+    "heading": "From Swiss mail to clear action",
+    "subheading": "Three daily tasks handled in one local desktop workspace.",
+    "steps": [
+      {
+        "badge": "01 · Documents & OCR",
+        "title": "Understand any official letter in seconds",
+        "body": "Drop a PDF or photo from Steueramt, Gemeinde or your insurer. Esmeda summarizes deadlines, penalty risks and required steps in your chosen language."
+      },
+      {
+        "badge": "02 · DIN 5008 Studio",
+        "title": "Draft compliant Swiss replies in one click",
+        "body": "Generate formal German correspondence with millimeter-accurate A4 fold marks, window envelope alignment and three selectable legal tones."
+      },
+      {
+        "badge": "03 · Swiss QR-Bills",
+        "title": "Parse QR invoices and block duplicate payments",
+        "body": "Read IBAN, reference numbers and due dates automatically. Esmeda flags matching bills within 60 days and links medical invoices to your health insurance."
+      }
+    ]
+  },
+  "modules": {
+    "heading": "Every Swiss household module included",
+    "subheading": "Documents, banking, health insurance, taxes and contracts share one offline SQLite file.",
+    "items": [
+      {
+        "tag": "Finance",
+        "title": "Reconcile CAMT.053 and CSV bank statements",
+        "body": "Track CHF, EUR and TRY balances, separate internal transfers from real expenses and match paid bills automatically.",
+        "imageKey": "finance"
+      },
+      {
+        "tag": "CORE Terminal",
+        "title": "Ask questions directly against your records",
+        "body": "Query unpaid bills, remaining Franchise or upcoming deadlines by text or voice using local function calling.",
+        "imageKey": "ai"
+      },
+      {
+        "tag": "Health & KVG",
+        "title": "Monitor Franchise and Selbstbehalt caps",
+        "body": "See remaining annual deductible from 300 to 2,500 CHF, the 700 CHF adult copay cap and insurer reimbursements.",
+        "imageKey": "health"
+      },
+      {
+        "tag": "Tax & Säule 3a",
+        "title": "Organize Steuererklärung checklists early",
+        "body": "Track missing tax certificates by canton and estimate Pillar 3a tax savings before year-end.",
+        "imageKey": "tax"
+      },
+      {
+        "tag": "Contracts",
+        "title": "Catch Kündigungsfrist notice periods on time",
+        "body": "Keep lease, telecom and insurance renewal dates visible and draft cancellation letters before automatic renewal.",
+        "imageKey": "contracts"
+      }
+    ],
+    "privacyHeading": "Local-first storage, your choice of AI engine",
+    "privacyBody": "Esmeda runs a local Python and SQLite backend inside the Tauri desktop app. Documents never sit on an Esmeda cloud server.",
+    "privacyPoints": [
+      {
+        "title": "100% local SQLite database",
+        "body": "Documents, invoices, bank statements and health records stay encrypted on your own drive."
+      },
+      {
+        "title": "Bring your own key or run offline",
+        "body": "Connect Google Gemini, OpenAI, Anthropic Claude, Groq or DeepSeek with your API key, or run Ollama offline."
+      },
+      {
+        "title": "7 core UI languages + language packs",
+        "body": "Switch between TR, DE, EN, FR, IT, ES and PT anytime, or load custom .langpack.json files."
+      },
+      {
+        "title": "Signed updates via Minisign",
+        "body": "Desktop updates from esmeda-releases are verified cryptographically before installation."
+      }
+    ],
+    "providersLabel": "Supported AI engines"
+  },
+  "pricing": {
+    "heading": "Simple local licensing",
+    "subheading": "Test every module for 14 days without entering payment details.",
+    "trial": {
+      "badge": "Free evaluation",
+      "title": "14-day full trial",
+      "price": "0",
+      "currency": "CHF",
+      "period": "for 14 days",
+      "summary": "Every module unlocked immediately after installation. No credit card required.",
+      "points": [
+        "All 11 modules and 7 languages included",
+        "Hardware-tied local trial tracking",
+        "Full ZIP export of your data anytime"
+      ]
+    },
+    "annual": {
+      "badge": "Full license",
+      "title": "Annual desktop license",
+      "price": "118.80",
+      "currency": "CHF",
+      "period": "per year",
+      "monthlyNote": "9.90 CHF per month equivalent",
+      "summary": "Activated inside the app via Swiss bank transfer and offline license key.",
+      "points": [
+        "Hardware-resistant license across OS reinstalls",
+        "All v0.1.x updates and security patches included",
+        "Direct support and F1 in-app Swiss handbook"
+      ]
+    }
+  },
+  "download": {
+    "heading": "Install Esmeda on your desktop",
+    "subheading": "Official signed installer published via GitHub Releases.",
+    "windows": {
+      "title": "Windows 10 & 11 (64-bit)",
+      "description": "NSIS desktop installer with local FastAPI sidecar, SQLite storage and Minisign auto-updater.",
+      "cta": "Download for Windows",
+      "shaNote": "Verified release from esmeda-releases"
+    },
+    "macos": {
+      "title": "macOS (Apple Silicon & Intel)",
+      "badge": "Coming soon",
+      "description": "The native macOS bundle is planned after the Windows v0.1 release cycle stabilizes."
+    }
+  },
+  "faq": {
+    "heading": "Common questions",
+    "items": [
+      {
+        "q": "Where are my documents and bank statements stored?",
+        "a": "Everything stays on your computer inside a local SQLite database and your local uploads folder. Esmeda has no central cloud storage."
+      },
+      {
+        "q": "Do I need an external AI API key?",
+        "a": "You can connect your own Google Gemini, OpenAI, Claude, Groq or DeepSeek key in Settings, or use a local Ollama model with zero internet traffic."
+      },
+      {
+        "q": "Which languages does the app interface support?",
+        "a": "Esmeda ships with 7 built-in languages: Turkish, German, English, French, Italian, Spanish and Portuguese, plus custom .langpack.json support."
+      },
+      {
+        "q": "What happens after the 14-day trial ends?",
+        "a": "Your existing database and uploaded PDFs remain readable on your computer. To continue using AI features and updates, activate an annual license for 118.80 CHF."
+      },
+      {
+        "q": "When will the macOS installer be released?",
+        "a": "Windows (64-bit) is available today. The macOS build is marked as Coming soon and will be published on the same release channel."
+      }
+    ]
+  },
+  "footer": {
+    "closeHeading": "Swiss precision for your everyday paperwork",
+    "closeSub": "14-day free trial · Local-first desktop workspace",
+    "copyright": "Esmeda · Document & Finance OS",
+    "languagesTitle": "Languages",
+    "linksTitle": "Project",
+    "githubReleases": "GitHub Releases",
+    "privacyNote": "Static showcase site · Zero tracking cookies · Zero forms"
+  }
+}

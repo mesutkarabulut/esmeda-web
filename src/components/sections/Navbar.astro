@@ -1,0 +1,208 @@
+---
+import { Image } from 'astro:assets';
+import iconImg from '../../assets/esmeda/00_Esmeda_Icon.png';
+import FlagIcon from '../FlagIcon.astro';
+import { SUPPORTED_LANGUAGES, getLanguageConfig } from '../../i18n/languages';
+import type { TranslationDictionary } from '../../i18n';
+
+interface Props {
+  lang: string;
+  t: TranslationDictionary;
+}
+
+const { lang, t } = Astro.props;
+const currentLang = getLanguageConfig(lang);
+---
+
+<header class="fixed inset-x-0 top-0 z-50 h-[72px] border-b border-white/10 bg-[#060913]/95 backdrop-blur-md">
+  <div class="site-wrap flex h-full items-center justify-between gap-4">
+    <a class="skip-link" href="#top">{t.nav.skipToContent}</a>
+
+    <a href="#top" class="flex shrink-0 items-center gap-2.5 text-white no-underline">
+      <Image
+        src={iconImg}
+        alt="Esmeda"
+        width={34}
+        height={34}
+        class="h-[34px] w-[34px] rounded-lg object-cover ring-1 ring-white/15"
+        loading="eager"
+      />
+      <span class="text-lg font-semibold tracking-tight">Esmeda</span>
+      <span class="hidden items-center gap-1 rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#38bdf8] sm:inline-flex">
+        <svg class="h-2.5 w-2.5 text-[#dc2626]" viewBox="0 0 12 12" aria-hidden="true">
+          <rect width="12" height="12" rx="2" fill="currentColor" />
+          <path d="M5 2.5h2v2.5h2.5v2H7v2.5H5V7H2.5V5H5V2.5z" fill="#ffffff" />
+        </svg>
+        CH
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+      <a href="#workflow" class="text-[15px] font-medium text-[#cbd5e1] transition-colors hover:text-white">
+        {t.nav.workflow}
+      </a>
+      <a href="#modules" class="text-[15px] font-medium text-[#cbd5e1] transition-colors hover:text-white">
+        {t.nav.modules}
+      </a>
+      <a href="#pricing" class="text-[15px] font-medium text-[#cbd5e1] transition-colors hover:text-white">
+        {t.nav.pricing}
+      </a>
+      <a href="#download" class="text-[15px] font-medium text-[#38bdf8] transition-colors hover:text-white">
+        {t.nav.download}
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <div class="relative" data-lang-menu>
+        <button
+          type="button"
+          class="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 text-sm font-medium text-white transition-colors hover:border-[#38bdf8]/40 hover:bg-white/10"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-label={t.nav.languageLabel}
+          data-lang-trigger
+        >
+          <FlagIcon code={currentLang.code} />
+          <span class="hidden sm:inline">{currentLang.nativeName}</span>
+          <span class="font-mono text-xs text-[#94a3b8] sm:hidden">{currentLang.shortLabel}</span>
+          <svg class="h-3.5 w-3.5 text-[#94a3b8]" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <ul
+          role="listbox"
+          aria-label={t.nav.languageLabel}
+          class="invisible absolute right-0 top-[calc(100%+8px)] z-50 w-48 rounded-xl border border-white/15 bg-[#0b1120] p-1.5 opacity-0 shadow-2xl transition-opacity duration-150"
+          data-lang-list
+        >
+          {
+            SUPPORTED_LANGUAGES.map((item) => (
+              <li role="option" aria-selected={item.code === currentLang.code}>
+                <a
+                  href={`/${item.code}/`}
+                  data-set-lang={item.code}
+                  class={`flex min-h-[40px] items-center justify-between gap-2 rounded-lg px-3 text-sm no-underline transition-colors ${
+                    item.code === currentLang.code
+                      ? 'bg-[#2563eb]/20 font-semibold text-[#38bdf8]'
+                      : 'text-[#cbd5e1] hover:bg-white/5 hover:text-white'
+                  }`}
+                >
+                  <span class="flex items-center gap-2.5">
+                    <FlagIcon code={item.code} />
+                    <span>{item.nativeName}</span>
+                  </span>
+                  <span class="font-mono text-xs text-[#64748b]">{item.shortLabel}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <button
+        type="button"
+        class="inline-flex h-[42px] w-[42px] items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white lg:hidden"
+        aria-expanded="false"
+        aria-label={t.nav.menuOpen}
+        data-mobile-toggle
+        data-open-label={t.nav.menuOpen}
+        data-close-label={t.nav.menuClose}
+      >
+        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="hidden border-b border-white/10 bg-[#060913] px-6 pb-6 pt-3 lg:hidden"
+    data-mobile-drawer
+  >
+    <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
+      <a href="#workflow" class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#e2e8f0] hover:bg-white/5">
+        {t.nav.workflow}
+      </a>
+      <a href="#modules" class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#e2e8f0] hover:bg-white/5">
+        {t.nav.modules}
+      </a>
+      <a href="#pricing" class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#e2e8f0] hover:bg-white/5">
+        {t.nav.pricing}
+      </a>
+      <a href="#download" class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#38bdf8] hover:bg-white/5">
+        {t.nav.download}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const langMenu = document.querySelector('[data-lang-menu]');
+  const langTrigger = document.querySelector('[data-lang-trigger]');
+  const langList = document.querySelector('[data-lang-list]');
+
+  function closeLangMenu() {
+    if (!langTrigger || !langList) return;
+    langTrigger.setAttribute('aria-expanded', 'false');
+    langList.classList.add('invisible', 'opacity-0');
+  }
+
+  langTrigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const expanded = langTrigger.getAttribute('aria-expanded') === 'true';
+    if (expanded) {
+      closeLangMenu();
+    } else {
+      langTrigger.setAttribute('aria-expanded', 'true');
+      langList?.classList.remove('invisible', 'opacity-0');
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (langMenu && !langMenu.contains(e.target as Node)) {
+      closeLangMenu();
+    }
+  });
+
+  document.querySelectorAll('[data-set-lang]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const code = link.getAttribute('data-set-lang');
+      if (code) {
+        try {
+          localStorage.setItem('esmeda_web_lang', code);
+        } catch {}
+      }
+    });
+  });
+
+  const mobileToggle = document.querySelector('[data-mobile-toggle]');
+  const mobileDrawer = document.querySelector('[data-mobile-drawer]');
+
+  mobileToggle?.addEventListener('click', () => {
+    const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+    const next = !expanded;
+    mobileToggle.setAttribute('aria-expanded', String(next));
+    const openLabel = mobileToggle.getAttribute('data-open-label') || 'Open menu';
+    const closeLabel = mobileToggle.getAttribute('data-close-label') || 'Close menu';
+    mobileToggle.setAttribute('aria-label', next ? closeLabel : openLabel);
+    mobileDrawer?.classList.toggle('hidden', !next);
+  });
+
+  mobileDrawer?.querySelectorAll('a').forEach((anchor) => {
+    anchor.addEventListener('click', () => {
+      mobileToggle?.setAttribute('aria-expanded', 'false');
+      mobileDrawer.classList.add('hidden');
+    });
+  });
+
+  document.querySelectorAll('a[href="#video"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const target = document.getElementById('video');
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      history.replaceState(null, '', '#video');
+    });
+  });
+</script>

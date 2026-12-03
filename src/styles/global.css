@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: #f4f7fa;
+  --color-surface: #eaf0f6;
+  --color-surface-card: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted: #5a6b82;
+  --color-border: #e2e8f0;
+
+  --color-dark-bg: #060913;
+  --color-dark-surface: #0b1120;
+  --color-dark-border: #1e293b;
+  --color-dark-ink: #f8fafc;
+  --color-dark-muted: #94a3b8;
+
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-cyan: #06b6d4;
+  --color-accent-ice: #38bdf8;
+  --color-swiss-red: #dc2626;
+  --color-emerald: #10b981;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-dark-bg);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-ice);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Equal content edges across every section */
+  .site-wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .site-wrap {
+      padding-inline: 3rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .site-wrap {
+      padding-inline: 4rem;
+    }
+  }
+
+  /* Swiss precision hairline grid background for dark stages */
+  .swiss-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1.5rem;
+    z-index: 60;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    color: var(--color-dark-bg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 120ms ease;
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0.7rem 1.5rem;
+    border-radius: 0.625rem;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 10px 28px -8px rgba(37, 99, 235, 0.6);
+    transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 32px -8px rgba(37, 99, 235, 0.75);
+  }
+
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  .btn-tonal-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0.7rem 1.5rem;
+    border-radius: 0.625rem;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+    cursor: pointer;
+  }
+
+  .btn-tonal-dark:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(56, 189, 248, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-tonal-dark:active {
+    transform: translateY(1px);
+  }
+
+  .card-lift {
+    transition: transform 180ms ease, border-color 180ms ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-primary,
+  .btn-tonal-dark,
+  .card-lift {
+    transition: none;
+  }
+  .btn-primary:hover,
+  .btn-tonal-dark:hover,
+  .card-lift:hover {
+    transform: none;
+  }
+}

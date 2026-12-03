@@ -1,0 +1,82 @@
+---
+import type { TranslationDictionary } from '../../i18n';
+import { SITE_CONFIG } from '../../config/site';
+
+interface Props {
+  t: TranslationDictionary;
+  windowsUrl: string;
+}
+
+const { t, windowsUrl } = Astro.props;
+---
+
+<section id="download" class="scroll-mt-[72px] border-t border-[#e2e8f0] bg-[#f4f7fa] py-20 text-[#0f172a] lg:py-28" aria-labelledby="download-heading">
+  <div class="site-wrap">
+    <div class="max-w-2xl">
+      <h2 id="download-heading" class="text-[30px] font-medium leading-[1.12] tracking-[-0.025em] text-[#0f172a] sm:text-[40px]">
+        {t.download.heading}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-[#5a6b82] sm:text-lg">
+        {t.download.subheading}
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div class="flex flex-col justify-between rounded-2xl border border-[#2563eb]/35 bg-white p-6 shadow-sm sm:p-8">
+        <div>
+          <h3 class="text-2xl font-medium tracking-tight text-[#0f172a]">{t.download.windows.title}</h3>
+          <p class="mt-3 text-base leading-relaxed text-[#5a6b82]">{t.download.windows.description}</p>
+        </div>
+
+        <div class="mt-8">
+          <a href={windowsUrl} class="btn-primary w-full sm:w-auto" rel="noopener noreferrer">
+            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2v8m0 0l-3-3m3 3l3-3M2.5 12.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {t.download.windows.cta}
+          </a>
+          <p class="mt-3 font-mono text-xs text-[#5a6b82]">
+            <a
+              href={SITE_CONFIG.githubReleasesLatestPage}
+              class="underline decoration-[#cbd5e1] underline-offset-4 hover:text-[#0f172a]"
+              rel="noopener noreferrer"
+            >
+              {t.download.windows.shaNote}
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-between rounded-2xl border border-[#e2e8f0] bg-white p-6 sm:p-8">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-[#f4f7fa] px-3 py-1 font-mono text-[12px] font-medium text-[#5a6b82]">
+            {t.download.macos.badge}
+          </span>
+          <h3 class="mt-4 text-2xl font-medium tracking-tight text-[#0f172a]">{t.download.macos.title}</h3>
+          <p class="mt-3 text-base leading-relaxed text-[#5a6b82]">{t.download.macos.description}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 border-t border-[#e2e8f0] pt-14" aria-labelledby="faq-heading">
+      <h3 id="faq-heading" class="text-2xl font-medium tracking-tight text-[#0f172a] sm:text-3xl">
+        {t.faq.heading}
+      </h3>
+      <div class="mt-8 divide-y divide-[#e2e8f0] rounded-2xl border border-[#e2e8f0] bg-white">
+        {
+          t.faq.items.map((item, idx) => (
+            <details class="group p-6" open={idx === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-[#0f172a] sm:text-lg">
+                <span>{item.q}</span>
+                <span class="shrink-0 font-mono text-lg text-[#5a6b82] transition-transform duration-150 group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 max-w-3xl text-base leading-relaxed text-[#5a6b82]">{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

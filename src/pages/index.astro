@@ -1,0 +1,64 @@
+---
+import { SUPPORTED_LANGUAGES, DEFAULT_LOCALE, LOCALE_CODES } from '../i18n/languages';
+---
+
+<!doctype html>
+<html lang="en" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Esmeda — Document & Finance OS</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="robots" content="noindex" />
+    {
+      SUPPORTED_LANGUAGES.map((l) => (
+        <link rel="alternate" hreflang={l.hreflang} href={`/${l.code}/`} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={`/${DEFAULT_LOCALE}/`} />
+    <script is:inline define:vars={{ supported: LOCALE_CODES, fallback: DEFAULT_LOCALE }}>
+      (function () {
+        try {
+          var saved = localStorage.getItem('esmeda_web_lang');
+          if (saved && supported.indexOf(saved) !== -1) {
+            window.location.replace('/' + saved + '/');
+            return;
+          }
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || fallback];
+          for (var i = 0; i < langs.length; i++) {
+            var code = String(langs[i]).toLowerCase().split('-')[0];
+            if (supported.indexOf(code) !== -1) {
+              window.location.replace('/' + code + '/');
+              return;
+            }
+          }
+        } catch (e) {}
+        window.location.replace('/' + fallback + '/');
+      })();
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content={`0;url=/${DEFAULT_LOCALE}/`} />
+    </noscript>
+  </head>
+  <body style="margin:0;background:#080c16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;display:grid;min-height:100vh;place-items:center;padding:2rem;">
+    <main style="max-width:460px;width:100%;">
+      <h1 style="font-size:1.5rem;font-weight:600;margin:0 0 0.75rem;">Esmeda — Document &amp; Finance OS</h1>
+      <p style="color:#94a3b8;margin:0 0 1.25rem;line-height:1.5;">Select your preferred language:</p>
+      <ul style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem;">
+        {
+          SUPPORTED_LANGUAGES.map((l) => (
+            <li>
+              <a
+                href={`/${l.code}/`}
+                style="display:flex;justify-content:space-between;padding:0.65rem 0.9rem;border:1px solid #1e293b;border-radius:0.5rem;color:#f8fafc;text-decoration:none;background:#0f172a;"
+              >
+                <span>{l.nativeName}</span>
+                <span style="color:#38bdf8;font-family:monospace;">{l.shortLabel}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </body>
+</html>

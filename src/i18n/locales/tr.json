@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "title": "Esmeda — İsviçre Evrakları ve Finansınız Bilgisayarınızda",
+    "description": "Esmeda Almanca, Fransızca ve İtalyanca resmi mektupları özetler, DIN 5008 yanıt taslağı hazırlar ve QR-Bill faturalarını yerel SQLite içinde takip eder. 14 gün ücretsiz deneme."
+  },
+  "nav": {
+    "skipToContent": "İçeriğe geç",
+    "workflow": "İş Akışı",
+    "modules": "Modüller",
+    "pricing": "Fiyat",
+    "download": "İndir",
+    "languageLabel": "Dil",
+    "menuOpen": "Menüyü aç",
+    "menuClose": "Menüyü kapat"
+  },
+  "hero": {
+    "kicker": "Document & Finance OS",
+    "h1": "İsviçre bürokrasisi bilgisayarınızda çözülsün",
+    "lead": "Almanca, Fransızca ve İtalyanca resmi yazıları kendi dilinizde okuyun, tek tıkla DIN 5008 yanıt taslağı oluşturun ve İsviçre QR faturalarını buluta yüklemeden yönetin.",
+    "primaryCta": "Windows için İndir",
+    "secondaryCta": "Tanıtım Filmini İzle",
+    "macosNote": "macOS: Yakında",
+    "trustItems": [
+      "%100 Yerel SQLite",
+      "7 Yerleşik Dil",
+      "14 Gün Ücretsiz Deneme"
+    ],
+    "cardTitle": "Steueramt Zürich · Ref. ZH-2025-94812",
+    "cardSteps": [
+      {
+        "label": "PDF yerel olarak tarandı",
+        "detail": "OCR son tarihi tespit etti: 31 Oca",
+        "status": "Tamam"
+      },
+      {
+        "label": "Kendi dilinizde özetlendi",
+        "detail": "Eksik Säule 3a belgesi işaretlendi",
+        "status": "Tamam"
+      },
+      {
+        "label": "DIN 5008 süre uzatma mektubu",
+        "detail": "A4 Einschreibe taslağı yazdırmaya hazır",
+        "status": "Hazır"
+      }
+    ],
+    "pauseLabel": "Canlı kart döngüsünü duraklat",
+    "playLabel": "Canlı kart döngüsünü sürdür"
+  },
+  "video": {
+    "heading": "Tanıtım Filmi",
+    "subheading": "Posta kutunuza düşen İsviçre mektuplarından ve QR faturalardan yerel ZIP yedeklemeye kadar tam akış.",
+    "comingSoonBadge": "Yakında",
+    "comingSoonTitle": "Bu dil için tanıtım filmi hazırlanıyor",
+    "comingSoonBody": "Türkçe tanıtım filmimiz şu anda yayında; diğer dillerin seslendirmeli videoları sırayla eklenecektir.",
+    "watchLabel": "Türkçe tanıtım filmini oynat",
+    "readyNote": "Şimdilik yerel akış üzerinden oynatılır; YouTube bağlantısı eklendiğinde otomatik güncellenir."
+  },
+  "workflow": {
+    "heading": "Resmi mektuptan net aksiyona",
+    "subheading": "Günlük üç temel İsviçre bürokrasi işlemi tek yerel masaüstü alanda çözülür.",
+    "steps": [
+      {
+        "badge": "01 · Belgeler ve OCR",
+        "title": "Her resmi mektubu saniyeler içinde anlayın",
+        "body": "Steueramt, Gemeinde veya sigortadan gelen PDF ya da fotoğrafı bırakın. Esmeda son tarihleri, ceza risklerini ve adımları seçtiğiniz dilde özetler."
+      },
+      {
+        "badge": "02 · DIN 5008 Stüdyosu",
+        "title": "İsviçre standardında yanıtı tek tıkla yazın",
+        "body": "Milimetrik A4 katlama çizgili, pencereli zarfa uyumlu ve üç farklı hukuki ton seçeneğine sahip Almanca resmi mektup üretin."
+      },
+      {
+        "badge": "03 · İsviçre QR-Bill",
+        "title": "QR faturaları okuyun, mükerrer ödemeyi önleyin",
+        "body": "IBAN, referans numarası ve son ödeme tarihini otomatik çıkarın. Esmeda 60 gün içindeki benzer faturaları uyarır ve sağlık faturalarını KVG'ye bağlar."
+      }
+    ]
+  },
+  "modules": {
+    "heading": "Tüm ev ve finans modülleri tek yerde",
+    "subheading": "Belgeler, banka hareketleri, sağlık sigortası, vergi ve sözleşmeler aynı yerel SQLite dosyasında birleşir.",
+    "items": [
+      {
+        "tag": "Finans",
+        "title": "CAMT.053 ve CSV banka ekstrelerini eşleştirin",
+        "body": "CHF, EUR ve TRY bakiyelerini izleyin; iç virmanları gerçek giderlerden ayırın ve ödenen faturaları otomatik kapatın.",
+        "imageKey": "finance"
+      },
+      {
+        "tag": "CORE Terminali",
+        "title": "Kendi verilerinize sesli veya yazılı sorun",
+        "body": "Ödenmemiş faturaları, kalan Franchise tutarını veya yaklaşan yasal süreleri yerel Function Calling ile sorgulayın.",
+        "imageKey": "ai"
+      },
+      {
+        "tag": "Sağlık ve KVG",
+        "title": "Franchise ve Selbstbehalt limitlerini takip edin",
+        "body": "300–2.500 CHF arası yıllık muafiyetinizi, 700 CHF yetişkin katılım payı sınırını ve sigorta geri ödemelerini görün.",
+        "imageKey": "health"
+      },
+      {
+        "tag": "Vergi ve Säule 3a",
+        "title": "Steuererklärung belgelerini önceden hazırlayın",
+        "body": "Kantonunuza göre eksik vergi belgelerini kontrol edin ve yıl sonundan önce Säule 3a vergi avantajını hesaplayın.",
+        "imageKey": "tax"
+      },
+      {
+        "tag": "Sözleşmeler",
+        "title": "Kündigungsfrist fesih sürelerini kaçırmayın",
+        "body": "Kira, internet ve sigorta sözleşmelerinin bitiş tarihlerini izleyin; otomatik yenilemeden önce iptal mektubunu hazırlayın.",
+        "imageKey": "contracts"
+      }
+    ],
+    "privacyHeading": "Yerel öncelikli depolama, dilediğiniz yapay zekâ",
+    "privacyBody": "Esmeda, Tauri masaüstü uygulaması içinde yerel Python ve SQLite altyapısı çalıştırır. Evraklarınız Esmeda sunucularına yüklenmez.",
+    "privacyPoints": [
+      {
+        "title": "%100 yerel SQLite veritabanı",
+        "body": "Belgeler, faturalar, banka ekstreleri ve sağlık kayıtları kendi diskinizde saklanır."
+      },
+      {
+        "title": "Kendi anahtarınız veya çevrimdışı Ollama",
+        "body": "Google Gemini, OpenAI, Anthropic Claude, Groq veya DeepSeek anahtarınızı bağlayın ya da Ollama ile tamamen çevrimdışı çalışın."
+      },
+      {
+        "title": "7 yerleşik dil + dinamik dil paketi",
+        "body": "TR, DE, EN, FR, IT, ES ve PT arasında anında geçiş yapın veya .langpack.json dil paketi yükleyin."
+      },
+      {
+        "title": "Minisign ile kriptografik imza",
+        "body": "esmeda-releases üzerinden gelen masaüstü güncellemeleri kurulmadan önce imzayla doğrulanır."
+      }
+    ],
+    "providersLabel": "Desteklenen yapay zekâ motorları"
+  },
+  "pricing": {
+    "heading": "Şeffaf yerel lisanslama",
+    "subheading": "Ödeme bilgisi girmeden tüm modülleri 14 gün boyunca deneyin.",
+    "trial": {
+      "badge": "Ücretsiz deneme",
+      "title": "14 gün tam erişim",
+      "price": "0",
+      "currency": "CHF",
+      "period": "14 gün boyunca",
+      "summary": "Kurulumdan hemen sonra tüm modüller açıktır. Kredi kartı gerekmez.",
+      "points": [
+        "11 modül ve 7 yerleşik dilin tamamı açık",
+        "Donanıma bağlı yerel deneme takibi",
+        "İstediğiniz an tam ZIP veri dışa aktarma"
+      ]
+    },
+    "annual": {
+      "badge": "Tam lisans",
+      "title": "Yıllık masaüstü lisansı",
+      "price": "118.80",
+      "currency": "CHF",
+      "period": "yıllık",
+      "monthlyNote": "Aylık 9.90 CHF karşılığı",
+      "summary": "Uygulama içinden İsviçre banka transferi ve çevrimdışı lisans anahtarıyla etkinleştirilir.",
+      "points": [
+        "İşletim sistemi yeniden kurulumuna dayanıklı donanım lisansı",
+        "Tüm v0.1.x güncellemeleri ve güvenlik yamaları dahil",
+        "Doğrudan destek ve uygulama içi F1 İsviçre rehberi"
+      ]
+    }
+  },
+  "download": {
+    "heading": "Esmeda'yı bilgisayarınıza kurun",
+    "subheading": "GitHub Releases üzerinden imzalı resmi kurulum paketi.",
+    "windows": {
+      "title": "Windows 10 ve 11 (64-bit)",
+      "description": "Yerel FastAPI servisi, SQLite veritabanı ve Minisign otomatik güncelleyici içeren NSIS kurulum dosyası.",
+      "cta": "Windows için İndir",
+      "shaNote": "esmeda-releases deposundan doğrulanmış sürüm"
+    },
+    "macos": {
+      "title": "macOS (Apple Silicon ve Intel)",
+      "badge": "Yakında",
+      "description": "Yerel macOS kurulum paketi Windows v0.1 sürüm döngüsü tamamlandıktan sonra yayınlanacaktır."
+    }
+  },
+  "faq": {
+    "heading": "Sıkça sorulan sorular",
+    "items": [
+      {
+        "q": "Belgelerim ve banka ekstrelerim nerede saklanır?",
+        "a": "Her şey kendi bilgisayarınızdaki yerel SQLite veritabanında ve yükleme klasöründe tutulur. Esmeda'nın merkezi bir bulut depolaması yoktur."
+      },
+      {
+        "q": "Harici bir yapay zekâ API anahtarı gerekiyor mu?",
+        "a": "Ayarlar bölümünden kendi Google Gemini, OpenAI, Claude, Groq veya DeepSeek anahtarınızı girebilir ya da internet bağlantısı olmadan yerel Ollama kullanabilirsiniz."
+      },
+      {
+        "q": "Uygulama arayüzü hangi dilleri destekliyor?",
+        "a": "Esmeda yerleşik olarak Türkçe, Almanca, İngilizce, Fransızca, İtalyanca, İspanyolca ve Portekizce ile gelir; ayrıca .langpack.json dil paketlerini destekler."
+      },
+      {
+        "q": "14 günlük deneme süresi bitince verilerime ne olur?",
+        "a": "Mevcut veritabanınız ve yüklediğiniz PDF'ler bilgisayarınızda okunabilir kalır. Yapay zekâ ve güncellemeler için yıllık 118.80 CHF lisans etkinleştirebilirsiniz."
+      },
+      {
+        "q": "macOS sürümü ne zaman çıkacak?",
+        "a": "Şu anda Windows (64-bit) aktif olarak indirilebilir durumdadır. macOS paketi Yakında olarak planlanmıştır ve aynı sürüm kanalında yayınlanacaktır."
+      }
+    ]
+  },
+  "footer": {
+    "closeHeading": "İsviçre hassasiyetiyle günlük evrak düzeni",
+    "closeSub": "14 gün ücretsiz deneme · Yerel öncelikli masaüstü çalışma alanı",
+    "copyright": "Esmeda · Document & Finance OS",
+    "languagesTitle": "Diller",
+    "linksTitle": "Proje",
+    "githubReleases": "GitHub Sürümleri",
+    "privacyNote": "Statik tanıtım sitesi · İzleme çerezi yok · Form yok"
+  }
+}
