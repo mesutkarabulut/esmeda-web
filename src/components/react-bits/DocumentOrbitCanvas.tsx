@@ -23,9 +23,11 @@ interface Particle {
 export default function DocumentOrbitCanvas({
   className = '',
   centerXRatio = 0.5,
+  centerYRatio = 0.5,
 }: {
   className?: string;
   centerXRatio?: number;
+  centerYRatio?: number;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -40,31 +42,70 @@ export default function DocumentOrbitCanvas({
     let width = 0;
     let height = 0;
     let dpr = 1;
-    const pointer = { x: 0, y: 0, active: false };
+    let hasMask = false;
+    const maskCanvas = document.createElement('canvas');
+    const maskCtx = maskCanvas.getContext('2d');
 
-    // Spread nodes across outer ellipse so they orbit visibly around & behind the centered UI frame
+    // Spread nodes across wide concentric ellipses spanning the full hero stage
     const nodes: DocumentNode[] = [
-      { angle: 0.12, speed: 0.08, radiusX: 0.44, radiusY: 0.36, phase: 0.0, w: 34, h: 44, double: false },
-      { angle: 0.65, speed: -0.07, radiusX: 0.47, radiusY: 0.42, phase: 1.1, w: 32, h: 42, double: true },
-      { angle: 1.25, speed: 0.09, radiusX: 0.4, radiusY: 0.45, phase: 2.0, w: 30, h: 38, double: false },
-      { angle: 1.85, speed: -0.08, radiusX: 0.43, radiusY: 0.44, phase: 0.6, w: 34, h: 44, double: true },
-      { angle: 2.45, speed: 0.07, radiusX: 0.46, radiusY: 0.39, phase: 1.7, w: 32, h: 42, double: false },
-      { angle: 3.05, speed: -0.09, radiusX: 0.45, radiusY: 0.35, phase: 2.9, w: 34, h: 44, double: false },
-      { angle: 3.65, speed: 0.08, radiusX: 0.47, radiusY: 0.41, phase: 2.3, w: 32, h: 42, double: true },
-      { angle: 4.25, speed: -0.07, radiusX: 0.41, radiusY: 0.45, phase: 0.4, w: 30, h: 38, double: false },
-      { angle: 4.85, speed: 0.08, radiusX: 0.39, radiusY: 0.44, phase: 1.4, w: 34, h: 44, double: false },
-      { angle: 5.45, speed: -0.09, radiusX: 0.46, radiusY: 0.4, phase: 2.6, w: 32, h: 42, double: true },
-      { angle: 5.95, speed: 0.07, radiusX: 0.45, radiusY: 0.33, phase: 0.9, w: 30, h: 38, double: false },
+      { angle: 0.08, speed: 0.06, radiusX: 0.43, radiusY: 0.36, phase: 0.0, w: 34, h: 44, double: false },
+      { angle: 0.55, speed: -0.055, radiusX: 0.46, radiusY: 0.42, phase: 1.1, w: 32, h: 42, double: true },
+      { angle: 1.05, speed: 0.07, radiusX: 0.36, radiusY: 0.44, phase: 2.0, w: 30, h: 38, double: false },
+      { angle: 1.55, speed: -0.06, radiusX: 0.41, radiusY: 0.43, phase: 0.6, w: 34, h: 44, double: true },
+      { angle: 2.05, speed: 0.055, radiusX: 0.45, radiusY: 0.39, phase: 1.7, w: 32, h: 42, double: false },
+      { angle: 2.55, speed: -0.07, radiusX: 0.33, radiusY: 0.34, phase: 2.9, w: 34, h: 44, double: false },
+      { angle: 3.05, speed: 0.065, radiusX: 0.46, radiusY: 0.4, phase: 2.3, w: 32, h: 42, double: true },
+      { angle: 3.55, speed: -0.055, radiusX: 0.42, radiusY: 0.44, phase: 0.4, w: 30, h: 38, double: false },
+      { angle: 4.05, speed: 0.06, radiusX: 0.35, radiusY: 0.43, phase: 1.4, w: 34, h: 44, double: false },
+      { angle: 4.55, speed: -0.07, radiusX: 0.45, radiusY: 0.38, phase: 2.6, w: 32, h: 42, double: true },
+      { angle: 5.05, speed: 0.055, radiusX: 0.43, radiusY: 0.33, phase: 0.9, w: 30, h: 38, double: false },
+      { angle: 5.55, speed: -0.06, radiusX: 0.3, radiusY: 0.39, phase: 1.9, w: 32, h: 42, double: false },
+      { angle: 5.95, speed: 0.065, radiusX: 0.47, radiusY: 0.31, phase: 3.1, w: 34, h: 44, double: true },
     ];
 
-    const particles: Particle[] = Array.from({ length: 42 }, (_, idx) => ({
+    const particles: Particle[] = Array.from({ length: 56 }, (_, idx) => ({
       x: ((idx * 37) % 100) / 100,
       y: ((idx * 61) % 100) / 100,
-      vx: ((idx % 5) - 2) * 0.00016,
-      vy: (((idx + 2) % 5) - 2) * 0.00016,
-      r: 1 + (idx % 3) * 0.6,
-      alpha: 0.28 + (idx % 4) * 0.16,
+      vx: ((idx % 5) - 2) * 0.00014,
+      vy: (((idx + 2) % 5) - 2) * 0.00014,
+      r: 1 + (idx % 3) * 0.55,
+      alpha: 0.24 + (idx % 4) * 0.14,
     }));
+
+    const buildMask = (rect: DOMRect) => {
+      hasMask = false;
+      if (!maskCtx) return;
+      maskCanvas.width = canvas.width;
+      maskCanvas.height = canvas.height;
+      maskCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      maskCtx.clearRect(0, 0, width, height);
+
+      const copyEl = document.querySelector('[data-hero-copy]');
+      if (!copyEl) return;
+
+      const cr = copyEl.getBoundingClientRect();
+      const mx = cr.left - rect.left;
+      const my = cr.top - rect.top;
+      const mw = cr.width;
+      const mh = cr.height;
+      if (mw <= 0 || mh <= 0) return;
+
+      // Feather outward around the hero copy box so text & CTAs sit over clean background
+      const steps = 12;
+      const maxPad = 32;
+      for (let i = steps; i >= 1; i--) {
+        const pad = (i / steps) * maxPad;
+        maskCtx.beginPath();
+        maskCtx.roundRect(mx - pad, my - pad * 0.8, mw + pad * 2, mh + pad * 1.6, 28 + pad);
+        maskCtx.fillStyle = 'rgba(0, 0, 0, 0.14)';
+        maskCtx.fill();
+      }
+      maskCtx.beginPath();
+      maskCtx.roundRect(mx - 4, my - 4, mw + 8, mh + 8, 24);
+      maskCtx.fillStyle = 'rgba(0, 0, 0, 1)';
+      maskCtx.fill();
+      hasMask = true;
+    };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -73,6 +114,7 @@ export default function DocumentOrbitCanvas({
       height = Math.max(300, rect.height);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
+      buildMask(rect);
     };
 
     const drawDocumentCard = (x: number, y: number, w: number, h: number, isDouble: boolean, pulse: number) => {
@@ -112,8 +154,8 @@ export default function DocumentOrbitCanvas({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const cx = width * centerXRatio + (pointer.active ? (pointer.x - width * 0.5) * 0.03 : 0);
-      const cy = height * 0.5 + (pointer.active ? (pointer.y - height * 0.5) * 0.03 : 0);
+      const cx = width * centerXRatio;
+      const cy = height * centerYRatio;
 
       for (const p of particles) {
         if (!reducedMotion) {
@@ -174,35 +216,32 @@ export default function DocumentOrbitCanvas({
         drawDocumentCard(item.x, item.y, item.node.w, item.node.h, item.node.double, item.pulse);
       }
 
+      if (hasMask) {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.drawImage(maskCanvas, 0, 0);
+        ctx.restore();
+      }
+
       if (!reducedMotion) {
         rafId = requestAnimationFrame(renderFrame);
       }
     };
 
-    const onPointerMove = (e: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-      pointer.active = true;
-    };
-
-    const onPointerLeave = () => {
-      pointer.active = false;
-    };
-
     resize();
+    const copyEl = document.querySelector('[data-hero-copy]');
+    const ro = copyEl ? new ResizeObserver(() => resize()) : null;
+    if (copyEl && ro) ro.observe(copyEl);
     window.addEventListener('resize', resize);
-    canvas.addEventListener('pointermove', onPointerMove);
-    canvas.addEventListener('pointerleave', onPointerLeave);
     rafId = requestAnimationFrame(renderFrame);
 
     return () => {
       cancelAnimationFrame(rafId);
+      ro?.disconnect();
       window.removeEventListener('resize', resize);
-      canvas.removeEventListener('pointermove', onPointerMove);
-      canvas.removeEventListener('pointerleave', onPointerLeave);
     };
-  }, [centerXRatio]);
+  }, [centerXRatio, centerYRatio]);
 
   return <canvas ref={canvasRef} className={`block h-full w-full ${className}`} aria-hidden="true" />;
 }

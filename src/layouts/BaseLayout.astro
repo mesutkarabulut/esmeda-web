@@ -7,12 +7,19 @@ import logoBanner from '../assets/esmeda/00_Esmeda_Logo.png';
 interface Props {
   lang: string;
   t: TranslationDictionary;
+  pagePath?: string;
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
-const { lang, t } = Astro.props;
+const { lang, t, pagePath = '', metaTitle, metaDescription } = Astro.props;
 const langConfig = getLanguageConfig(lang);
-const canonicalUrl = new URL(`/${langConfig.code}/`, Astro.site ?? 'https://esmeda.example');
-const ogImageUrl = new URL(logoBanner.src, Astro.site ?? 'https://esmeda.example');
+const normalizedPath = pagePath ? `${pagePath.replace(/^\/+|\/+$/g, '')}/` : '';
+const siteBase = Astro.site ?? 'https://esmeda.example';
+const canonicalUrl = new URL(`/${langConfig.code}/${normalizedPath}`, siteBase);
+const ogImageUrl = new URL(logoBanner.src, siteBase);
+const resolvedTitle = metaTitle ?? t.meta.title;
+const resolvedDescription = metaDescription ?? t.meta.description;
 ---
 
 <!doctype html>
@@ -22,8 +29,8 @@ const ogImageUrl = new URL(logoBanner.src, Astro.site ?? 'https://esmeda.example
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
-    <title>{t.meta.title}</title>
-    <meta name="description" content={t.meta.description} />
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={resolvedDescription} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={canonicalUrl.toString()} />
     {
@@ -31,23 +38,23 @@ const ogImageUrl = new URL(logoBanner.src, Astro.site ?? 'https://esmeda.example
         <link
           rel="alternate"
           hreflang={l.hreflang}
-          href={new URL(`/${l.code}/`, Astro.site ?? 'https://esmeda.example').toString()}
+          href={new URL(`/${l.code}/${normalizedPath}`, siteBase).toString()}
         />
       ))
     }
     <link
       rel="alternate"
       hreflang="x-default"
-      href={new URL('/en/', Astro.site ?? 'https://esmeda.example').toString()}
+      href={new URL(`/en/${normalizedPath}`, siteBase).toString()}
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:title" content={resolvedTitle} />
+    <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={canonicalUrl.toString()} />
     <meta property="og:image" content={ogImageUrl.toString()} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={t.meta.title} />
-    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:title" content={resolvedTitle} />
+    <meta name="twitter:description" content={resolvedDescription} />
     <meta name="theme-color" content="#060913" />
   </head>
   <body class="bg-[#060913] text-[#0f172a] antialiased selection:bg-[#2563eb] selection:text-white">

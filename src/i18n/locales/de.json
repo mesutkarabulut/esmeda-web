@@ -16,7 +16,7 @@
   "hero": {
     "kicker": "Document & Finance OS",
     "h1": "Schweizer Bürokratie, lokal auf Ihrem PC gelöst",
-    "lead": "Lesen Sie deutsche, französische und italienische Briefe in Ihrer Sprache, erstellen Sie DIN-5008-Antworten und verwalten Sie QR-Rechnungen ohne Cloud-Upload.",
+    "lead": "Lesen Sie behördliche Briefe auf Deutsch, Französisch, Italienisch und sogar in weiteren Sprachen in Ihrer eigenen Sprache, erstellen Sie Brief-Antworten (DIN 5008) mit einem Klick und verwalten Sie QR-Rechnungen ohne Cloud-Upload.",
     "primaryCta": "Für Windows laden",
     "secondaryCta": "Promofilm ansehen",
     "macosNote": "macOS: Demnächst",
@@ -65,7 +65,7 @@
         "body": "Legen Sie PDFs oder Fotos von Steueramt, Gemeinde oder Krankenkasse ab. Esmeda nennt Fristen, Mahnrisiken und konkrete Schritte in Ihrer Sprache."
       },
       {
-        "badge": "02 · DIN-5008-Studio",
+        "badge": "02 · Brief-Studio (DIN 5008)",
         "title": "Normgerechte Schreiben mit einem Klick erstellen",
         "body": "Erzeugen Sie formelle Schweizer Briefe mit millimetergenauen A4-Faltmarken, Fensterkuvert-Ausrichtung und drei wählbaren Tonlagen."
       },
@@ -78,19 +78,31 @@
   },
   "modules": {
     "heading": "Alle Haushalts- und Finanzmodule enthalten",
-    "subheading": "Dokumente, Bankabgleich, Krankenkasse, Steuern und Verträge nutzen eine lokale SQLite-Datei.",
+    "subheading": "Dokumente, Rechnungen, Bankabgleich, Krankenkasse, Steuern und Verträge nutzen eine lokale SQLite-Datei.",
     "items": [
+      {
+        "tag": "Dokumente",
+        "title": "PDFs mit OCR und KI-Zusammenfassung prüfen",
+        "body": "Archivieren Sie Behördenbriefe und Belege und prüfen Sie OCR-Text, KI-Übersicht, Details und Notizen an einem Ort.",
+        "imageKey": "documents"
+      },
+      {
+        "tag": "Rechnungen",
+        "title": "QR-Rechnungen Position für Position verfolgen",
+        "body": "Überwachen Sie offene, überfällige und bezahlte Rechnungen, markieren Sie Fixkosten und prüfen Sie Zahlungsstände.",
+        "imageKey": "invoices"
+      },
       {
         "tag": "Finanzen",
         "title": "CAMT.053- und CSV-Kontoauszüge abgleichen",
-        "body": "Verfolgen Sie CHF-, EUR- und TRY-Konten, trennen Sie Eigenüberträge von Ausgaben und schliessen Sie offene Rechnungen automatisch.",
+        "body": "Verfolgen Sie Ihre Salden in CHF, EUR, USD und weiteren Währungen, sehen Sie den Gegenwert sofort in Ihrer gewählten Standardwährung, trennen Sie Eigenüberträge von Ausgaben und schliessen Sie bezahlte Rechnungen automatisch.",
         "imageKey": "finance"
       },
       {
-        "tag": "CORE-Terminal",
-        "title": "Fragen direkt an Ihre eigenen Daten stellen",
-        "body": "Prüfen Sie offene Rechnungen, Restfranchise oder Fristen per Text oder Sprache über lokales Function Calling.",
-        "imageKey": "ai"
+        "tag": "Aufgaben",
+        "title": "Aufgaben aus Briefen und Rechnungen steuern",
+        "body": "Verfolgen Sie Aufgaben zu Dokumenten, Rechnungen oder Steuern nach Priorität und Frist in Karten- oder Tabellenansicht.",
+        "imageKey": "tasks"
       },
       {
         "tag": "Gesundheit & KVG",
@@ -109,10 +121,22 @@
         "title": "Kündigungsfristen rechtzeitig einhalten",
         "body": "Behalten Sie Miet-, Mobilfunk- und Versicherungsverträge im Blick und erstellen Sie Kündigungsschreiben vor automatischer Verlängerung.",
         "imageKey": "contracts"
+      },
+      {
+        "tag": "PDF-Werkzeuge",
+        "title": "PDFs zusammenführen, teilen, drehen & QR erzeugen",
+        "body": "Wählen Sie Dateien lokal oder aus dem Archiv zum Zusammenführen, Teilen, Drehen und für QR-Codes – komplett offline.",
+        "imageKey": "pdfTools"
+      },
+      {
+        "tag": "CORE-Terminal",
+        "title": "Fragen direkt an Ihre eigenen Daten stellen",
+        "body": "Prüfen Sie offene Rechnungen, Restfranchise oder Fristen per Text oder Sprache über lokales Function Calling.",
+        "imageKey": "ai"
       }
     ],
     "privacyHeading": "Lokale Datenhaltung, freie Wahl der KI-Engine",
-    "privacyBody": "Esmeda betreibt ein lokales Python- und SQLite-Backend direkt in der Tauri-App. Keine Dokumente gelangen auf Esmeda-Server.",
+    "privacyBody": "Esmeda betreibt ein lokales Python- und SQLite-Backend direkt in der Tauri-App. Keine Dokumente gelangen auf Esmeda-Server. Esmeda betreibt keinen zentralen Cloud-Speicher.",
     "privacyPoints": [
       {
         "title": "100 % lokale SQLite-Datenbank",
@@ -156,11 +180,12 @@
       "currency": "CHF",
       "period": "pro Jahr",
       "monthlyNote": "Entspricht 9.90 CHF pro Monat",
+      "taxNote": "Endpreis in CHF ohne MWST (nicht MWST-pflichtig) · Manuelle Verlängerung auf Wunsch, kein automatisches Abo",
       "summary": "Aktivierung direkt in der App per Schweizer Banküberweisung und Offline-Lizenzschlüssel.",
       "points": [
         "Hardware-resistente Lizenz auch bei Neuinstallation",
-        "Alle v0.1.x-Updates und Sicherheitskorrekturen inklusive",
-        "Direkter Support und F1-Schweiz-Handbuch in der App"
+        "Alle Updates und Sicherheitskorrekturen inklusive",
+        "Direkter Support und integrierte Hilfe-Anleitung in der App"
       ]
     }
   },
@@ -196,7 +221,7 @@
       },
       {
         "q": "Was passiert nach Ablauf der 14-tägigen Testphase?",
-        "a": "Ihre Datenbank und alle abgelegten PDFs bleiben auf Ihrem Rechner lesbar. Für weitere KI-Analysen und Updates aktivieren Sie die Jahreslizenz für 118.80 CHF."
+        "a": "Ihre Datenbank und alle abgelegten PDFs bleiben auf Ihrem Rechner lesbar, Sie können jedoch keine neuen Dokumente oder Daten mehr erfassen. Für weitere KI-Analysen und Updates aktivieren Sie die Jahreslizenz für 118.80 CHF."
       },
       {
         "q": "Wann erscheint die macOS-Version?",
@@ -205,12 +230,160 @@
     ]
   },
   "footer": {
-    "closeHeading": "Schweizer Präzision für Ihre Dokumente",
+    "closeHeading": "Präzision für Ihre Schweizer Dokumente",
     "closeSub": "14 Tage kostenlos testen · Lokaler Desktop-Arbeitsbereich",
     "copyright": "Esmeda · Document & Finance OS",
     "languagesTitle": "Sprachen",
     "linksTitle": "Projekt",
     "githubReleases": "GitHub Releases",
+    "legalTitle": "Rechtliches",
+    "impressum": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen & Hinweise",
     "privacyNote": "Statische Infoseite · Keine Tracking-Cookies · Keine Formulare"
+  },
+  "legal": {
+    "backToHome": "Zurück zur Übersicht",
+    "lastUpdatedLabel": "Stand",
+    "navLabel": "Rechtliche Seiten",
+    "impressum": {
+      "metaTitle": "Impressum — Esmeda",
+      "metaDescription": "Angaben zur verantwortlichen Person und Kontaktinformationen für Esmeda gemäss Art. 3 Abs. 1 lit. s UWG.",
+      "badge": "Impressum · Art. 3 UWG",
+      "title": "Impressum",
+      "subtitle": "Angaben gemäss Art. 3 Abs. 1 lit. s des Schweizer Bundesgesetzes gegen den unlauteren Wettbewerb (UWG).",
+      "sections": [
+        {
+          "heading": "Verantwortliche Person",
+          "paragraphs": [
+            "{name} (Privatperson / unabhängiges Softwareprojekt; kein Handelsregistereintrag, nicht MWST-pflichtig)",
+            "{street}, {postalCity}, Schweiz"
+          ]
+        },
+        {
+          "heading": "Kontakt",
+          "paragraphs": [
+            "E-Mail: {email}",
+            "Diese Website verzichtet bewusst auf Kontakt- oder Anmeldeformulare; sämtliche Anfragen erfolgen direkt per E-Mail."
+          ]
+        },
+        {
+          "heading": "Software & Vertrieb",
+          "paragraphs": [
+            "Esmeda (Document & Finance OS) ist eine lokale Desktop-Anwendung, die über GitHub Releases ({releasesUrl}) bereitgestellt wird.",
+            "Installationspakete und Aktualisierungen werden vor der Installation kryptografisch mit Minisign verifiziert."
+          ]
+        },
+        {
+          "heading": "Haftung für Inhalte & externe Links",
+          "paragraphs": [
+            "Alle Angaben auf dieser statischen Website wurden sorgfältig geprüft; für Vollständigkeit und ständige Verfügbarkeit wird jedoch keine Gewähr übernommen.",
+            "Für verlinkte externe Webseiten (z. B. GitHub Releases oder YouTube) sind ausschliesslich deren jeweilige Betreiber verantwortlich."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "metaTitle": "Datenschutzerklärung — Esmeda",
+      "metaDescription": "Informationen zur Datenbearbeitung auf dieser statischen Website gemäss Schweizer Datenschutzgesetz (nDSG) und Art. 45c FMG.",
+      "badge": "Datenschutz · nDSG",
+      "title": "Datenschutzerklärung",
+      "subtitle": "Transparente Information über technische Datenbearbeitungen gemäss Art. 19 nDSG und Art. 45c FMG.",
+      "sections": [
+        {
+          "heading": "1. Verantwortliche Stelle",
+          "paragraphs": [
+            "Verantwortlich für die Datenbearbeitung auf dieser Website: {name}, {street}, {postalCity}, Schweiz.",
+            "Datenschutzanfragen und Auskunftsbegehren können jederzeit an {email} gerichtet werden."
+          ]
+        },
+        {
+          "heading": "2. Statische Website ohne Tracking",
+          "paragraphs": [
+            "Diese Website ist eine rein statische Informationsseite. Es werden keine Tracking-Cookies, keine Webanalyse-Dienste und keine Kontakt- oder Registrierungsformulare eingesetzt.",
+            "Die Desktop-App Esmeda speichert Dokumente, Rechnungen und Finanzdaten ausschliesslich lokal auf Ihrem Gerät in SQLite; Esmeda betreibt keinen zentralen Cloud-Speicher."
+          ]
+        },
+        {
+          "heading": "3. Hosting & Server-Logfiles",
+          "paragraphs": [
+            "Diese Website wird über {hosting} bereitgestellt. Beim Aufruf fallen aus technischen Gründen Verbindungsdaten (IP-Adresse, Datum und Uhrzeit, aufgerufene URL, Referrer sowie Browser-/Betriebssystemdaten) in Server-Logs an, um Auslieferung, DDoS-Schutz und Systemsicherheit zu gewährleisten.",
+            "Da Cloudflare ein globales Edge-Netzwerk betreibt, können technische Verbindungsdaten auch ausserhalb der Schweiz (einschliesslich EU/EWR und USA) auf Grundlage von Angemessenheitsbeschlüssen, Standardvertragsklauseln bzw. dem Swiss-U.S. Data Privacy Framework (Art. 16–17 nDSG) bearbeitet werden."
+          ]
+        },
+        {
+          "heading": "4. Eingebettete Videos & Software-Downloads",
+          "paragraphs": [
+            "Sofern YouTube-Promovideos aktiviert sind, erfolgen sie im erweiterten Datenschutzmodus (youtube-nocookie.com) und werden erst geladen, wenn Sie aktiv auf Wiedergabe klicken; erst dann werden IP-Adresse und Gerätedaten an Google Ireland Limited / Google LLC übermittelt.",
+            "Ein Klick auf den Download-Link leitet an GitHub Releases (GitHub, Inc.) weiter, wo GitHub Verbindungsdaten gemäss eigener Datenschutzerklärung bearbeitet."
+          ]
+        },
+        {
+          "heading": "5. Lokale Sprachspeicherung (Art. 45c FMG)",
+          "paragraphs": [
+            "Um Ihre gewählte Oberflächensprache zu merken, speichert diese Website ausschliesslich den funktionalen Eintrag esmeda_web_lang im localStorage Ihres Browsers.",
+            "Dieser Eintrag ist rein technisch erforderlich, enthält keine Personenidentifikatoren, wird nicht an Dritte weitergegeben und kann jederzeit in den Browsereinstellungen gelöscht werden."
+          ]
+        },
+        {
+          "heading": "6. Rechte betroffener Personen",
+          "paragraphs": [
+            "Sie haben nach dem Schweizer Datenschutzgesetz (nDSG) und – soweit anwendbar – nach der EU-DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung sowie Herausgabe Ihrer Personendaten.",
+            "Zur Ausübung Ihrer Rechte genügt eine E-Mail an {email}. Zudem besteht ein Beschwerderecht beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB)."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Nutzungsbedingungen & Hinweise — Esmeda",
+      "metaDescription": "Lizenzhinweise, Preistransparenz, Ausschluss von Rechts- und Steuerberatung sowie Haftungsbeschränkung nach Schweizer Recht.",
+      "badge": "Hinweise · OR / PBV",
+      "title": "Nutzungsbedingungen & Rechtliche Hinweise",
+      "subtitle": "Wichtige rechtliche Hinweise, Preistransparenz und Haftungsbegrenzung für Esmeda nach Schweizer Recht.",
+      "sections": [
+        {
+          "heading": "1. Geltungsbereich & Anbieter",
+          "paragraphs": [
+            "Diese Hinweise gelten für die Nutzung dieser Informationswebsite sowie der Desktop-Software Esmeda von {name}, {street}, {postalCity}, Schweiz ({email}).",
+            "Mit dem Herunterladen und der Nutzung der Software gelten ergänzend die innerhalb der App angezeigten Lizenzbedingungen."
+          ]
+        },
+        {
+          "heading": "2. Keine Rechts-, Steuer- oder Versicherungsberatung",
+          "paragraphs": [
+            "Esmeda ist ausschliesslich ein lokales technisches Hilfsmittel. Dokumentenzusammenfassungen, DIN-5008-Briefentwürfe, KVG-Berechnungen und Säule-3a-Schätzungen stellen keine Rechtsberatung, Steuerberatung oder Finanz-/Versicherungsberatung dar.",
+            "Durch die Nutzung entsteht kein Mandats- oder Treuhandverhältnis. Für verbindliche Auskünfte wenden Sie sich an Fachpersonen oder die zuständige Behörde."
+          ]
+        },
+        {
+          "heading": "3. KI-Ausgaben & Prüfpflicht",
+          "paragraphs": [
+            "OCR-Texterkennung sowie KI-generierte Zusammenfassungen und Briefentwürfe (mit eigenem API-Schlüssel oder lokalem Ollama) können Fehler oder Auslassungen enthalten.",
+            "Sie tragen die alleinige Verantwortung dafür, Fristen, Beträge, IBANs, Referenznummern und den Wortlaut vor dem Versand an Behörden oder vor Zahlungen selbst zu überprüfen."
+          ]
+        },
+        {
+          "heading": "4. Preise, Testphase & manuelle Verlängerung (PBV)",
+          "paragraphs": [
+            "Esmeda bietet eine {trialDays}-tägige kostenlose Testphase ohne Zahlungsangaben. Die optionale Jahreslizenz kostet {price} CHF pro Jahr (entspricht {monthly} CHF pro Monat).",
+            "Alle angegebenen CHF-Preise sind Endpreise ohne MWST, da der Anbieter nicht mehrwertsteuerpflichtig ist. Die Aktivierung erfolgt in der App per Schweizer Banküberweisung und Offline-Schlüssel; nach Ablauf erfolgt keine automatische Verlängerung, sondern nur eine manuelle Verlängerung auf Ihren Wunsch."
+          ]
+        },
+        {
+          "heading": "5. Gewährleistung & Haftungsbeschränkung",
+          "paragraphs": [
+            "Gemäss Art. 100 OR bleibt die Haftung für Absicht und grobe Fahrlässigkeit vorbehalten. Soweit gesetzlich zulässig, ist die Haftung für leichte Fahrlässigkeit, indirekte Schäden, versäumte Fristen, Ausfälle externer KI-APIs sowie Datenverlust ausgeschlossen.",
+            "Da alle Daten lokal auf Ihrem Rechner gespeichert werden, sind Sie selbst für regelmässige lokale ZIP-Sicherungen verantwortlich."
+          ]
+        },
+        {
+          "heading": "6. Anwendbares Recht",
+          "paragraphs": [
+            "Auf alle Rechtsbeziehungen aus dieser Website oder der Softwarenutzung findet ausschliesslich materielles Schweizer Recht Anwendung, unter Ausschluss des UN-Kaufrechts (CISG).",
+            "Zwingende gesetzliche Konsumentenschutzbestimmungen an Ihrem Wohnsitz bleiben vorbehalten, soweit sie gesetzlich greifen."
+          ]
+        }
+      ]
+    }
   }
 }

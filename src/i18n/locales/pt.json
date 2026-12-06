@@ -16,7 +16,7 @@
   "hero": {
     "kicker": "Document & Finance OS",
     "h1": "Burocracia suíça resolvida localmente no PC",
-    "lead": "Leia cartas em alemão, francês ou italiano no seu idioma, crie respostas DIN 5008 e controle faturas QR sem enviar nenhum arquivo à nuvem.",
+    "lead": "Leia cartas oficiais em alemão, francês, italiano e até em outros idiomas no seu idioma, crie respostas Carta (DIN 5008) com um clique e gerencie faturas QR suíças sem enviar nenhum arquivo à nuvem.",
     "primaryCta": "Baixar para Windows",
     "secondaryCta": "Assistir ao filme promo",
     "macosNote": "macOS: Em breve",
@@ -65,7 +65,7 @@
         "body": "Arraste um PDF ou foto do Steueramt, comuna ou plano de saúde. O Esmeda resume prazos, multas e etapas no seu idioma."
       },
       {
-        "badge": "02 · Estúdio DIN 5008",
+        "badge": "02 · Estúdio Carta (DIN 5008)",
         "title": "Escreva respostas oficiais com um clique",
         "body": "Gere cartas suíças formais com marcas de dobra A4 milimétricas, alinhamento para envelope com janela e três tons jurídicos."
       },
@@ -78,19 +78,31 @@
   },
   "modules": {
     "heading": "Todos os módulos para viver na Suíça",
-    "subheading": "Documentos, banco, plano de saúde, impostos e contratos usam um único banco SQLite local.",
+    "subheading": "Documentos, faturas, banco, plano de saúde, impostos e contratos usam um único banco SQLite local.",
     "items": [
+      {
+        "tag": "Documentos",
+        "title": "Pré-visualize PDFs com OCR e resumo de IA",
+        "body": "Arquive cartas oficiais e anexos, e consulte texto OCR, resumo de IA, detalhes e notas em uma única tela.",
+        "imageKey": "documents"
+      },
+      {
+        "tag": "Faturas",
+        "title": "Acompanhe faturas QR item por item",
+        "body": "Monitore faturas pendentes, vencidas e pagas, marque despesas fixas e confira o status dos pagamentos.",
+        "imageKey": "invoices"
+      },
       {
         "tag": "Finanças",
         "title": "Concilie extratos CAMT.053 e CSV",
-        "body": "Acompanhe saldos em CHF, EUR e TRY, separe transferências internas de despesas reais e baixe faturas pagas automaticamente.",
+        "body": "Acompanhe seus saldos em CHF, EUR, USD e outras moedas, veja instantaneamente o equivalente na sua moeda padrão, separe transferências internas de despesas reais e baixe faturas pagas automaticamente.",
         "imageKey": "finance"
       },
       {
-        "tag": "Terminal CORE",
-        "title": "Consulte diretamente seus próprios dados",
-        "body": "Pergunte sobre faturas em aberto, franquia restante ou prazos por texto ou voz com Function Calling local.",
-        "imageKey": "ai"
+        "tag": "Tarefas",
+        "title": "Gerencie ações ligadas a cartas e faturas",
+        "body": "Acompanhe tarefas vinculadas a documentos, faturas ou impostos por prioridade e prazo em cartões ou tabela.",
+        "imageKey": "tasks"
       },
       {
         "tag": "Saúde e KVG",
@@ -109,10 +121,22 @@
         "title": "Cumpra prazos de cancelamento no tempo certo",
         "body": "Monitore contratos de aluguel, internet e seguros e gere cartas de cancelamento antes da renovação.",
         "imageKey": "contracts"
+      },
+      {
+        "tag": "Ferramentas PDF",
+        "title": "Una, divida, gire PDFs e gere códigos QR",
+        "body": "Selecione arquivos do disco ou salvos para unir, dividir, girar PDFs e gerar códigos QR totalmente offline.",
+        "imageKey": "pdfTools"
+      },
+      {
+        "tag": "Terminal CORE",
+        "title": "Consulte diretamente seus próprios dados",
+        "body": "Pergunte sobre faturas em aberto, franquia restante ou prazos por texto ou voz com Function Calling local.",
+        "imageKey": "ai"
       }
     ],
     "privacyHeading": "Armazenamento local, motor de IA à sua escolha",
-    "privacyBody": "O Esmeda executa um backend local em Python e SQLite dentro do app Tauri. Nenhum documento vai para servidores do Esmeda.",
+    "privacyBody": "O Esmeda executa um backend local em Python e SQLite dentro do app Tauri. Nenhum documento vai para servidores do Esmeda. O Esmeda não possui armazenamento central na nuvem.",
     "privacyPoints": [
       {
         "title": "Banco SQLite 100% local",
@@ -156,11 +180,12 @@
       "currency": "CHF",
       "period": "por ano",
       "monthlyNote": "Equivalente a 9.90 CHF por mês",
+      "taxNote": "Preço final em CHF sem IVA (isento de IVA) · Renovação manual sob pedido, sem assinatura automática",
       "summary": "Ativada dentro do app via transferência bancária suíça e chave offline.",
       "points": [
         "Licença resistente à reinstalação do sistema",
-        "Todas as atualizações v0.1.x e correções incluídas",
-        "Suporte direto e guia suíço integrado via F1"
+        "Todas as atualizações e correções de segurança incluídas",
+        "Suporte direto e guia de ajuda integrado no app"
       ]
     }
   },
@@ -196,7 +221,7 @@
       },
       {
         "q": "O que acontece após os 14 dias de teste?",
-        "a": "Seu banco de dados e seus PDFs continuam acessíveis no seu PC. Para continuar usando recursos de IA e atualizações, ative a licença anual de 118.80 CHF."
+        "a": "Seu banco de dados e seus PDFs continuam acessíveis no seu PC, mas você não poderá adicionar novos documentos nem inserir novos dados. Para continuar usando recursos de IA e atualizações, ative a licença anual de 118.80 CHF."
       },
       {
         "q": "Quando sai a versão para macOS?",
@@ -205,12 +230,160 @@
     ]
   },
   "footer": {
-    "closeHeading": "Precisão suíça para seus documentos diários",
+    "closeHeading": "Precisão para seus documentos suíços diários",
     "closeSub": "Teste grátis 14 dias · Espaço de trabalho local",
     "copyright": "Esmeda · Document & Finance OS",
     "languagesTitle": "Idiomas",
     "linksTitle": "Projeto",
     "githubReleases": "GitHub Releases",
+    "legalTitle": "Informações legais",
+    "impressum": "Impressum",
+    "privacy": "Privacidade",
+    "terms": "Termos e Avisos",
     "privacyNote": "Site estático de apresentação · Sem cookies de rastreamento · Sem formulários"
+  },
+  "legal": {
+    "backToHome": "Voltar ao início",
+    "lastUpdatedLabel": "Atualizado em",
+    "navLabel": "Páginas legais",
+    "impressum": {
+      "metaTitle": "Impressum — Esmeda",
+      "metaDescription": "Identificação e contato do responsável pelo Esmeda conforme o art. 3.º, n.º 1, alínea s da Lei Suíça contra a Concorrência Desleal (UWG).",
+      "badge": "Aviso legal · Art. 3 UWG",
+      "title": "Impressum",
+      "subtitle": "Informações legais nos termos do art. 3.º, n.º 1, alínea s da Lei Federal Suíça contra a Concorrência Desleal (UWG).",
+      "sections": [
+        {
+          "heading": "Responsável",
+          "paragraphs": [
+            "{name} (Pessoa física / projeto de software independente; sem registo comercial e não sujeito a IVA)",
+            "{street}, {postalCity}, Suíça"
+          ]
+        },
+        {
+          "heading": "Contato",
+          "paragraphs": [
+            "E-mail: {email}",
+            "Este site não contém intencionalmente formulários de contato ou cadastro; todas as solicitações são tratadas diretamente por e-mail."
+          ]
+        },
+        {
+          "heading": "Software e distribuição",
+          "paragraphs": [
+            "O Esmeda (Document & Finance OS) é um aplicativo desktop local distribuído via GitHub Releases ({releasesUrl}).",
+            "Os instaladores e atualizações são verificados criptograficamente com Minisign antes da instalação."
+          ]
+        },
+        {
+          "heading": "Conteúdo e links externos",
+          "paragraphs": [
+            "As informações deste site estático são preparadas com cuidado, mas sem garantia de integridade ou disponibilidade contínua.",
+            "Os sites externos vinculados (como GitHub Releases ou YouTube) são de responsabilidade exclusiva de seus respectivos operadores."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "metaTitle": "Política de Privacidade — Esmeda",
+      "metaDescription": "Informações sobre o tratamento de dados neste site estático conforme a Lei Federal Suíça de Proteção de Dados (LPD / nDSG) e o art. 45c LTC.",
+      "badge": "Proteção de dados · nDSG",
+      "title": "Política de Privacidade",
+      "subtitle": "Informações transparentes sobre o tratamento técnico de dados nos termos do art. 19 LPD e art. 45c LTC.",
+      "sections": [
+        {
+          "heading": "1. Controlador",
+          "paragraphs": [
+            "Responsável pelo tratamento de dados neste site: {name}, {street}, {postalCity}, Suíça.",
+            "Solicitações sobre privacidade e dados pessoais podem ser enviadas a qualquer momento para {email}."
+          ]
+        },
+        {
+          "heading": "2. Site estático sem rastreamento",
+          "paragraphs": [
+            "Este site é puramente informativo e estático. Não utiliza cookies de rastreamento, ferramentas de análise nem formulários.",
+            "O aplicativo desktop Esmeda armazena documentos, faturas e dados financeiros exclusivamente em local no seu dispositivo em SQLite; o Esmeda não mantém armazenamento central na nuvem."
+          ]
+        },
+        {
+          "heading": "3. Hospedagem e logs do servidor",
+          "paragraphs": [
+            "Este site é hospedado via {hosting}. Ao acessar as páginas, dados técnicos de conexão (endereço IP, data e hora, URL acessada, referrer e navegador/SO) são processados nos logs do servidor para disponibilidade, proteção contra DDoS e segurança.",
+            "Como a Cloudflare opera uma rede global, os dados técnicos de conexão podem ser tratados fora da Suíça (incluindo UE/EEE e EUA) com base em decisões de adequação, cláusulas contratuais padrão ou no Swiss-U.S. Data Privacy Framework (art. 16–17 LPD)."
+          ]
+        },
+        {
+          "heading": "4. Vídeos incorporados e downloads",
+          "paragraphs": [
+            "Quando os vídeos promocionais do YouTube estão ativados, utilizam o modo de privacidade aprimorada (youtube-nocookie.com) e só são carregados após você clicar em reproduzir, transmitindo então seu IP e metadados do dispositivo à Google Ireland Limited / Google LLC.",
+            "Ao clicar no link de download, o navegador redireciona para o GitHub Releases (GitHub, Inc.), que trata os dados de conexão segundo sua própria política de privacidade."
+          ]
+        },
+        {
+          "heading": "5. Preferência local de idioma (art. 45c LTC)",
+          "paragraphs": [
+            "Para lembrar o idioma selecionado, este site grava apenas uma chave funcional (esmeda_web_lang) no localStorage do seu navegador.",
+            "Esse registro é estritamente técnico, não contém identificadores pessoais, não é compartilhado com terceiros e pode ser apagado a qualquer momento nas configurações do navegador."
+          ]
+        },
+        {
+          "heading": "6. Seus direitos",
+          "paragraphs": [
+            "Nos termos da Lei Federal Suíça de Proteção de Dados (LPD) e, quando aplicável, do RGPD da UE, você tem direito de acesso, retificação, exclusão, restrição e portabilidade de seus dados pessoais.",
+            "Para exercer seus direitos, entre em contato pelo e-mail {email}. Você também tem o direito de apresentar reclamação ao Comissário Federal de Proteção de Dados e Transparência da Suíça (PFPDT / FDPIC)."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Termos de Uso e Avisos Legais — Esmeda",
+      "metaDescription": "Transparência de preços, isenção de consultoria jurídica ou fiscal e limitação de responsabilidade segundo o direito suíço.",
+      "badge": "Termos · CO / PBV",
+      "title": "Termos de Uso e Avisos Legais",
+      "subtitle": "Avisos legais essenciais, transparência de preços e limites de responsabilidade do Esmeda conforme o direito suíço.",
+      "sections": [
+        {
+          "heading": "1. Escopo e provedor",
+          "paragraphs": [
+            "Estes termos aplicam-se ao uso deste site informativo e do software desktop Esmeda disponibilizados por {name}, {street}, {postalCity}, Suíça ({email}).",
+            "Ao baixar ou utilizar o software, você também concorda com os termos de licença exibidos dentro do aplicativo."
+          ]
+        },
+        {
+          "heading": "2. Não constitui consultoria jurídica, fiscal ou de seguros",
+          "paragraphs": [
+            "O Esmeda é exclusivamente uma ferramenta técnica local de produtividade. Resumos de documentos, rascunhos DIN 5008, cálculos KVG e estimativas do Pilar 3a não constituem aconselhamento jurídico, fiscal, financeiro ou securitário.",
+            "Nenhum vínculo fiduciário ou de mandato é estabelecido pelo uso do software. Para decisões vinculativas, consulte um profissional qualificado ou a autoridade competente."
+          ]
+        },
+        {
+          "heading": "3. Resultados de IA e dever de verificação",
+          "paragraphs": [
+            "O reconhecimento OCR e os resumos ou rascunhos gerados por IA (com sua própria chave API ou Ollama local) podem conter imprecisões ou omissões.",
+            "Você é o único responsável por conferir prazos, valores, IBANs, referências e redação antes de enviar cartas ou efetuar pagamentos."
+          ]
+        },
+        {
+          "heading": "4. Preços, teste e renovação manual (PBV)",
+          "paragraphs": [
+            "O Esmeda inclui um teste gratuito de {trialDays} dias sem dados de pagamento. A licença anual opcional custa {price} CHF por ano (equivalente a {monthly} CHF por mês).",
+            "Todos os valores em CHF exibidos são preços finais sem IVA, pois o operador não é contribuinte de IVA. A ativação ocorre no app via transferência bancária suíça e chave offline, com renovação apenas manual e sem assinatura automática."
+          ]
+        },
+        {
+          "heading": "5. Garantia e limitação de responsabilidade",
+          "paragraphs": [
+            "Nos termos do art. 100 do Código das Obrigações Suíço (CO), permanece intacta a responsabilidade por dolo ou culpa grave. Na extensão permitida por lei, exclui-se a responsabilidade por culpa leve, danos indiretos, perda de prazos, falhas de APIs externas ou perda de dados.",
+            "Como todos os dados ficam salvos localmente no seu computador, você é responsável por manter backups ZIP locais regulares."
+          ]
+        },
+        {
+          "heading": "6. Lei aplicável",
+          "paragraphs": [
+            "Todas as relações jurídicas decorrentes deste site ou do uso do software regem-se exclusivamente pelo direito material suíço, excluindo-se a Convenção da ONU sobre Compra e Venda Internacional de Mercadorias (CISG).",
+            "Ficam ressalvadas as disposições imperativas de proteção ao consumidor do país de residência do usuário, quando aplicáveis."
+          ]
+        }
+      ]
+    }
   }
 }

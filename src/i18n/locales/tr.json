@@ -16,7 +16,7 @@
   "hero": {
     "kicker": "Document & Finance OS",
     "h1": "İsviçre bürokrasisi bilgisayarınızda çözülsün",
-    "lead": "Almanca, Fransızca ve İtalyanca resmi yazıları kendi dilinizde okuyun, tek tıkla DIN 5008 yanıt taslağı oluşturun ve İsviçre QR faturalarını buluta yüklemeden yönetin.",
+    "lead": "Almanca, Fransızca, İtalyanca ve hatta başka dillerde resmi yazıları kendi dilinizde okuyun, tek tıkla Mektup (DIN 5008) yanıt taslağı oluşturun ve İsviçre QR faturalarını buluta yüklemeden yönetin.",
     "primaryCta": "Windows için İndir",
     "secondaryCta": "Tanıtım Filmini İzle",
     "macosNote": "macOS: Yakında",
@@ -65,7 +65,7 @@
         "body": "Steueramt, Gemeinde veya sigortadan gelen PDF ya da fotoğrafı bırakın. Esmeda son tarihleri, ceza risklerini ve adımları seçtiğiniz dilde özetler."
       },
       {
-        "badge": "02 · DIN 5008 Stüdyosu",
+        "badge": "02 · Mektup (DIN 5008) Stüdyosu",
         "title": "İsviçre standardında yanıtı tek tıkla yazın",
         "body": "Milimetrik A4 katlama çizgili, pencereli zarfa uyumlu ve üç farklı hukuki ton seçeneğine sahip Almanca resmi mektup üretin."
       },
@@ -78,19 +78,31 @@
   },
   "modules": {
     "heading": "Tüm ev ve finans modülleri tek yerde",
-    "subheading": "Belgeler, banka hareketleri, sağlık sigortası, vergi ve sözleşmeler aynı yerel SQLite dosyasında birleşir.",
+    "subheading": "Belgeler, faturalar, banka hareketleri, sağlık sigortası, vergi ve sözleşmeler aynı yerel SQLite dosyasında birleşir.",
     "items": [
+      {
+        "tag": "Belgeler",
+        "title": "PDF'leri önizleyin, OCR ve AI özeti çıkarın",
+        "body": "Resmi yazıları ve ekleri arşivleyin; OCR metni, AI özeti, detaylar ve notlarla birlikte tek ekranda inceleyin.",
+        "imageKey": "documents"
+      },
+      {
+        "tag": "Faturalar",
+        "title": "QR faturaları kalem kalem takip edin",
+        "body": "Bekleyen, gecikmiş ve ödenen faturaları izleyin; sabit giderleri işaretleyin ve ödeme durumlarını kontrol edin.",
+        "imageKey": "invoices"
+      },
       {
         "tag": "Finans",
         "title": "CAMT.053 ve CSV banka ekstrelerini eşleştirin",
-        "body": "CHF, EUR ve TRY bakiyelerini izleyin; iç virmanları gerçek giderlerden ayırın ve ödenen faturaları otomatik kapatın.",
+        "body": "CHF, EUR, USD ve diğer para birimi bakiyelerinizi izleyin, varsayılan olarak seçtiğiniz para birimi karşılığını anında görün, iç virmanları gerçek giderlerden ayırın ve ödenen faturaları otomatik kapatın.",
         "imageKey": "finance"
       },
       {
-        "tag": "CORE Terminali",
-        "title": "Kendi verilerinize sesli veya yazılı sorun",
-        "body": "Ödenmemiş faturaları, kalan Franchise tutarını veya yaklaşan yasal süreleri yerel Function Calling ile sorgulayın.",
-        "imageKey": "ai"
+        "tag": "Görevler",
+        "title": "Evrak ve fatura kaynaklı işleri yönetin",
+        "body": "Belge, fatura veya vergi modülüne bağlı görevleri öncelik ve son tarihe göre kart ya da tablo görünümünde izleyin.",
+        "imageKey": "tasks"
       },
       {
         "tag": "Sağlık ve KVG",
@@ -109,10 +121,22 @@
         "title": "Kündigungsfrist fesih sürelerini kaçırmayın",
         "body": "Kira, internet ve sigorta sözleşmelerinin bitiş tarihlerini izleyin; otomatik yenilemeden önce iptal mektubunu hazırlayın.",
         "imageKey": "contracts"
+      },
+      {
+        "tag": "PDF Araçları",
+        "title": "PDF birleştirin, bölün, döndürün ve QR üretin",
+        "body": "Diskten veya kayıtlı belgelerden dosya seçip çevrimdışı olarak PDF birleştirme, bölme, döndürme ve QR oluşturma yapın.",
+        "imageKey": "pdfTools"
+      },
+      {
+        "tag": "CORE Terminali",
+        "title": "Kendi verilerinize sesli veya yazılı sorun",
+        "body": "Ödenmemiş faturaları, kalan Franchise tutarını veya yaklaşan yasal süreleri yerel Function Calling ile sorgulayın.",
+        "imageKey": "ai"
       }
     ],
     "privacyHeading": "Yerel öncelikli depolama, dilediğiniz yapay zekâ",
-    "privacyBody": "Esmeda, Tauri masaüstü uygulaması içinde yerel Python ve SQLite altyapısı çalıştırır. Evraklarınız Esmeda sunucularına yüklenmez.",
+    "privacyBody": "Esmeda, Tauri masaüstü uygulaması içinde yerel Python ve SQLite altyapısı çalıştırır. Evraklarınız Esmeda sunucularına yüklenmez. Esmeda'nın merkezi bir bulut depolaması yoktur.",
     "privacyPoints": [
       {
         "title": "%100 yerel SQLite veritabanı",
@@ -156,11 +180,12 @@
       "currency": "CHF",
       "period": "yıllık",
       "monthlyNote": "Aylık 9.90 CHF karşılığı",
+      "taxNote": "KDV hariç/muaf nihai CHF tutarı (MWST mükellefi değil) · Süre bitiminde otomatik yenileme yok, isteğe bağlı manuel uzatma",
       "summary": "Uygulama içinden İsviçre banka transferi ve çevrimdışı lisans anahtarıyla etkinleştirilir.",
       "points": [
         "İşletim sistemi yeniden kurulumuna dayanıklı donanım lisansı",
-        "Tüm v0.1.x güncellemeleri ve güvenlik yamaları dahil",
-        "Doğrudan destek ve uygulama içi F1 İsviçre rehberi"
+        "Tüm güncellemeler ve güvenlik yamaları dahil",
+        "Doğrudan destek ve uygulama içi yardım rehberi"
       ]
     }
   },
@@ -196,7 +221,7 @@
       },
       {
         "q": "14 günlük deneme süresi bitince verilerime ne olur?",
-        "a": "Mevcut veritabanınız ve yüklediğiniz PDF'ler bilgisayarınızda okunabilir kalır. Yapay zekâ ve güncellemeler için yıllık 118.80 CHF lisans etkinleştirebilirsiniz."
+        "a": "Mevcut veritabanınız ve yüklediğiniz PDF'ler bilgisayarınızda okunabilir kalır, ama yeni belge ve veri girişi yapamazsınız. Yapay zekâ ve güncellemeler için yıllık 118.80 CHF lisans etkinleştirebilirsiniz."
       },
       {
         "q": "macOS sürümü ne zaman çıkacak?",
@@ -205,12 +230,160 @@
     ]
   },
   "footer": {
-    "closeHeading": "İsviçre hassasiyetiyle günlük evrak düzeni",
+    "closeHeading": "İsviçre belgeleri için hassasiyetle günlük evrak düzeni",
     "closeSub": "14 gün ücretsiz deneme · Yerel öncelikli masaüstü çalışma alanı",
     "copyright": "Esmeda · Document & Finance OS",
     "languagesTitle": "Diller",
     "linksTitle": "Proje",
     "githubReleases": "GitHub Sürümleri",
+    "legalTitle": "Yasal",
+    "impressum": "Künye (Impressum)",
+    "privacy": "Gizlilik Politikası",
+    "terms": "Kullanım Koşulları ve Uyarılar",
     "privacyNote": "Statik tanıtım sitesi · İzleme çerezi yok · Form yok"
+  },
+  "legal": {
+    "backToHome": "Ana sayfaya dön",
+    "lastUpdatedLabel": "Son güncelleme",
+    "navLabel": "Yasal sayfalar",
+    "impressum": {
+      "metaTitle": "Künye (Impressum) — Esmeda",
+      "metaDescription": "İsviçre Haksız Rekabet Kanunu (UWG Art. 3 Abs. 1 lit. s) uyarınca Esmeda sorumlusu ve iletişim bilgileri.",
+      "badge": "Künye · UWG Art. 3",
+      "title": "Künye (Impressum)",
+      "subtitle": "İsviçre Federal Haksız Rekabet Kanunu (UWG) Madde 3/1-s uyarınca zorunlu kimlik ve iletişim bilgileri.",
+      "sections": [
+        {
+          "heading": "Sorumlu Kişi",
+          "paragraphs": [
+            "{name} (Gerçek kişi / bağımsız yazılım girişimi; ticaret siciline kayıtlı şirket değildir ve KDV mükellefi değildir)",
+            "{street}, {postalCity}, İsviçre"
+          ]
+        },
+        {
+          "heading": "İletişim",
+          "paragraphs": [
+            "E-posta: {email}",
+            "Bu web sitesinde bilerek hiçbir iletişim veya kayıt formu bulundurulmaz; tüm bildirimler doğrudan e-posta üzerinden yürütülür."
+          ]
+        },
+        {
+          "heading": "Yazılım ve Dağıtım",
+          "paragraphs": [
+            "Esmeda (Document & Finance OS), GitHub Releases ({releasesUrl}) üzerinden dağıtılan yerel öncelikli bir masaüstü uygulamasıdır.",
+            "Kurulum paketleri ve güncellemeler yüklenmeden önce Minisign ile kriptografik olarak doğrulanır."
+          ]
+        },
+        {
+          "heading": "İçerik ve Dış Bağlantı Sorumluluğu",
+          "paragraphs": [
+            "Bu statik tanıtım sitesindeki tüm bilgiler özenle hazırlanmıştır; ancak eksiksizlik veya kesintisiz erişilebilirlik konusunda garanti verilmez.",
+            "Sayfadan yönlendirilen harici web sitelerinin (örneğin GitHub Releases veya YouTube) içeriğinden yalnızca ilgili işletmeciler sorumludur."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "metaTitle": "Gizlilik Politikası — Esmeda",
+      "metaDescription": "İsviçre Veri Koruma Kanunu (nDSG) ve Telekomünikasyon Kanunu (FMG Art. 45c) uyarınca statik web sitesi gizlilik aydınlatması.",
+      "badge": "Veri Koruma · nDSG",
+      "title": "Gizlilik Politikası",
+      "subtitle": "İsviçre Veri Koruma Kanunu (nDSG Madde 19) ve FMG Madde 45c uyarınca şeffaf veri işleme bilgilendirmesi.",
+      "sections": [
+        {
+          "heading": "1. Veri Sorumlusu",
+          "paragraphs": [
+            "Bu web sitesindeki veri işlemeden sorumlu kişi: {name}, {street}, {postalCity}, İsviçre.",
+            "Gizlilik sorularınız ve bilgi/silme talepleriniz için her zaman {email} adresine yazabilirsiniz."
+          ]
+        },
+        {
+          "heading": "2. İzleme İçermeyen Statik Mimari",
+          "paragraphs": [
+            "Bu web sitesi tamamen statik bir tanıtım sitesidir. Hiçbir izleme çerezi, web analiz aracı, bülten kaydı veya iletişim formu içermez.",
+            "Esmeda masaüstü uygulamasının kendisi ise belge, fatura ve finans verilerinizi yalnızca kendi bilgisayarınızdaki SQLite veritabanında saklar; Esmeda’nın merkezi bir bulut depolaması yoktur."
+          ]
+        },
+        {
+          "heading": "3. Barındırma (Cloudflare Pages) ve Sunucu Günlükleri",
+          "paragraphs": [
+            "Bu site {hosting} altyapısı üzerinden sunulmaktadır. Sayfaları ziyaret ettiğinizde erişim, DDoS koruması ve sistem güvenliğini sağlamak amacıyla teknik bağlantı verileri (IP adresi, tarih/saat, istenen URL, yönlendiren sayfa ve tarayıcı/işletim sistemi bilgisi) sunucu günlüklerinde işlenir.",
+            "Cloudflare küresel bir ağ işlettiğinden teknik bağlantı verileri İsviçre dışında (AB/AEA ve ABD dahil) işlenebilir; bu aktarım yeterlilik kararları, Standart Sözleşme Maddeleri veya İsviçre-ABD Veri Gizliliği Çerçevesi (nDSG Madde 16–17) kapsamında gerçekleşir."
+          ]
+        },
+        {
+          "heading": "4. Gömülü Videolar ve Yazılım İndirme",
+          "paragraphs": [
+            "YouTube tanıtım videoları etkinleştirildiğinde gelişmiş gizlilik modu (youtube-nocookie.com) kullanılır ve video yalnızca siz oynat tuşuna bastığınızda yüklenir; bu anda IP adresiniz ve cihaz bilgileriniz Google Ireland Limited / Google LLC sunucularına iletilir.",
+            "İndirme bağlantısına tıkladığınızda tarayıcınız GitHub Releases (GitHub, Inc.) adresine yönlenir ve bağlantı verileriniz GitHub’ın kendi gizlilik politikası kapsamında işlenir."
+          ]
+        },
+        {
+          "heading": "5. Yerel Dil Tercihi (FMG Art. 45c)",
+          "paragraphs": [
+            "Seçtiğiniz arayüz dilini hatırlamak için site tarayıcınızın localStorage alanında yalnızca tek bir işlevsel kayıt (esmeda_web_lang) tutar.",
+            "Bu kayıt yalnızca dil yönlendirmesi içindir, kişisel kimlik bilgisi içermez, üçüncü taraflarla paylaşılmaz ve tarayıcı ayarlarından her zaman silinebilir."
+          ]
+        },
+        {
+          "heading": "6. Haklarınız",
+          "paragraphs": [
+            "İsviçre Veri Koruma Kanunu (nDSG) ve uygulanabildiği ölçüde AB GDPR kapsamında kişisel verilerinize erişim, düzeltme, silme, kısıtlama ve teslim talep etme haklarına sahipsiniz.",
+            "Haklarınızı kullanmak için {email} adresine başvurabilirsiniz. Ayrıca İsviçre Federal Veri Koruma ve Bilgi Komiserliği’ne (EDÖB / FDPIC) şikâyette bulunma hakkınız saklıdır."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Kullanım Koşulları ve Yasal Uyarılar — Esmeda",
+      "metaDescription": "Esmeda için İsviçre hukuku kapsamında lisans, fiyat şeffaflığı, vergi/hukuk danışmanlığı reddi ve sorumluluk sınırları.",
+      "badge": "Koşullar ve Uyarılar · OR / PBV",
+      "title": "Kullanım Koşulları ve Yasal Uyarılar",
+      "subtitle": "Esmeda web sitesi ve masaüstü yazılımı için İsviçre hukukuna göre önemli yasal uyarılar ve lisans çerçevesi.",
+      "sections": [
+        {
+          "heading": "1. Kapsam ve Sağlayıcı",
+          "paragraphs": [
+            "Bu koşullar {name}, {street}, {postalCity}, İsviçre ({email}) tarafından sunulan bu tanıtım sitesi ve Esmeda masaüstü yazılımı için geçerlidir.",
+            "Yazılımı indirip kurduğunuzda uygulama içinde sunulan lisans şartlarını da kabul etmiş olursunuz."
+          ]
+        },
+        {
+          "heading": "2. Hukuk, Vergi veya Sigorta Danışmanlığı Değildir",
+          "paragraphs": [
+            "Esmeda yalnızca yerel çalışan teknik bir üretkenlik aracıdır. Belge özetleri, DIN 5008 mektup taslakları, KVG muafiyet hesapları ve Säule 3a vergi tahminleri hiçbir şekilde hukuki danışmanlık, vergi danışmanlığı veya finans/sigorta danışmanlığı teşkil etmez.",
+            "Uygulamanın kullanımıyla herhangi bir vekâlet veya danışmanlık ilişkisi kurulmaz. Bağlayıcı hukuki ya da vergisel kararlar için yetkili uzmanlara veya ilgili kuruma danışınız."
+          ]
+        },
+        {
+          "heading": "3. Yapay Zekâ Çıktıları ve Kontrol Yükümlülüğü",
+          "paragraphs": [
+            "OCR metin tanıma ile yapay zekâ destekli özet ve mektup taslakları (kendi harici API anahtarınızla veya yerel Ollama ile üretilenler dahil) hata veya eksiklik içerebilir.",
+            "Resmi kurumlara yazı göndermeden veya ödeme yapmadan önce tüm son tarihleri, tutarları, IBAN’ları, referans numaralarını ve hukuki ifadeleri bizzat kontrol etmek tamamen kullanıcının sorumluluğundadır."
+          ]
+        },
+        {
+          "heading": "4. Fiyatlandırma, Deneme ve Manuel Yenileme (PBV)",
+          "paragraphs": [
+            "Esmeda ödeme bilgisi gerekmeden {trialDays} gün ücretsiz deneme sunar. İsteğe bağlı yıllık masaüstü lisansı yıllık {price} CHF’dir (aylık {monthly} CHF karşılığı).",
+            "Belirtilen tüm CHF tutarları KDV hariç/muaf nihai fiyattır; sağlayıcı İsviçre KDV mükellefi değildir. Etkinleştirme uygulama içinden İsviçre banka transferi ve çevrimdışı lisans anahtarıyla yapılır; süre dolduğunda otomatik abonelik yenilemesi yapılmaz, yalnızca kullanıcının talebiyle manuel uzatılır."
+          ]
+        },
+        {
+          "heading": "5. Garanti ve Sorumluluk Sınırlandırması",
+          "paragraphs": [
+            "İsviçre Borçlar Kanunu (OR) Madde 100 uyarınca kast ve ağır ihmal sorumluluğu saklıdır. Kanunun izin verdiği ölçüde hafif ihmal, dolaylı zararlar, kaçırılan resmi süreler, harici AI API kesintileri ve yedeksiz veri kayıplarından doğan sorumluluk hariç tutulmuştur.",
+            "Tüm veriler yalnızca kendi cihazınızda saklandığı için düzenli yerel ZIP yedekleri almak kullanıcının sorumluluğundadır."
+          ]
+        },
+        {
+          "heading": "6. Uygulanacak Hukuk",
+          "paragraphs": [
+            "Bu web sitesi ve yazılım kullanımından doğan tüm hukuki ilişkilere, Milletlerarası Mal Satımına İlişkin BM Antlaşması (CISG) hariç olmak üzere münhasıran İsviçre maddi hukuku uygulanır.",
+            "Kullanıcının ikamet ettiği ülkedeki emredici tüketici koruma hükümleri, kanunen uygulandıkları ölçüde saklıdır."
+          ]
+        }
+      ]
+    }
   }
 }

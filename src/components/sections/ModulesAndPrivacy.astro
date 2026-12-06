@@ -1,9 +1,13 @@
 ---
 import { getImage, Image } from 'astro:assets';
+import documentsLight from '../../assets/esmeda/02_Documents.png';
+import invoicesLight from '../../assets/esmeda/04_Invoices.png';
 import financeLight from '../../assets/esmeda/05_Finance.png';
+import tasksLight from '../../assets/esmeda/11_Tasks.png';
 import healthTheme from '../../assets/esmeda/themes/Theme_Alpine_Sage_Light_Health.png';
 import taxLight from '../../assets/esmeda/07b_Tax_Saeule3a.png';
 import contractsTheme from '../../assets/esmeda/themes/Theme_Dusty_Rose_Light_Contracts.png';
+import pdfToolsLight from '../../assets/esmeda/12_PDF_Tools.png';
 import aiLight from '../../assets/esmeda/09_AI_Assistant.png';
 import settingsLight from '../../assets/esmeda/10_Settings_General.png';
 import EsmedaModuleGrid, { type ModuleCardItem } from '../react-bits/EsmedaModuleGrid';
@@ -16,17 +20,21 @@ interface Props {
 const { t } = Astro.props;
 
 const rawImages = {
+  documents: documentsLight,
+  invoices: invoicesLight,
   finance: financeLight,
+  tasks: tasksLight,
   health: healthTheme,
   tax: taxLight,
   contracts: contractsTheme,
+  pdfTools: pdfToolsLight,
   ai: aiLight,
 } as const;
 
 const cards: ModuleCardItem[] = await Promise.all(
-  t.modules.items.map(async (item, idx) => {
+  t.modules.items.map(async (item) => {
     const key = (item.imageKey in rawImages ? item.imageKey : 'finance') as keyof typeof rawImages;
-    const optimized = await getImage({ src: rawImages[key], width: idx < 2 ? 1200 : 880, format: 'webp' });
+    const optimized = await getImage({ src: rawImages[key], width: 960, format: 'webp' });
     return {
       tag: item.tag,
       title: item.title,
@@ -40,7 +48,7 @@ const cards: ModuleCardItem[] = await Promise.all(
 const providers = ['Google Gemini', 'OpenAI', 'Anthropic Claude', 'Groq', 'DeepSeek', 'Local Ollama'];
 ---
 
-<section id="modules" class="scroll-mt-[72px] border-t border-[#e2e8f0] bg-[#f4f7fa] py-20 text-[#0f172a] lg:py-24" aria-labelledby="modules-heading">
+<section id="modules" class="scroll-mt-[36px] lg:scroll-mt-[20px] border-t border-[#e2e8f0] bg-[#f4f7fa] py-16 text-[#0f172a] lg:py-20" aria-labelledby="modules-heading">
   <div class="site-wrap">
     <div class="max-w-2xl">
       <h2 id="modules-heading" class="text-[30px] font-medium leading-[1.12] tracking-[-0.025em] text-[#0f172a] sm:text-[40px]">

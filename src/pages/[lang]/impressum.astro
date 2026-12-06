@@ -1,0 +1,16 @@
+---
+import LegalPage from '../../components/sections/LegalPage.astro';
+import { SUPPORTED_LANGUAGES } from '../../i18n/languages';
+import { getTranslations } from '../../i18n';
+
+export function getStaticPaths() {
+  return SUPPORTED_LANGUAGES.map((item) => ({
+    params: { lang: item.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const t = getTranslations(lang);
+---
+
+<LegalPage lang={lang} t={t} kind="impressum" />

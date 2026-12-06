@@ -10,7 +10,7 @@ interface Props {
 const { t, windowsUrl } = Astro.props;
 ---
 
-<section id="download" class="scroll-mt-[72px] border-t border-[#e2e8f0] bg-[#f4f7fa] py-20 text-[#0f172a] lg:py-28" aria-labelledby="download-heading">
+<section id="download" class="scroll-mt-[36px] lg:scroll-mt-[20px] border-t border-[#e2e8f0] bg-[#f4f7fa] py-16 text-[#0f172a] lg:py-20" aria-labelledby="download-heading">
   <div class="site-wrap">
     <div class="max-w-2xl">
       <h2 id="download-heading" class="text-[30px] font-medium leading-[1.12] tracking-[-0.025em] text-[#0f172a] sm:text-[40px]">
@@ -64,8 +64,8 @@ const { t, windowsUrl } = Astro.props;
       </h3>
       <div class="mt-8 divide-y divide-[#e2e8f0] rounded-2xl border border-[#e2e8f0] bg-white">
         {
-          t.faq.items.map((item, idx) => (
-            <details class="group p-6" open={idx === 0}>
+          t.faq.items.map((item) => (
+            <details class="group p-6">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-[#0f172a] sm:text-lg">
                 <span>{item.q}</span>
                 <span class="shrink-0 font-mono text-lg text-[#5a6b82] transition-transform duration-150 group-open:rotate-45" aria-hidden="true">

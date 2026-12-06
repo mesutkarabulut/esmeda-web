@@ -16,7 +16,7 @@
   "hero": {
     "kicker": "Document & Finance OS",
     "h1": "Swiss paperwork, solved locally on your PC",
-    "lead": "Read German, French and Italian official letters in your language, generate DIN 5008 replies and track Swiss QR-Bills without sending a single file to the cloud.",
+    "lead": "Read official letters in German, French, Italian, and even other languages in your own language, generate Letter (DIN 5008) replies in one click, and manage Swiss QR-Bills without sending a single file to the cloud.",
     "primaryCta": "Download for Windows",
     "secondaryCta": "Watch promo film",
     "macosNote": "macOS: Coming soon",
@@ -65,7 +65,7 @@
         "body": "Drop a PDF or photo from Steueramt, Gemeinde or your insurer. Esmeda summarizes deadlines, penalty risks and required steps in your chosen language."
       },
       {
-        "badge": "02 · DIN 5008 Studio",
+        "badge": "02 · Letter (DIN 5008) Studio",
         "title": "Draft compliant Swiss replies in one click",
         "body": "Generate formal German correspondence with millimeter-accurate A4 fold marks, window envelope alignment and three selectable legal tones."
       },
@@ -78,19 +78,31 @@
   },
   "modules": {
     "heading": "Every Swiss household module included",
-    "subheading": "Documents, banking, health insurance, taxes and contracts share one offline SQLite file.",
+    "subheading": "Documents, invoices, banking, health insurance, taxes and contracts share one offline SQLite file.",
     "items": [
+      {
+        "tag": "Documents",
+        "title": "Preview PDFs with OCR and AI summaries",
+        "body": "Archive official letters and attachments, and inspect OCR text, AI summaries, details and notes in one view.",
+        "imageKey": "documents"
+      },
+      {
+        "tag": "Invoices",
+        "title": "Track QR invoices line by line",
+        "body": "Monitor pending, overdue and paid bills, flag recurring fixed expenses and verify payment statuses.",
+        "imageKey": "invoices"
+      },
       {
         "tag": "Finance",
         "title": "Reconcile CAMT.053 and CSV bank statements",
-        "body": "Track CHF, EUR and TRY balances, separate internal transfers from real expenses and match paid bills automatically.",
+        "body": "Track your CHF, EUR, USD and other currency balances, instantly view their equivalent in your chosen default currency, separate internal transfers from real expenses and match paid bills automatically.",
         "imageKey": "finance"
       },
       {
-        "tag": "CORE Terminal",
-        "title": "Ask questions directly against your records",
-        "body": "Query unpaid bills, remaining Franchise or upcoming deadlines by text or voice using local function calling.",
-        "imageKey": "ai"
+        "tag": "Tasks",
+        "title": "Manage actions linked to mail and bills",
+        "body": "Track tasks connected to documents, invoices or tax deadlines by priority and due date in card or table view.",
+        "imageKey": "tasks"
       },
       {
         "tag": "Health & KVG",
@@ -109,10 +121,22 @@
         "title": "Catch Kündigungsfrist notice periods on time",
         "body": "Keep lease, telecom and insurance renewal dates visible and draft cancellation letters before automatic renewal.",
         "imageKey": "contracts"
+      },
+      {
+        "tag": "PDF Tools",
+        "title": "Merge, split, rotate PDFs and generate QR",
+        "body": "Pick files from disk or saved documents to merge, split, rotate PDFs and build QR slips completely offline.",
+        "imageKey": "pdfTools"
+      },
+      {
+        "tag": "CORE Terminal",
+        "title": "Ask questions directly against your records",
+        "body": "Query unpaid bills, remaining Franchise or upcoming deadlines by text or voice using local function calling.",
+        "imageKey": "ai"
       }
     ],
     "privacyHeading": "Local-first storage, your choice of AI engine",
-    "privacyBody": "Esmeda runs a local Python and SQLite backend inside the Tauri desktop app. Documents never sit on an Esmeda cloud server.",
+    "privacyBody": "Esmeda runs a local Python and SQLite backend inside the Tauri desktop app. Documents never sit on an Esmeda cloud server. Esmeda has no central cloud storage.",
     "privacyPoints": [
       {
         "title": "100% local SQLite database",
@@ -156,11 +180,12 @@
       "currency": "CHF",
       "period": "per year",
       "monthlyNote": "9.90 CHF per month equivalent",
+      "taxNote": "Final CHF price, VAT-exempt (not VAT-registered) · Manual renewal on request, no auto-subscription",
       "summary": "Activated inside the app via Swiss bank transfer and offline license key.",
       "points": [
         "Hardware-resistant license across OS reinstalls",
-        "All v0.1.x updates and security patches included",
-        "Direct support and F1 in-app Swiss handbook"
+        "All updates and security patches included",
+        "Direct support and in-app help guide"
       ]
     }
   },
@@ -196,7 +221,7 @@
       },
       {
         "q": "What happens after the 14-day trial ends?",
-        "a": "Your existing database and uploaded PDFs remain readable on your computer. To continue using AI features and updates, activate an annual license for 118.80 CHF."
+        "a": "Your existing database and uploaded PDFs remain readable on your computer, but you cannot add new documents or enter new data. To continue using AI features and updates, activate an annual license for 118.80 CHF."
       },
       {
         "q": "When will the macOS installer be released?",
@@ -205,12 +230,160 @@
     ]
   },
   "footer": {
-    "closeHeading": "Swiss precision for your everyday paperwork",
+    "closeHeading": "Precision for your Swiss everyday paperwork",
     "closeSub": "14-day free trial · Local-first desktop workspace",
     "copyright": "Esmeda · Document & Finance OS",
     "languagesTitle": "Languages",
     "linksTitle": "Project",
     "githubReleases": "GitHub Releases",
+    "legalTitle": "Legal",
+    "impressum": "Impressum",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Disclaimers",
     "privacyNote": "Static showcase site · Zero tracking cookies · Zero forms"
+  },
+  "legal": {
+    "backToHome": "Back to overview",
+    "lastUpdatedLabel": "Last updated",
+    "navLabel": "Legal pages",
+    "impressum": {
+      "metaTitle": "Impressum — Esmeda",
+      "metaDescription": "Operator identification and contact information for Esmeda pursuant to Art. 3 para. 1 lit. s of the Swiss Unfair Competition Act (UWG).",
+      "badge": "Legal Notice · UWG Art. 3",
+      "title": "Impressum",
+      "subtitle": "Information pursuant to Art. 3 para. 1 lit. s of the Swiss Federal Act against Unfair Competition (UWG).",
+      "sections": [
+        {
+          "heading": "Responsible Operator",
+          "paragraphs": [
+            "{name} (Private individual / independent software project; not entered in the commercial register and not VAT-registered)",
+            "{street}, {postalCity}, Switzerland"
+          ]
+        },
+        {
+          "heading": "Contact",
+          "paragraphs": [
+            "Email: {email}",
+            "This website intentionally provides no contact or registration forms; all inquiries are handled directly by email."
+          ]
+        },
+        {
+          "heading": "Software & Distribution",
+          "paragraphs": [
+            "Esmeda (Document & Finance OS) is a local-first desktop application distributed via GitHub Releases ({releasesUrl}).",
+            "Installer packages and updates are cryptographically verified using Minisign before installation."
+          ]
+        },
+        {
+          "heading": "Content & External Links",
+          "paragraphs": [
+            "All information on this static website is compiled with care; however, no guarantee is given for completeness or continuous availability.",
+            "External websites linked from this page (such as GitHub Releases or YouTube) are solely the responsibility of their respective operators."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "metaTitle": "Privacy Policy — Esmeda",
+      "metaDescription": "Information on data processing on this static website under the Swiss Federal Act on Data Protection (FADP / nDSG) and FMG Art. 45c.",
+      "badge": "Data Protection · nDSG / FADP",
+      "title": "Privacy Policy",
+      "subtitle": "Transparent information on technical data processing under Art. 19 FADP (nDSG) and Art. 45c FMG.",
+      "sections": [
+        {
+          "heading": "1. Controller",
+          "paragraphs": [
+            "Responsible for data processing on this website: {name}, {street}, {postalCity}, Switzerland.",
+            "Privacy inquiries and data subject requests can be sent at any time to {email}."
+          ]
+        },
+        {
+          "heading": "2. Static Showcase Architecture",
+          "paragraphs": [
+            "This website is a purely static informational site. It uses zero tracking cookies, zero web analytics tools, and zero contact, newsletter, or account forms.",
+            "The Esmeda desktop application itself stores documents, invoices, and financial data exclusively locally on your device in SQLite; Esmeda operates no central cloud storage."
+          ]
+        },
+        {
+          "heading": "3. Hosting & Server Access Logs",
+          "paragraphs": [
+            "This website is hosted via {hosting}. When accessing pages, technical connection data (IP address, date and time, requested URL, referrer, and browser/OS metadata) is processed in server logs to ensure availability, DDoS protection, and security.",
+            "Because Cloudflare operates a global edge network, technical connection data may be processed outside Switzerland (including in the EU/EEA and the United States) based on adequacy decisions or Standard Contractual Clauses / the Swiss-U.S. Data Privacy Framework (Art. 16–17 FADP)."
+          ]
+        },
+        {
+          "heading": "4. Embedded Videos & Software Downloads",
+          "paragraphs": [
+            "Where YouTube promo videos are enabled, they use privacy-enhanced mode (youtube-nocookie.com) and are only loaded after you actively click play, at which point your IP address and device metadata are transmitted to Google Ireland Limited / Google LLC.",
+            "Clicking a download button directs your browser to GitHub Releases (GitHub, Inc.), which processes your connection data under its own privacy policy."
+          ]
+        },
+        {
+          "heading": "5. Local Language Storage (FMG Art. 45c)",
+          "paragraphs": [
+            "To remember your chosen interface language across visits, this website stores only a single functional key (esmeda_web_lang) in your browser's localStorage.",
+            "This entry is strictly functional, contains no personal identifiers, is never shared with third parties, and can be cleared anytime in your browser settings."
+          ]
+        },
+        {
+          "heading": "6. Your Rights",
+          "paragraphs": [
+            "Under the Swiss Federal Act on Data Protection (FADP) and, where applicable, the EU GDPR, you have the right to request access, correction, deletion, restriction, or release of personal data.",
+            "To exercise your rights, contact {email}. You also have the right to lodge a complaint with the Swiss Federal Data Protection and Information Commissioner (FDPIC / EDÖB)."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Terms & Legal Disclaimers — Esmeda",
+      "metaDescription": "License overview, pricing transparency, no legal or tax advice disclaimer, and Swiss law terms for Esmeda.",
+      "badge": "Terms & Disclaimers · OR / PBV",
+      "title": "Terms & Legal Disclaimers",
+      "subtitle": "Important legal notices, pricing transparency, and liability limits for Esmeda under Swiss law.",
+      "sections": [
+        {
+          "heading": "1. Scope & Provider",
+          "paragraphs": [
+            "These notices apply to the use of this informational website and the Esmeda desktop software provided by {name}, {street}, {postalCity}, Switzerland ({email}).",
+            "By downloading or using the software, you also agree to the license terms presented inside the desktop application."
+          ]
+        },
+        {
+          "heading": "2. No Legal, Tax, or Insurance Advice",
+          "paragraphs": [
+            "Esmeda is a local technical productivity tool. Document summaries, DIN 5008 draft letters, KVG deductible tracking, and Pillar 3a tax estimates do not constitute legal advice, tax advice, or financial/insurance advice.",
+            "No fiduciary, mandate, or advisory relationship is created by using Esmeda. For binding legal or tax decisions, consult a qualified specialist or the relevant authority."
+          ]
+        },
+        {
+          "heading": "3. AI Outputs & User Responsibility",
+          "paragraphs": [
+            "OCR text recognition and AI-generated summaries or draft replies (whether via your own external API key or local Ollama) may contain inaccuracies or omissions.",
+            "You remain solely responsible for verifying all deadlines, amounts, IBANs, reference numbers, and legal wording before sending letters or executing payments."
+          ]
+        },
+        {
+          "heading": "4. Pricing, Trial & Manual Renewal (PBV)",
+          "paragraphs": [
+            "Esmeda includes a {trialDays}-day free evaluation without payment details. The optional annual desktop license costs {price} CHF per year (equivalent to {monthly} CHF per month).",
+            "All displayed CHF prices are final prices excluding VAT, as the operator is not VAT-registered (exempt below the Swiss threshold). Activation takes place in-app via Swiss bank transfer and offline license key, with manual renewal only and no automatic subscription."
+          ]
+        },
+        {
+          "heading": "5. Warranty & Limitation of Liability",
+          "paragraphs": [
+            "Under Art. 100 of the Swiss Code of Obligations (OR), liability for intent and gross negligence remains unaffected. To the extent permitted by Swiss law, liability for slight negligence, indirect damages, missed official deadlines, third-party AI provider outages, or data loss is excluded.",
+            "Because all data is stored locally on your device, you are responsible for creating regular local ZIP backups of your database and documents."
+          ]
+        },
+        {
+          "heading": "6. Governing Law",
+          "paragraphs": [
+            "All legal relationships arising from this website or software use are governed exclusively by Swiss substantive law, excluding the UN Convention on Contracts for the International Sale of Goods (CISG).",
+            "Mandatory statutory consumer protection provisions in the user's country of residence remain reserved where applicable."
+          ]
+        }
+      ]
+    }
   }
 }
