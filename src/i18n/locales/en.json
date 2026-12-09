@@ -44,7 +44,16 @@
       }
     ],
     "pauseLabel": "Pause live card loop",
-    "playLabel": "Resume live card loop"
+    "playLabel": "Resume live card loop",
+    "screenAlts": [
+      "Esmeda dark dashboard overview",
+      "Esmeda document OCR and AI analysis",
+      "Esmeda DIN 5008 official letter studio",
+      "Esmeda Swiss QR-Bill invoice tracking",
+      "Esmeda CAMT.053 finance ledger",
+      "Esmeda KVG health insurance module",
+      "Esmeda CORE AI local terminal"
+    ]
   },
   "video": {
     "heading": "Promo Film",
@@ -53,7 +62,8 @@
     "comingSoonTitle": "English promo film is in production",
     "comingSoonBody": "The Turkish promo film is live now. English, German, French, Italian, Spanish and Portuguese versions follow shortly.",
     "watchLabel": "Play promo film",
-    "readyNote": "Hosted locally during preview; YouTube stream switches on automatically once published."
+    "readyNote": "Hosted locally during preview; YouTube stream switches on automatically once published.",
+    "previewAlt": "Esmeda Document and Finance OS promo video preview"
   },
   "workflow": {
     "heading": "From Swiss mail to clear action",
@@ -74,6 +84,11 @@
         "title": "Parse QR invoices and block duplicate payments",
         "body": "Read IBAN, reference numbers and due dates automatically. Esmeda flags matching bills within 60 days and links medical invoices to your health insurance."
       }
+    ],
+    "stepImageAlts": [
+      "Esmeda document OCR and AI analysis screen",
+      "Esmeda DIN 5008 official letter studio screen",
+      "Esmeda Swiss QR-Bill invoice tracking screen"
     ]
   },
   "modules": {
@@ -155,7 +170,8 @@
         "body": "Desktop updates from esmeda-releases are verified cryptographically before installation."
       }
     ],
-    "providersLabel": "Supported AI engines"
+    "providersLabel": "Supported AI engines",
+    "settingsImageAlt": "Esmeda settings with 7 built-in languages and local controls"
   },
   "pricing": {
     "heading": "Simple local licensing",

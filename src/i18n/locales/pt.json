@@ -44,7 +44,16 @@
       }
     ],
     "pauseLabel": "Pausar cartão animado",
-    "playLabel": "Retomar cartão animado"
+    "playLabel": "Retomar cartão animado",
+    "screenAlts": [
+      "Painel escuro do Esmeda",
+      "OCR de documentos e análise de IA no Esmeda",
+      "Estúdio Carta DIN 5008 no Esmeda",
+      "Controle de faturas QR suíças no Esmeda",
+      "Livro financeiro CAMT.053 no Esmeda",
+      "Módulo de plano de saúde KVG no Esmeda",
+      "Terminal local de IA CORE no Esmeda"
+    ]
   },
   "video": {
     "heading": "Filme Promo",
@@ -53,7 +62,8 @@
     "comingSoonTitle": "Vídeo promocional em português em produção",
     "comingSoonBody": "A versão em turco já está disponível. Em seguida chegam português, alemão, inglês, francês, italiano e espanhol.",
     "watchLabel": "Reproduzir vídeo",
-    "readyNote": "Reproduzido localmente na prévia; o link do YouTube será ativado ao publicar."
+    "readyNote": "Reproduzido localmente na prévia; o link do YouTube será ativado ao publicar.",
+    "previewAlt": "Prévia do vídeo promocional do Esmeda Document and Finance OS"
   },
   "workflow": {
     "heading": "Da carta oficial à ação clara",
@@ -74,6 +84,11 @@
         "title": "Leia códigos QR e evite pagamentos duplicados",
         "body": "Extraia IBAN, referência e vencimento automaticamente. O Esmeda alerta faturas parecidas em 60 dias e vincula contas médicas."
       }
+    ],
+    "stepImageAlts": [
+      "Tela de OCR de documentos e análise de IA do Esmeda",
+      "Tela do Estúdio Carta DIN 5008 do Esmeda",
+      "Tela de controle de faturas QR suíças do Esmeda"
     ]
   },
   "modules": {
@@ -155,7 +170,8 @@
         "body": "As atualizações via esmeda-releases são verificadas criptograficamente antes da instalação."
       }
     ],
-    "providersLabel": "Motores de IA compatíveis"
+    "providersLabel": "Motores de IA compatíveis",
+    "settingsImageAlt": "Configurações do Esmeda com 7 idiomas integrados e controles locais"
   },
   "pricing": {
     "heading": "Licenciamento local simples",

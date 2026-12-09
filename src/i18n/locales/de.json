@@ -44,7 +44,16 @@
       }
     ],
     "pauseLabel": "Karten-Schleife pausieren",
-    "playLabel": "Karten-Schleife fortsetzen"
+    "playLabel": "Karten-Schleife fortsetzen",
+    "screenAlts": [
+      "Esmeda Dashboard im Dunkelmodus",
+      "Esmeda Dokumenten-OCR und KI-Analyse",
+      "Esmeda DIN-5008-Brief-Studio",
+      "Esmeda Schweizer QR-Rechnungsverwaltung",
+      "Esmeda CAMT.053-Finanzbuchhaltung",
+      "Esmeda KVG-Krankenkassenmodul",
+      "Esmeda lokales CORE-KI-Terminal"
+    ]
   },
   "video": {
     "heading": "Promofilm",
@@ -53,7 +62,8 @@
     "comingSoonTitle": "Deutsches Promovideo in Vorbereitung",
     "comingSoonBody": "Die türkische Fassung ist bereits abspielbar. Deutsche, englische, französische, italienische, spanische und portugiesische Videos folgen in Kürze.",
     "watchLabel": "Promofilm abspielen",
-    "readyNote": "Wird während der Vorschau lokal geladen; YouTube-Stream folgt nach Veröffentlichung."
+    "readyNote": "Wird während der Vorschau lokal geladen; YouTube-Stream folgt nach Veröffentlichung.",
+    "previewAlt": "Esmeda Document and Finance OS Promovideo-Vorschau"
   },
   "workflow": {
     "heading": "Vom Behördenbrief zur klaren Handlung",
@@ -74,6 +84,11 @@
         "title": "QR-Codes auslesen und Doppelzahlungen verhindern",
         "body": "Erkennen Sie IBAN, Referenznummer und Fälligkeit automatisch. Esmeda warnt vor Duplikaten innerhalb von 60 Tagen und verknüpft Arztrechnungen."
       }
+    ],
+    "stepImageAlts": [
+      "Esmeda Ansicht für Dokumenten-OCR und KI-Analyse",
+      "Esmeda Ansicht des DIN-5008-Brief-Studios",
+      "Esmeda Ansicht für Schweizer QR-Rechnungen"
     ]
   },
   "modules": {
@@ -155,7 +170,8 @@
         "body": "Updates über esmeda-releases werden vor der Installation per Minisign verifiziert."
       }
     ],
-    "providersLabel": "Unterstützte KI-Anbieter"
+    "providersLabel": "Unterstützte KI-Anbieter",
+    "settingsImageAlt": "Esmeda Einstellungen mit 7 integrierten Sprachen und lokalen Kontrollen"
   },
   "pricing": {
     "heading": "Klare lokale Lizenzierung",

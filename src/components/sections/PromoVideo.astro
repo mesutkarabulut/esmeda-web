@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { Image } from 'astro:assets';
 import logoBanner from '../../assets/esmeda/00_Esmeda_Logo.png';
 import { PROMO_VIDEOS } from '../../config/videos';
@@ -12,7 +14,10 @@ interface Props {
 const { lang, t } = Astro.props;
 const videoEntry = PROMO_VIDEOS[lang] ?? { youtubeId: null, localSrc: null, produced: false };
 const hasYoutube = Boolean(videoEntry.youtubeId);
-const hasLocal = !hasYoutube && Boolean(videoEntry.localSrc);
+const localFileExists =
+  Boolean(videoEntry.localSrc) &&
+  fs.existsSync(path.resolve(process.cwd(), 'public', videoEntry.localSrc!.replace(/^\/+/, '')));
+const hasLocal = !hasYoutube && localFileExists;
 ---
 
 <section id="video" class="border-t border-white/10 bg-[#0a0f1e] py-16 text-[#f8fafc] lg:py-20" aria-labelledby="video-heading">
@@ -39,7 +44,7 @@ const hasLocal = !hasYoutube && Boolean(videoEntry.localSrc);
               >
                 <Image
                   src={logoBanner}
-                  alt="Esmeda promo video preview"
+                  alt={t.video.previewAlt}
                   width={1280}
                   class="h-full w-full object-cover opacity-85"
                 />
@@ -95,7 +100,7 @@ const hasLocal = !hasYoutube && Boolean(videoEntry.localSrc);
               <div class="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-[#060913]">
                 <Image
                   src={logoBanner}
-                  alt="Esmeda Document and Finance OS"
+                  alt={t.video.previewAlt}
                   width={1280}
                   class="h-full w-full object-cover opacity-45"
                 />

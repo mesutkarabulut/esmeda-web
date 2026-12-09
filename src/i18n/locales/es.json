@@ -44,7 +44,16 @@
       }
     ],
     "pauseLabel": "Pausar animación de la tarjeta",
-    "playLabel": "Reanudar animación de la tarjeta"
+    "playLabel": "Reanudar animación de la tarjeta",
+    "screenAlts": [
+      "Panel oscuro de Esmeda",
+      "OCR de documentos y análisis con IA de Esmeda",
+      "Estudio Carta DIN 5008 de Esmeda",
+      "Seguimiento de facturas QR suizas de Esmeda",
+      "Registro financiero CAMT.053 de Esmeda",
+      "Módulo de seguro médico KVG de Esmeda",
+      "Terminal local de IA CORE de Esmeda"
+    ]
   },
   "video": {
     "heading": "Vídeo Promo",
@@ -53,7 +62,8 @@
     "comingSoonTitle": "Vídeo promocional en español en preparación",
     "comingSoonBody": "La versión en turco ya está disponible. Próximamente llegarán español, alemán, inglés, francés, italiano y portugués.",
     "watchLabel": "Reproducir vídeo",
-    "readyNote": "Se reproduce en local durante la vista previa; el enlace de YouTube se activará al publicarse."
+    "readyNote": "Se reproduce en local durante la vista previa; el enlace de YouTube se activará al publicarse.",
+    "previewAlt": "Vista previa del vídeo promocional de Esmeda Document and Finance OS"
   },
   "workflow": {
     "heading": "De la carta oficial a la acción clara",
@@ -74,6 +84,11 @@
         "title": "Lee códigos QR y evita pagos duplicados",
         "body": "Extrae IBAN, referencia y fecha límite automáticamente. Esmeda detecta facturas similares en 60 días y vincula gastos médicos."
       }
+    ],
+    "stepImageAlts": [
+      "Pantalla de OCR de documentos y análisis IA en Esmeda",
+      "Pantalla del Estudio Carta DIN 5008 en Esmeda",
+      "Pantalla de seguimiento de facturas QR suizas en Esmeda"
     ]
   },
   "modules": {
@@ -155,7 +170,8 @@
         "body": "Las actualizaciones desde esmeda-releases se verifican criptográficamente antes de instalarse."
       }
     ],
-    "providersLabel": "Motores de IA compatibles"
+    "providersLabel": "Motores de IA compatibles",
+    "settingsImageAlt": "Configuración de Esmeda con 7 idiomas integrados y controles locales"
   },
   "pricing": {
     "heading": "Licencia local sencilla",

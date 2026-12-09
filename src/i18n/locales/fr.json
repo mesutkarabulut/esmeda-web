@@ -44,7 +44,16 @@
       }
     ],
     "pauseLabel": "Mettre la boucle en pause",
-    "playLabel": "Reprendre la boucle"
+    "playLabel": "Reprendre la boucle",
+    "screenAlts": [
+      "Tableau de bord sombre Esmeda",
+      "OCR de documents et analyse IA Esmeda",
+      "Studio Lettre DIN 5008 Esmeda",
+      "Suivi des QR-factures suisses Esmeda",
+      "Journal financier CAMT.053 Esmeda",
+      "Module assurance maladie LAMal Esmeda",
+      "Terminal IA local CORE Esmeda"
+    ]
   },
   "video": {
     "heading": "Film Promo",
@@ -53,7 +62,8 @@
     "comingSoonTitle": "La vidéo promotionnelle en français arrive bientôt",
     "comingSoonBody": "La version turque est déjà disponible. Les versions française, allemande, anglaise, italienne, espagnole et portugaise suivront prochainement.",
     "watchLabel": "Lire le film promo",
-    "readyNote": "Lecture locale pendant l'aperçu ; flux YouTube activé dès publication."
+    "readyNote": "Lecture locale pendant l'aperçu ; flux YouTube activé dès publication.",
+    "previewAlt": "Aperçu de la vidéo promotionnelle Esmeda Document and Finance OS"
   },
   "workflow": {
     "heading": "Du courrier administratif à l'action claire",
@@ -74,6 +84,11 @@
         "title": "Lire les QR-codes et éviter les doublons",
         "body": "Extraction automatique de l'IBAN, des références et de l'échéance. Alerte sur les factures similaires sous 60 jours et lien avec la LAMal."
       }
+    ],
+    "stepImageAlts": [
+      "Écran Esmeda d'OCR et d'analyse IA des documents",
+      "Écran Esmeda du Studio Lettre DIN 5008",
+      "Écran Esmeda de suivi des QR-factures suisses"
     ]
   },
   "modules": {
@@ -155,7 +170,8 @@
         "body": "Chaque mise à jour depuis esmeda-releases est vérifiée cryptographiquement avant installation."
       }
     ],
-    "providersLabel": "Moteurs IA pris en charge"
+    "providersLabel": "Moteurs IA pris en charge",
+    "settingsImageAlt": "Paramètres Esmeda avec 7 langues intégrées et contrôles locaux"
   },
   "pricing": {
     "heading": "Licence locale transparente",

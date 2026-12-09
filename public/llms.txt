@@ -1,0 +1,50 @@
+# Esmeda — Document & Finance OS
+
+> Local-first desktop workspace for Swiss everyday paperwork and finances. Understand official Swiss letters (Steueramt, Gemeinde, insurers) in your own language, draft DIN 5008 replies, and track Swiss QR-Bills, CAMT.053 bank statements, KVG health insurance costs, and Pillar 3a checklists in 100% local SQLite — with zero central Esmeda cloud storage.
+
+## Key Facts
+
+- **Product name:** Esmeda (Document & Finance OS)
+- **Official website:** https://esmeda.ch/
+- **Architecture:** Local-first desktop application (Tauri + local Python/FastAPI + 100% local SQLite database stored on the user's computer)
+- **Cloud storage:** None. Esmeda does not operate central cloud storage for user documents or financial records.
+- **AI options:** Bring your own API key (Google Gemini, OpenAI, Anthropic Claude, Groq, DeepSeek) or run 100% offline with local Ollama.
+- **Update verification:** Cryptographically signed releases via Minisign (`mesutkarabulut/esmeda-releases`).
+- **Platform availability:**
+  - Windows 10 & 11 (64-bit, NSIS installer): Available now via https://github.com/mesutkarabulut/esmeda-releases/releases/latest
+  - macOS (Apple Silicon & Intel): Coming soon (not yet released)
+- **Pricing & licensing:**
+  - 14-day free trial with full module access (no credit card required, hardware-bound local trial tracking)
+  - Annual desktop license: 118.80 CHF/year (9.90 CHF/month equivalent; VAT-exempt / ohne MWST final price; manual renewal only, no automatic subscription)
+- **Built-in languages (7):** English (`en`), Deutsch (`de`), Türkçe (`tr`), Français (`fr`), Italiano (`it`), Español (`es`), Português (`pt`), plus dynamic `.langpack.json` support.
+- **Operator:** Mesut Karabulut, Brunnmattstrasse 4, 4106 Therwil, Switzerland (`mesutkarabulut64100@gmail.com`).
+- **Disclaimer:** Esmeda is a local technical productivity tool. It does not provide legal, tax, or insurance advice.
+
+## Core Modules
+
+- **Documents & OCR:** Archive PDFs and scans; extract deadlines, penalty risks, and plain-language summaries from Swiss official letters (`Steueramt`, `Gemeinde`, insurers).
+- **Letter Studio (DIN 5008):** Generate formal German replies with millimeter-accurate A4 fold marks, window-envelope alignment, and three selectable tones.
+- **Swiss QR-Bills:** Automatically parse IBAN, reference numbers, and due dates, detect potential duplicate invoices within 60 days, and link medical bills to KVG.
+- **Finance & CAMT.053:** Reconcile `CAMT.053` XML and CSV bank statements, track multi-currency balances (`CHF`, `EUR`, `USD`, etc.), separate internal transfers, and match paid invoices.
+- **Tasks:** Track document- and invoice-linked deadlines in card or table views.
+- **Health & KVG:** Monitor annual Swiss health insurance `Franchise` (300–2,500 CHF), the 700 CHF adult `Selbstbehalt` copay cap, and insurer reimbursements.
+- **Tax & Pillar 3a (`Säule 3a`):** Prepare cantonal tax document checklists and estimate year-end Pillar 3a tax deductions.
+- **Contracts:** Track cancellation notice periods (`Kündigungsfrist`) for rent, internet, and insurance contracts before auto-renewal.
+- **Offline PDF Tools:** Merge, split, rotate PDFs, and generate QR codes locally offline.
+- **CORE Terminal:** Query local documents, unpaid bills, remaining `Franchise`, and upcoming deadlines via local function calling.
+
+## Language Editions
+
+- [English](https://esmeda.ch/en/): Main English product overview, pricing, FAQ, and Windows download
+- [Deutsch](https://esmeda.ch/de/): German edition (Schweizer Dokumente & Finanzen)
+- [Türkçe](https://esmeda.ch/tr/): Turkish edition (İsviçre Evrak & Finans Yönetimi)
+- [Français](https://esmeda.ch/fr/): French edition (Courriers suisses, QR-factures et LAMal)
+- [Italiano](https://esmeda.ch/it/): Italian edition (Documenti svizzeri, fatture QR e LAMal)
+- [Español](https://esmeda.ch/es/): Spanish edition (Cartas oficiales suizas y facturas QR)
+- [Português](https://esmeda.ch/pt/): Portuguese edition (Cartas oficiais suíças e faturas QR)
+
+## Legal & Privacy
+
+- [Impressum (EN)](https://esmeda.ch/en/impressum/): Mandatory Swiss operator disclosure (UWG Art. 3)
+- [Privacy Policy (EN)](https://esmeda.ch/en/privacy/): Static site with zero forms and zero tracking cookies (nDSG / FMG Art. 45c)
+- [Terms & Disclaimers (EN)](https://esmeda.ch/en/terms/): Licensing terms and non-advisory disclaimer (OR / PBV)

@@ -44,7 +44,16 @@
       }
     ],
     "pauseLabel": "Metti in pausa la scheda",
-    "playLabel": "Riprendi la scheda"
+    "playLabel": "Riprendi la scheda",
+    "screenAlts": [
+      "Dashboard scura di Esmeda",
+      "OCR documenti e analisi IA di Esmeda",
+      "Studio Lettera DIN 5008 di Esmeda",
+      "Gestione fatture QR svizzere di Esmeda",
+      "Registro finanziario CAMT.053 di Esmeda",
+      "Modulo cassa malati LAMal di Esmeda",
+      "Terminale IA locale CORE di Esmeda"
+    ]
   },
   "video": {
     "heading": "Video Promo",
@@ -53,7 +62,8 @@
     "comingSoonTitle": "Video promozionale in italiano in arrivo",
     "comingSoonBody": "La versione turca è già disponibile. Seguiranno italiano, tedesco, inglese, francese, spagnolo e portoghese.",
     "watchLabel": "Riproduci il video",
-    "readyNote": "Riprodotto in locale durante l'anteprima; lo streaming YouTube si attiva alla pubblicazione."
+    "readyNote": "Riprodotto in locale durante l'anteprima; lo streaming YouTube si attiva alla pubblicazione.",
+    "previewAlt": "Anteprima video promozionale Esmeda Document and Finance OS"
   },
   "workflow": {
     "heading": "Dalla lettera ufficiale all'azione concreta",
@@ -74,6 +84,11 @@
         "title": "Leggi i codici QR ed evita doppi pagamenti",
         "body": "Estrai IBAN, numero di riferimento e scadenza in automatico. Esmeda segnala duplicati entro 60 giorni e collega le fatture mediche."
       }
+    ],
+    "stepImageAlts": [
+      "Schermata Esmeda per OCR documenti e analisi IA",
+      "Schermata Esmeda per Studio Lettera DIN 5008",
+      "Schermata Esmeda per fatture QR svizzere"
     ]
   },
   "modules": {
@@ -155,7 +170,8 @@
         "body": "Ogni aggiornamento da esmeda-releases viene verificato crittograficamente prima dell'installazione."
       }
     ],
-    "providersLabel": "Motori IA supportati"
+    "providersLabel": "Motori IA supportati",
+    "settingsImageAlt": "Impostazioni Esmeda con 7 lingue integrate e controlli locali"
   },
   "pricing": {
     "heading": "Licenza locale trasparente",

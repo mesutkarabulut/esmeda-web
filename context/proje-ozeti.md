@@ -20,8 +20,9 @@ Esmeda Web, `D:\AIPROJELERI\Esmeda` konumunda geliştirilen yerel öncelikli (*l
 
 - Astro + Tailwind CSS v4 + React Bits (`@astrojs/react` adaları) tabanlı tam statik web sitesi.
 - 7 çekirdek dil (`tr`, `de`, `en`, `fr`, `it`, `es`, `pt`) ve gelecekte RTL dahil yeni dillere genişleyebilen `src/i18n/languages.ts` mimarisi.
+- 7 dilde İsviçre mevzuatına uyumlu `Impressum` (`UWG`), `Privacy` (`nDSG` / `FMG Art. 45c`) ve `Terms & Disclaimers` (`OR` / `PBV`) sayfaları.
 - Dile göre YouTube reklam videosu altyapısı (hazır olmayan dillerde "Yakında" rozeti).
-- 14 gün ücretsiz deneme ve 118.80 CHF/yıl şeffaf lisanslama sunumu.
+- 14 gün ücretsiz deneme ve 118.80 CHF/yıl (KDV muaf / manuel yenileme) şeffaf lisanslama sunumu.
 
 ## Kapsam dışında kalanlar
 
@@ -31,14 +32,17 @@ Esmeda Web, `D:\AIPROJELERI\Esmeda` konumunda geliştirilen yerel öncelikli (*l
 
 ## Mevcut durum
 
-- Astro 5 + Tailwind CSS v4 + React Bits kurulumu ve 7 dilli (`tr`, `de`, `en`, `fr`, `it`, `es`, `pt`) statik tanıtım sitesi tamamlandı.
-- `npm run check:i18n`, `npm run build` (`astro check && astro build`), 7 dilde `copy-lint.mjs` ve masaüstü (`1440×900`) / mobil (`390×844`) tarayıcı doğrulamaları başarıyla geçti.
+- Astro 5 + Tailwind CSS v4 + React Bits kurulumu, 7 dilli (`tr`, `de`, `en`, `fr`, `it`, `es`, `pt`) ana tanıtım sayfaları ve 21 yasal sayfa (`impressum`, `privacy`, `terms`) dahil toplam 28 statik sayfa tamamlandı.
+- `npm run check:i18n` (`244` yaprak anahtar) ve `npm run build` (`astro check && astro build`) başarıyla geçti.
 - Türkçe reklam videosu (`Reklam_1_TR.mp4`) YouTube yüklemesi öncesinde `context/kaynaklar/ses-ve-video/` altında arşivlendi ve `.gitignore` kapsamına alındı.
+- Planlanan yayın altyapısı Cloudflare Pages’dir; canlı alan adı `esmeda.ch` (`https://esmeda.ch`) olarak belirlenmiştir.
 
 ## Önemli konumlar
 
 - `src/pages/index.astro`: Tarayıcı dili algılayıcısı ve `'en'` yedekli kök yönlendirici.
-- `src/pages/[lang]/index.astro`: Tüm diller için statik sayfa üreteci.
+- `src/pages/[lang]/index.astro`: Tüm diller için ana statik sayfa üreteci.
+- `src/pages/[lang]/{impressum,privacy,terms}.astro` & `src/components/sections/LegalPage.astro`: 7 dilde yasal bilgilendirme sayfaları.
+- `src/config/site.ts`: Site sabitleri, fiyat/sürüm ayarları ve operatör künye/barındırma bilgileri.
 - `src/i18n/`: Dil kaydı (`languages.ts`) ve `locales/*.json` sözlükleri.
 - `src/components/sections/` & `src/components/react-bits/`: Astro sayfa bölümleri ve React Bits etkileşimli adaları.
 - `src/assets/esmeda/`: Esmeda v0.1.12 logosu, ikonu ve gerçek uygulama ekran görüntüleri.

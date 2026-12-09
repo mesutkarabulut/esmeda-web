@@ -1,5 +1,8 @@
 ---
 import { SUPPORTED_LANGUAGES, DEFAULT_LOCALE, LOCALE_CODES } from '../i18n/languages';
+import { SITE_CONFIG } from '../config/site';
+
+const siteBase = Astro.site ?? SITE_CONFIG.siteUrl;
 ---
 
 <!doctype html>
@@ -12,10 +15,10 @@ import { SUPPORTED_LANGUAGES, DEFAULT_LOCALE, LOCALE_CODES } from '../i18n/langu
     <meta name="robots" content="noindex" />
     {
       SUPPORTED_LANGUAGES.map((l) => (
-        <link rel="alternate" hreflang={l.hreflang} href={`/${l.code}/`} />
+        <link rel="alternate" hreflang={l.hreflang} href={new URL(`/${l.code}/`, siteBase).toString()} />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={`/${DEFAULT_LOCALE}/`} />
+    <link rel="alternate" hreflang="x-default" href={new URL(`/${DEFAULT_LOCALE}/`, siteBase).toString()} />
     <script is:inline define:vars={{ supported: LOCALE_CODES, fallback: DEFAULT_LOCALE }}>
       (function () {
         try {

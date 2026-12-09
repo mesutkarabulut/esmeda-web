@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://esmeda.example';
+const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://esmeda.ch';
 
 export default defineConfig({
   site: SITE_URL,

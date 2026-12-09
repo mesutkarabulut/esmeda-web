@@ -4,9 +4,16 @@ Bu dosya projenin aktif hedeflerini, önceliklerini ve başarı ölçütlerini i
 
 ## Aktif hedefler
 
-- 7 çekirdek dilde (`tr`, `de`, `en`, `fr`, `it`, `es`, `pt`) sıfır eksik anahtar ile çalışan statik tanıtım sitesini yayına hazır tutmak.
-- Türkçe reklam videosu (`Reklam_1_TR.mp4`) ve ardından diğer 6 dilin videoları YouTube'a yüklendikçe `src/config/videos.ts` üzerinden ilgili YouTube kimliklerini bağlamak.
-- Alan adı satın alındığında `PUBLIC_SITE_URL` / `astro.config.mjs` üzerinden tek noktadan canlı alan adına geçmek.
+- 7 çekirdek dilde (`tr`, `de`, `en`, `fr`, `it`, `es`, `pt`) sıfır eksik anahtar ile çalışan statik tanıtım sitesini ve yasal sayfalarını (`impressum`, `privacy`, `terms`) Cloudflare Pages üzerinde yayına hazır tutmak.
+- Canlı alan adı `esmeda.ch` (`https://esmeda.ch`, 2026-12-09) olarak kesinleşmiş olup `astro.config.mjs` ve `src/config/site.ts` varsayılanına işlenmiştir (`zefix.admin.ch` ve `swissreg.ch` sorgulamaları 2026-12-08 tarihinde yapılmış ve çakışan kayıt bulunmamıştır); sıradaki adımlar Cloudflare Pages yayını, YouTube Marka Kanalı açılışı (`youtube-ve-buyume-plani.md`, hazır `youtube-assets/` görselleriyle) ve `src/config/videos.ts` entegrasyonunu tamamlamaktır.
+- Cloudflare Pages ortamında `PUBLIC_SITE_URL=https://esmeda.ch` tanımlayarak `canonical`, `hreflang`, `robots.txt`, `llms.txt` ve `sitemap-index.xml` çıktılarının canlı alan adına işaret etmesini sağlamak.
+
+## Yayın öncesi ve ticari büyüme hatırlatmaları
+
+- **Alan adı ve canlı URL:** `https://esmeda.ch` alan adı kesinleşmiştir; Cloudflare Pages ortam değişkenlerinde `PUBLIC_SITE_URL=https://esmeda.ch` olarak tanımlanmalıdır.
+- **Marka ve sicil kontrolü (Tamamlandı — 2026-12-08):** Kullanıcı tarafından `zefix.admin.ch` ve `swissreg.ch` üzerinde `Esmeda` sorgulaması yaptırılmış olup çakışan kayıt bulunmamıştır (not: benzer yazılış/ses benzerliği veya uluslararası tesciller için yayın sonrası marka tescili düşünülürse IGE/WIPO üzerinden ayrıca değerlendirilebilir).
+- **AHV eşiği (`CHF 2'500`):** Satışlardan elde edilen yıllık net kâr (`Reingewinn`) `CHF 2'500` sınırını aşarsa kanton `Ausgleichskasse` üzerinden AHV kaydı başlatılmalıdır.
+- **Ticaret Sicili ve KDV eşiği (`CHF 100'000`):** Yıllık brüt ciro (`Bruttoumsatz`) `CHF 100'000` sınırına yaklaşırsa/ulaşırsa Ticaret Sicili (`Handelsregister`) ve KDV (`MWST`, `%8.1`) kaydı yapılmalı; ardından sitedeki KDV muafiyet (`ohne MWST`) notu güncellenmelidir.
 
 ## Öncelik sırası
 

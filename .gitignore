@@ -12,6 +12,7 @@ dist/
 *.mp4
 *.mov
 *.webm
+youtube-assets/
 
 # OS & Editor
 .DS_Store

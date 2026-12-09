@@ -14,9 +14,9 @@ interface Props {
 
 const { t } = Astro.props;
 const stepImages = [
-  { light: docAiLight, dark: docAiDark, alt: 'Esmeda document OCR and AI analysis' },
-  { light: lettersLatte, dark: lettersDark, alt: 'Esmeda DIN 5008 official letter studio' },
-  { light: invoicesLight, dark: invoicesDark, alt: 'Esmeda Swiss QR-Bill invoice tracking' },
+  { light: docAiLight, dark: docAiDark, alt: t.workflow.stepImageAlts[0] },
+  { light: lettersLatte, dark: lettersDark, alt: t.workflow.stepImageAlts[1] },
+  { light: invoicesLight, dark: invoicesDark, alt: t.workflow.stepImageAlts[2] },
 ];
 ---
 

@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
 import { SUPPORTED_LANGUAGES, getLanguageConfig } from '../i18n/languages';
+import { SITE_CONFIG } from '../config/site';
 import type { TranslationDictionary } from '../i18n';
 import logoBanner from '../assets/esmeda/00_Esmeda_Logo.png';
 
@@ -10,14 +12,16 @@ interface Props {
   pagePath?: string;
   metaTitle?: string;
   metaDescription?: string;
+  jsonLd?: Record<string, unknown> | null;
 }
 
-const { lang, t, pagePath = '', metaTitle, metaDescription } = Astro.props;
+const { lang, t, pagePath = '', metaTitle, metaDescription, jsonLd = null } = Astro.props;
 const langConfig = getLanguageConfig(lang);
 const normalizedPath = pagePath ? `${pagePath.replace(/^\/+|\/+$/g, '')}/` : '';
-const siteBase = Astro.site ?? 'https://esmeda.example';
+const siteBase = Astro.site ?? SITE_CONFIG.siteUrl;
 const canonicalUrl = new URL(`/${langConfig.code}/${normalizedPath}`, siteBase);
-const ogImageUrl = new URL(logoBanner.src, siteBase);
+const ogImage = await getImage({ src: logoBanner, width: 1200, format: 'png' });
+const ogImageUrl = new URL(ogImage.src, siteBase);
 const resolvedTitle = metaTitle ?? t.meta.title;
 const resolvedDescription = metaDescription ?? t.meta.description;
 ---
@@ -27,6 +31,7 @@ const resolvedDescription = metaDescription ?? t.meta.description;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="index, follow" />
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
     <title>{resolvedTitle}</title>
@@ -48,14 +53,27 @@ const resolvedDescription = metaDescription ?? t.meta.description;
       href={new URL(`/en/${normalizedPath}`, siteBase).toString()}
     />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:locale" content={langConfig.ogLocale} />
+    {
+      SUPPORTED_LANGUAGES.filter((l) => l.code !== langConfig.code).map((l) => (
+        <meta property="og:locale:alternate" content={l.ogLocale} />
+      ))
+    }
     <meta property="og:title" content={resolvedTitle} />
     <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={canonicalUrl.toString()} />
     <meta property="og:image" content={ogImageUrl.toString()} />
+    {ogImage.attributes.width && <meta property="og:image:width" content={String(ogImage.attributes.width)} />}
+    {ogImage.attributes.height && <meta property="og:image:height" content={String(ogImage.attributes.height)} />}
+    <meta property="og:image:alt" content={resolvedTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={resolvedTitle} />
     <meta name="twitter:description" content={resolvedDescription} />
+    <meta name="twitter:image" content={ogImageUrl.toString()} />
+    <meta name="twitter:image:alt" content={resolvedTitle} />
     <meta name="theme-color" content="#060913" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="bg-[#060913] text-[#0f172a] antialiased selection:bg-[#2563eb] selection:text-white">
     <slot />

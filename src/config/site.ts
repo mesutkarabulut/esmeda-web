@@ -1,6 +1,7 @@
 export const SITE_CONFIG = {
   brandName: 'Esmeda',
   brandSubtitle: 'Document & Finance OS',
+  siteUrl: 'https://esmeda.ch',
   tagline: 'Local-First · AI-Powered · Precision for Swiss Documents',
   versionFallback: '0.1.12',
   trialDays: 14,

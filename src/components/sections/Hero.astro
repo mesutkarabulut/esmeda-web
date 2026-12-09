@@ -22,13 +22,13 @@ interface Props {
 const { t, windowsUrl } = Astro.props;
 
 const rawScreens = [
-  { src: dashDark, alt: 'Esmeda Dark Dashboard', label: '01 · Dashboard' },
-  { src: docAiLight, alt: 'Esmeda Document OCR and AI Analysis', label: '02 · Documents & AI' },
-  { src: lettersLatte, alt: 'Esmeda DIN 5008 Letter Studio', label: '03 · DIN 5008 Studio' },
-  { src: invoicesLight, alt: 'Esmeda Swiss QR-Bill Invoices', label: '04 · Swiss QR-Bills' },
-  { src: financeLight, alt: 'Esmeda Finance Ledger', label: '05 · CAMT.053 Finance' },
-  { src: healthSage, alt: 'Esmeda Health Insurance KVG', label: '06 · Health & KVG' },
-  { src: aiLight, alt: 'Esmeda CORE AI Terminal', label: '07 · CORE Terminal' },
+  { src: dashDark, alt: t.hero.screenAlts[0], label: '01 · Dashboard' },
+  { src: docAiLight, alt: t.hero.screenAlts[1], label: '02 · Documents & AI' },
+  { src: lettersLatte, alt: t.hero.screenAlts[2], label: '03 · DIN 5008 Studio' },
+  { src: invoicesLight, alt: t.hero.screenAlts[3], label: '04 · Swiss QR-Bills' },
+  { src: financeLight, alt: t.hero.screenAlts[4], label: '05 · CAMT.053 Finance' },
+  { src: healthSage, alt: t.hero.screenAlts[5], label: '06 · Health & KVG' },
+  { src: aiLight, alt: t.hero.screenAlts[6], label: '07 · CORE Terminal' },
 ] as const;
 
 const loopFrames: ScreenFrame[] = await Promise.all(
@@ -55,7 +55,7 @@ const loopFrames: ScreenFrame[] = await Promise.all(
 
   <div class="pointer-events-none absolute inset-0 hidden opacity-65 motion-reduce:hidden sm:block" aria-hidden="true">
     <LightRays
-      client:load
+      client:idle
       raysOrigin="top-center"
       raysColor="#38bdf8"
       raysSpeed={0.85}
@@ -72,7 +72,7 @@ const loopFrames: ScreenFrame[] = await Promise.all(
 
   <!-- Full-hero orbiting document constellation backdrop -->
   <div class="pointer-events-none absolute inset-0 z-0 opacity-85 motion-reduce:hidden" aria-hidden="true">
-    <DocumentOrbitCanvas client:load centerXRatio={0.5} centerYRatio={0.62} />
+    <DocumentOrbitCanvas client:idle centerXRatio={0.5} centerYRatio={0.62} />
   </div>
 
   <div class="site-wrap relative z-10">

@@ -44,7 +44,16 @@
       }
     ],
     "pauseLabel": "Canlı kart döngüsünü duraklat",
-    "playLabel": "Canlı kart döngüsünü sürdür"
+    "playLabel": "Canlı kart döngüsünü sürdür",
+    "screenAlts": [
+      "Esmeda koyu tema kontrol paneli",
+      "Esmeda belge OCR ve yapay zekâ analizi",
+      "Esmeda DIN 5008 resmi mektup stüdyosu",
+      "Esmeda İsviçre QR fatura takibi",
+      "Esmeda CAMT.053 finans ve banka eşleştirme",
+      "Esmeda KVG sağlık sigortası modülü",
+      "Esmeda CORE yerel yapay zekâ terminali"
+    ]
   },
   "video": {
     "heading": "Tanıtım Filmi",
@@ -53,7 +62,8 @@
     "comingSoonTitle": "Bu dil için tanıtım filmi hazırlanıyor",
     "comingSoonBody": "Türkçe tanıtım filmimiz şu anda yayında; diğer dillerin seslendirmeli videoları sırayla eklenecektir.",
     "watchLabel": "Türkçe tanıtım filmini oynat",
-    "readyNote": "Şimdilik yerel akış üzerinden oynatılır; YouTube bağlantısı eklendiğinde otomatik güncellenir."
+    "readyNote": "Şimdilik yerel akış üzerinden oynatılır; YouTube bağlantısı eklendiğinde otomatik güncellenir.",
+    "previewAlt": "Esmeda Document and Finance OS tanıtım filmi önizlemesi"
   },
   "workflow": {
     "heading": "Resmi mektuptan net aksiyona",
@@ -74,6 +84,11 @@
         "title": "QR faturaları okuyun, mükerrer ödemeyi önleyin",
         "body": "IBAN, referans numarası ve son ödeme tarihini otomatik çıkarın. Esmeda 60 gün içindeki benzer faturaları uyarır ve sağlık faturalarını KVG'ye bağlar."
       }
+    ],
+    "stepImageAlts": [
+      "Esmeda belge OCR ve yapay zekâ analiz ekranı",
+      "Esmeda DIN 5008 resmi mektup stüdyosu ekranı",
+      "Esmeda İsviçre QR fatura takip ekranı"
     ]
   },
   "modules": {
@@ -155,7 +170,8 @@
         "body": "esmeda-releases üzerinden gelen masaüstü güncellemeleri kurulmadan önce imzayla doğrulanır."
       }
     ],
-    "providersLabel": "Desteklenen yapay zekâ motorları"
+    "providersLabel": "Desteklenen yapay zekâ motorları",
+    "settingsImageAlt": "Esmeda ayarları, 7 yerleşik dil ve yerel kontrol seçenekleri"
   },
   "pricing": {
     "heading": "Şeffaf yerel lisanslama",

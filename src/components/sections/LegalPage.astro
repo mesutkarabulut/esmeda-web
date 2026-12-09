@@ -4,6 +4,7 @@ import Navbar from './Navbar.astro';
 import Footer from './Footer.astro';
 import { SITE_CONFIG } from '../../config/site';
 import { formatTemplate, type TranslationDictionary } from '../../i18n';
+import { buildLegalJsonLd } from '../../lib/structuredData';
 
 interface Props {
   lang: string;
@@ -13,6 +14,19 @@ interface Props {
 
 const { lang, t, kind } = Astro.props;
 const doc = t.legal[kind];
+const siteBase = Astro.site ?? SITE_CONFIG.siteUrl;
+const canonicalUrl = new URL(`/${lang}/${kind}/`, siteBase).toString();
+const kindLabel =
+  kind === 'impressum' ? t.footer.impressum : kind === 'privacy' ? t.footer.privacy : t.footer.terms;
+const legalJsonLd = buildLegalJsonLd({
+  lang,
+  siteBase,
+  canonicalUrl,
+  title: doc.metaTitle,
+  description: doc.metaDescription,
+  kindLabel,
+  homeLabel: SITE_CONFIG.brandName,
+});
 
 const templateVars = {
   name: SITE_CONFIG.operator.name,
@@ -39,6 +53,7 @@ const legalTabs = [
   pagePath={kind}
   metaTitle={doc.metaTitle}
   metaDescription={doc.metaDescription}
+  jsonLd={legalJsonLd}
 >
   <Navbar lang={lang} t={t} pagePath={kind} />
 

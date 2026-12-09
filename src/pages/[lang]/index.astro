@@ -7,10 +7,15 @@ import WorkflowChapters from '../../components/sections/WorkflowChapters.astro';
 import ModulesAndPrivacy from '../../components/sections/ModulesAndPrivacy.astro';
 import Pricing from '../../components/sections/Pricing.astro';
 import DownloadAndFaq from '../../components/sections/DownloadAndFaq.astro';
+import { getImage } from 'astro:assets';
 import Footer from '../../components/sections/Footer.astro';
 import { SUPPORTED_LANGUAGES } from '../../i18n/languages';
 import { getTranslations } from '../../i18n';
 import { getLatestRelease } from '../../lib/releases';
+import { buildHomeJsonLd } from '../../lib/structuredData';
+import { SITE_CONFIG } from '../../config/site';
+import { PROMO_VIDEOS } from '../../config/videos';
+import dashImage from '../../assets/esmeda/01_Dashboard.png';
 
 export function getStaticPaths() {
   return SUPPORTED_LANGUAGES.map((item) => ({
@@ -21,9 +26,23 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const t = getTranslations(lang);
 const release = await getLatestRelease();
+const siteBase = Astro.site ?? SITE_CONFIG.siteUrl;
+const canonicalUrl = new URL(`/${lang}/`, siteBase).toString();
+const optimizedScreenshot = await getImage({ src: dashImage, width: 1280, format: 'webp' });
+const screenshotUrl = new URL(optimizedScreenshot.src, siteBase).toString();
+const youtubeId = PROMO_VIDEOS[lang]?.youtubeId ?? null;
+const homeJsonLd = buildHomeJsonLd({
+  lang,
+  siteBase,
+  canonicalUrl,
+  imageUrl: screenshotUrl,
+  t,
+  release,
+  youtubeId,
+});
 ---
 
-<BaseLayout lang={lang} t={t}>
+<BaseLayout lang={lang} t={t} jsonLd={homeJsonLd}>
   <Navbar lang={lang} t={t} />
   <main id="top">
     <Hero t={t} windowsUrl={release.windowsUrl} />

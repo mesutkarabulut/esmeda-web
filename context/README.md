@@ -13,6 +13,7 @@ Bu dosya `context/` klasörünün ana haritasıdır. Proje bağlamını tek baş
 
 - `hedefler.md`: Önceliklendirme, planlama, strateji veya başarı değerlendirmesi yapılırken.
 - `kararlar.md`: Yeni karar alınırken, önceki bir karar sorgulanırken veya çelişki ihtimali varsa.
+- `lansman-ve-seo-takip.md`: Canlı yayın, Google/AI arama görünürlüğü (SEO/GEO), YouTube ve lansman adımlarını sırayla takip ederken.
 - `kaynaklar/README.md`: Kaynak eklenecekse veya kaynaklara dayalı inceleme yapılacaksa.
 - `kaynaklar/kaynak-indeksi.md`: Belirli bir PDF, tablo, görsel, bağlantı, ses veya video aranıyorsa.
 
@@ -24,6 +25,8 @@ Bu dosya `context/` klasörünün ana haritasıdır. Proje bağlamını tek baş
 | `hedefler.md` | Aktif hedefler, öncelikler ve başarı ölçütleri | Planlama ve önceliklendirmede |
 | `kurallar-ve-sinirlar.md` | Kalıcı kurallar, sınırlar, yasaklar ve yetki gerektiren alanlar | Her görevde |
 | `kararlar.md` | Kesinleşmiş kararlar, gerekçeleri ve durumları | Karar veya değişiklik öncesinde |
+| `youtube-ve-buyume-plani.md` | 7 dil YouTube yükleme, kanal mimarisi, büyüme stratejisi ve hazır SEO metinleri | Video yükleme, YouTube büyüme ve pazarlama metni hazırlanırken |
+| `lansman-ve-seo-takip.md` | Canlı yayın, Google/AI (SEO/GEO), YouTube ve site dışı büyüme kontrol listesi | Sıradaki lansman adımlarını seçerken veya tamamlananları işaretlerken |
 | `kaynaklar/README.md` | Kaynak sisteminin kullanım ve düzenleme kuralları | Kaynak işlemlerinde |
 | `kaynaklar/kaynak-indeksi.md` | Projede bulunan gerçek kaynakların envanteri | Kanıt veya kaynak aranırken |
 | `kaynaklar/baglantilar.md` | İnternet ve çevrim içi kaynak kayıtları | Dış bağlantı gerektiğinde |
