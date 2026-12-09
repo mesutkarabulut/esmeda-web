@@ -19,9 +19,9 @@ Bu dosya `esmeda.ch` alan adının yayına alınması, Google ve yapay zekâ ara
 
 ## Sırayla Yapılacaklar
 
-### 1. Adım — Alan Adı ve Cloudflare Pages Yayını
-- [ ] Alan adı kayıt firması / Cloudflare DNS üzerinden `esmeda.ch` alan adını Cloudflare Pages projesine bağla.
-- [ ] Cloudflare Pages proje ayarlarında ortam değişkenini tanımla: `PUBLIC_SITE_URL=https://esmeda.ch` (derleme komutu: `npm run build`, çıktı klasörü: `dist`).
+### 1. Adım — Alan Adı ve Cloudflare Yayını (`Workers Static Assets` / `Pages`)
+- [ ] Alan adı kayıt firması / Cloudflare DNS üzerinden `esmeda.ch` alan adını Cloudflare hesabına ve dağıtılan projeye bağla.
+- [ ] Cloudflare proje ayarlarında (`From Git repository` → `wrangler.jsonc` üzerinden `npm run build` ve `npx wrangler deploy`) ortam değişkenini tanımla: `PUBLIC_SITE_URL=https://esmeda.ch`.
 - [ ] Canlıya alındıktan sonra temel uç noktaları doğrula:
   - [ ] `https://esmeda.ch/` (tarayıcı diline göre yönlendirme ve `/en/` fallback)
   - [ ] `https://esmeda.ch/robots.txt`, `https://esmeda.ch/llms.txt`, `https://esmeda.ch/sitemap-index.xml`

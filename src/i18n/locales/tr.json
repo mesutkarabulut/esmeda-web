@@ -321,7 +321,7 @@
           ]
         },
         {
-          "heading": "3. Barındırma (Cloudflare Pages) ve Sunucu Günlükleri",
+          "heading": "3. Barındırma (Cloudflare) ve Sunucu Günlükleri",
           "paragraphs": [
             "Bu site {hosting} altyapısı üzerinden sunulmaktadır. Sayfaları ziyaret ettiğinizde erişim, DDoS koruması ve sistem güvenliğini sağlamak amacıyla teknik bağlantı verileri (IP adresi, tarih/saat, istenen URL, yönlendiren sayfa ve tarayıcı/işletim sistemi bilgisi) sunucu günlüklerinde işlenir.",
             "Cloudflare küresel bir ağ işlettiğinden teknik bağlantı verileri İsviçre dışında (AB/AEA ve ABD dahil) işlenebilir; bu aktarım yeterlilik kararları, Standart Sözleşme Maddeleri veya İsviçre-ABD Veri Gizliliği Çerçevesi (nDSG Madde 16–17) kapsamında gerçekleşir."

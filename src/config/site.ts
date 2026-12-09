@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
     street: 'Brunnmattstrasse 4',
     postalCity: '4106 Therwil',
     email: 'mesutkarabulut64100@gmail.com',
-    hostingProvider: 'Cloudflare Pages (Cloudflare, Inc.)',
+    hostingProvider: 'Cloudflare (Cloudflare, Inc.)',
     lastUpdated: '2026-12-06',
   },
 } as const;

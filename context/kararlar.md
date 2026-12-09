@@ -23,6 +23,7 @@ Bu dosya kesinleşmiş ve gelecekteki çalışmaları etkileyecek kararları kay
 | 2026-12-08 | YouTube kanal açılışı ve video yüklemelerinden önce canlı alan adının alınmasına karar verildi | Açıklama linkleri, sabitlenmiş yorumlar, `PUBLIC_SITE_URL` ve marka/sicil kontrollerini tek seferde tutarlı bağlamak | aktif | `context/hedefler.md`, `context/youtube-ve-buyume-plani.md`, `astro.config.mjs` |
 | 2026-12-08 | `zefix.admin.ch` ve `swissreg.ch` üzerinde `Esmeda` için isim/marka araması yapıldı; çakışan kayıt bulunmadı | İsviçre ticaret sicili ve marka sicili açısından alan adı alımı ve marka kullanımının önü açıldı | tamamlandı | `context/hedefler.md`, `context/youtube-ve-buyume-plani.md` |
 | 2026-12-09 | Canlı alan adı `esmeda.ch` (`https://esmeda.ch`) olarak kesinleşti ve teknik SEO + yapay zekâ aramaları (GEO: `robots.txt`, `llms.txt`, JSON-LD şemaları, yerelleştirilmiş `alt` metinleri) eklendi | Canlı yayın öncesinde arama motorları ve LLM tarayıcıları için tek merkezli alan adı ve makine-okunabilir ürün verisi sağlamak | aktif | `astro.config.mjs`, `src/config/site.ts`, `BaseLayout.astro`, `public/robots.txt`, `public/llms.txt`, `src/lib/structuredData.ts`, `context/` |
+| 2026-12-09 | Statik dağıtım için Cloudflare Workers Static Assets (`wrangler.jsonc`, `dist/`) yapılandırması eklendi | Cloudflare'in güncel Git bağlantı akışında (`From Git repository` -> `npx wrangler deploy`) doğrudan derleme ve yayın sağlamak | aktif | `wrangler.jsonc`, `src/config/site.ts`, `src/i18n/locales/tr.json`, `context/lansman-ve-seo-takip.md` |
 
 ## Kullanım kuralları
 
