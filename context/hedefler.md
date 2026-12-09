@@ -4,13 +4,13 @@ Bu dosya projenin aktif hedeflerini, önceliklerini ve başarı ölçütlerini i
 
 ## Aktif hedefler
 
-- 7 çekirdek dilde (`tr`, `de`, `en`, `fr`, `it`, `es`, `pt`) sıfır eksik anahtar ile çalışan statik tanıtım sitesini ve yasal sayfalarını (`impressum`, `privacy`, `terms`) Cloudflare Pages üzerinde yayına hazır tutmak.
-- Canlı alan adı `esmeda.ch` (`https://esmeda.ch`, 2026-12-09) olarak kesinleşmiş olup `astro.config.mjs` ve `src/config/site.ts` varsayılanına işlenmiştir (`zefix.admin.ch` ve `swissreg.ch` sorgulamaları 2026-12-08 tarihinde yapılmış ve çakışan kayıt bulunmamıştır); sıradaki adımlar Cloudflare Pages yayını, YouTube Marka Kanalı açılışı (`youtube-ve-buyume-plani.md`, hazır `youtube-assets/` görselleriyle) ve `src/config/videos.ts` entegrasyonunu tamamlamaktır.
-- Cloudflare Pages ortamında `PUBLIC_SITE_URL=https://esmeda.ch` tanımlayarak `canonical`, `hreflang`, `robots.txt`, `llms.txt` ve `sitemap-index.xml` çıktılarının canlı alan adına işaret etmesini sağlamak.
+- 7 çekirdek dilde (`tr`, `de`, `en`, `fr`, `it`, `es`, `pt`) sıfır eksik anahtar ile çalışan statik tanıtım sitesini ve yasal sayfalarını (`impressum`, `privacy`, `terms`) `https://esmeda.ch` (`Cloudflare Workers Static Assets`, `mesutkarabulut/esmeda-web`) üzerinde güncel tutmak.
+- Canlı alan adı `https://esmeda.ch` yayında, Google Search Console ve Bing Webmaster Tools bağlıdır (`2026-12-09`); sıradaki aktif hedefler YouTube Marka Kanalı oynatma listeleri ve 7 video yayını (`youtube-ve-buyume-plani.md`), `src/config/videos.ts` entegrasyonu ve site içi SEO/GEO genişletmeleridir (`lansman-ve-seo-takip.md`).
+- Cloudflare ortamında tanımlı `PUBLIC_SITE_URL=https://esmeda.ch` ile `canonical`, `hreflang`, `robots.txt`, `llms.txt` ve `sitemap-index.xml` çıktılarının canlı alan adıyla tutarlı kalmasını sağlamak.
 
 ## Yayın öncesi ve ticari büyüme hatırlatmaları
 
-- **Alan adı ve canlı URL:** `https://esmeda.ch` alan adı kesinleşmiştir; Cloudflare Pages ortam değişkenlerinde `PUBLIC_SITE_URL=https://esmeda.ch` olarak tanımlanmalıdır.
+- **Alan adı ve canlı URL (Tamamlandı — 2026-12-09):** `https://esmeda.ch` Cloudflare (`Workers Static Assets`) üzerinde canlıya alınmıştır (`PUBLIC_SITE_URL=https://esmeda.ch`).
 - **Marka ve sicil kontrolü (Tamamlandı — 2026-12-08):** Kullanıcı tarafından `zefix.admin.ch` ve `swissreg.ch` üzerinde `Esmeda` sorgulaması yaptırılmış olup çakışan kayıt bulunmamıştır (not: benzer yazılış/ses benzerliği veya uluslararası tesciller için yayın sonrası marka tescili düşünülürse IGE/WIPO üzerinden ayrıca değerlendirilebilir).
 - **AHV eşiği (`CHF 2'500`):** Satışlardan elde edilen yıllık net kâr (`Reingewinn`) `CHF 2'500` sınırını aşarsa kanton `Ausgleichskasse` üzerinden AHV kaydı başlatılmalıdır.
 - **Ticaret Sicili ve KDV eşiği (`CHF 100'000`):** Yıllık brüt ciro (`Bruttoumsatz`) `CHF 100'000` sınırına yaklaşırsa/ulaşırsa Ticaret Sicili (`Handelsregister`) ve KDV (`MWST`, `%8.1`) kaydı yapılmalı; ardından sitedeki KDV muafiyet (`ohne MWST`) notu güncellenmelidir.

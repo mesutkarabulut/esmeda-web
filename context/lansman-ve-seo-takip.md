@@ -19,25 +19,25 @@ Bu dosya `esmeda.ch` alan adının yayına alınması, Google ve yapay zekâ ara
 
 ## Sırayla Yapılacaklar
 
-### 1. Adım — Alan Adı ve Cloudflare Yayını (`Workers Static Assets` / `Pages`)
-- [ ] Alan adı kayıt firması / Cloudflare DNS üzerinden `esmeda.ch` alan adını Cloudflare hesabına ve dağıtılan projeye bağla.
-- [ ] Cloudflare proje ayarlarında (`From Git repository` → `wrangler.jsonc` üzerinden `npm run build` ve `npx wrangler deploy`) ortam değişkenini tanımla: `PUBLIC_SITE_URL=https://esmeda.ch`.
-- [ ] Canlıya alındıktan sonra temel uç noktaları doğrula:
-  - [ ] `https://esmeda.ch/` (tarayıcı diline göre yönlendirme ve `/en/` fallback)
-  - [ ] `https://esmeda.ch/robots.txt`, `https://esmeda.ch/llms.txt`, `https://esmeda.ch/sitemap-index.xml`
-  - [ ] 7 dil sayfası ve Windows indirme bağlantısı (`mesutkarabulut/esmeda-releases`, macOS için yalnızca "Yakında" etiketi)
+### 1. Adım — Alan Adı ve Cloudflare Yayını (`Workers Static Assets`)
+- [x] GitHub deposu (`mesutkarabulut/esmeda-web`) Cloudflare `From Git repository` akışına bağlandı ve ilk üretim derlemesi hatasız tamamlandı (`https://esmeda-web.mesutkarabulut64100.workers.dev`, `28` sayfa, `robots.txt`, `llms.txt`, `sitemap-index.xml` yüklendi).
+- [x] `esmeda.ch` Cloudflare’e eklendi, Infomaniak ad sunucuları (`maleah.ns.cloudflare.com`, `tom.ns.cloudflare.com`) devreye alındı (`DNSSEC` kapalı).
+- [x] `esmeda-web` → Custom domain olarak `esmeda.ch` bağlandı (`188.114.96.12` / `188.114.97.12` çözümleniyor).
+- [x] Canlı tarayıcı testi yapıldı (`esmeda.ch` sorunsuz açılıyor).
+- [ ] *(Önerilen)* `www.esmeda.ch` yönlendirmesi ve kopya indekslemeyi önlemek için Cloudflare `Domains` sekmesinden `workers.dev` URL’lerinin kapatılması (ve sonraki kod güncellemesinde `wrangler.jsonc` içine `"workers_dev": false` eklenmesi).
 
 ### 2. Adım — Google ve Yapay Zekâ Arama Kayıtları (Yayın Günü)
-- [ ] **Google Search Console:** `esmeda.ch` mülkünü DNS TXT ile doğrula ve `https://esmeda.ch/sitemap-index.xml` gönder; 7 dil ana URL’i için indeksleme talep et.
-- [ ] **Bing Webmaster Tools (ChatGPT Search / Copilot için):** `https://esmeda.ch/sitemap-index.xml` haritasını Bing Webmaster Tools’a ekle.
-- [ ] **Yapısal veri testi:** Google Rich Results Test ile `/de/`, `/en/` ve `/tr/` sayfalarında `SoftwareApplication` ve `FAQPage` çıktısını kontrol et.
-- [ ] **Çerezsiz takip:** Site kuralı gereği izleme çerezi eklemeden Cloudflare Pages sunucu taraflı trafik istatistiklerini ve GitHub Releases indirme sayılarını izle.
+- [x] **Google Search Console:** `esmeda.ch` mülkü doğrulandı ve `https://esmeda.ch/sitemap-index.xml` gönderildi (`Durum: Başarılı`, 2026-12-09). *(İsteğe bağlı: `/de/`, `/en/`, `/tr/` için URL Denetimi → Dizine eklenmesini iste.)*
+- [x] **Yapısal veri testi:** Google Rich Results Test çalıştırıldı; `SoftwareApplication` geçerli (`priceSpecification` uyarısı `src/lib/structuredData.ts` içinde temizlendi, sonraki push ile yayına alınacak).
+- [x] **Bing Webmaster Tools (ChatGPT Search / Copilot için):** `esmeda.ch` içe aktarıldı (`2026-12-09`). *(Son dokunuş: sol menüden `Site Haritaları` → `https://esmeda.ch/sitemap-index.xml` gönder.)*
+- [ ] **Çerezsiz takip:** Site kuralı gereği izleme çerezi eklemeden Cloudflare sunucu taraflı trafik/analitik istatistiklerini ve GitHub Releases indirme sayılarını izle.
 
-### 3. Adım — YouTube Marka Kanalı ve 7 Video Entegrasyonu
+### 3. Adım — YouTube Marka Kanalı ve 7 Video Entegrasyonu *(Aktif Aşama — 2026-12-09)*
 *(Hazır başlık, açıklama, sabitlenmiş yorum ve etiket metinleri için `context/youtube-ve-buyume-plani.md` dosyasına bak.)*
-- [ ] Tek Marka Kanalı (`Esmeda`) oluştur, profil ikonu (`src/assets/esmeda/00_Esmeda_Icon.png`) ve banner (`youtube-assets/`) yükleyip kanal doğrulamasını tamamla.
-- [ ] 7 dil oynatma listesini kur ve yerleştirmeye (embed) açık şekilde videoları sırayla yayınla (`DE` → `EN` → `TR` → `FR` → `IT` → `PT` → `ES`, 3–4 gün arayla).
-- [ ] Yayınlanan her video ID’sini `src/config/videos.ts` içine (`youtubeId`, `localSrc: null`, `produced: true`) ekle ve `npm run build` ile siteyi güncelle (`youtube-nocookie.com` oynatıcısı ve `VideoObject` JSON-LD otomatik devreye girer).
+- [x] Tek Marka Kanalı açıldı, ülke (`İsviçre`) ve kanal anahtar kelimeleri ayarlandı; doğrulama ve özelleştirme adımları başlatıldı.
+- [ ] **Şu an kalınan yer:** 7 dil oynatma listesini oluştur (`DE`, `EN`, `TR`, `FR`, `IT`, `ES`, `PT`) ve kanal özelleştirme görsellerini (`00_Esmeda_Icon.png`, `esmeda-youtube-banner-2560x1440.png`) tamamla.
+- [ ] Videoları yerleştirmeye (embed) açık şekilde sırayla yükle/yayınla (`DE` → `EN` → `TR` → `FR` → `IT` → `PT` → `ES`, 3–4 gün arayla).
+- [ ] Yayınlanan her video ID’sini `src/config/videos.ts` içine (`youtubeId`, `localSrc: null`, `produced: true`) ekle; `src/lib/structuredData.ts` (`priceSpecification` temizliği) ile birlikte `npm run build` alıp GitHub’a push et (`youtube-nocookie.com` oynatıcısı ve `VideoObject` JSON-LD otomatik devreye girer).
 
 ### 4. Adım — Site İçi SEO / GEO Genişletmeleri (Kod Tarafı)
 - [ ] **SSS (FAQ) genişletmesi:** `src/i18n/locales/*.json` içindeki `faq.items` listesine kullanıcıların Google ve yapay zekâya sorduğu karşılaştırma ve teknik soruları ekle (bulut muhasebe farkı, desteklenen İsviçre belge/banka formatları, çevrimdışı Ollama kullanımı).

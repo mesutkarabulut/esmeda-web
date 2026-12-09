@@ -2,7 +2,7 @@
 
 Bu dosya Esmeda’nın 7 dilde hazırlanan reklam videolarının YouTube’a yüklenmesi, kanal mimarisi, organik/ücretli müşteri kazanımı, uyum sınırları ve 7 dil için kullanıma hazır YouTube yayın metinlerini içerir.
 
-> **Mevcut Durum (2026-12-09):** Canlı alan adı **`esmeda.ch`** (`https://esmeda.ch`) olarak kesinleşti ve aşağıdaki tüm bağlantılar güncellendi. 7 dildeki reklam videoları ile kanal banner/kapak görselleri (`youtube-assets/`) hazırdır; site Cloudflare Pages üzerinde yayına alındığında YouTube kanal açılışı ve video yüklemelerine geçilecektir.
+> **Mevcut Durum (2026-12-09):** `https://esmeda.ch` canlıya alındı ve aşağıdaki tüm bağlantılar güncellendi. YouTube Marka Kanalı açıldı (ülke `İsviçre`, kanal anahtar kelimeleri ve doğrulama başlatıldı); kullanıcı şu anda **7 dil oynatma listesi oluşturma aşamasındadır**. Listeler tamamlanınca 7 video yüklenip `src/config/videos.ts` ile siteye bağlanacaktır.
 
 ## 1. Kapsam ve Sınır (Neden `Esmeda-Web` İçinde?)
 

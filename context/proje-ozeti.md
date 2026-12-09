@@ -33,9 +33,9 @@ Esmeda Web, `D:\AIPROJELERI\Esmeda` konumunda geliştirilen yerel öncelikli (*l
 ## Mevcut durum
 
 - Astro 5 + Tailwind CSS v4 + React Bits kurulumu, 7 dilli (`tr`, `de`, `en`, `fr`, `it`, `es`, `pt`) ana tanıtım sayfaları ve 21 yasal sayfa (`impressum`, `privacy`, `terms`) dahil toplam 28 statik sayfa tamamlandı.
-- `npm run check:i18n` (`244` yaprak anahtar) ve `npm run build` (`astro check && astro build`) başarıyla geçti.
+- `npm run check:i18n` (`258` yaprak anahtar) ve `npm run build` (`astro check && astro build`) başarıyla geçti.
 - Türkçe reklam videosu (`Reklam_1_TR.mp4`) YouTube yüklemesi öncesinde `context/kaynaklar/ses-ve-video/` altında arşivlendi ve `.gitignore` kapsamına alındı.
-- Planlanan yayın altyapısı Cloudflare Pages’dir; canlı alan adı `esmeda.ch` (`https://esmeda.ch`) olarak belirlenmiştir.
+- Site `mesutkarabulut/esmeda-web` deposu üzerinden **Cloudflare Workers Static Assets** (`wrangler.jsonc`) ile **`https://esmeda.ch`** alan adında canlıya alındı (`2026-12-09`); Google Search Console ve Bing Webmaster Tools bağlandı; YouTube Marka Kanalı kurulumu (oynatma listeleri aşaması) devam ediyor.
 
 ## Önemli konumlar
 
@@ -48,4 +48,6 @@ Esmeda Web, `D:\AIPROJELERI\Esmeda` konumunda geliştirilen yerel öncelikli (*l
 - `src/assets/esmeda/`: Esmeda v0.1.12 logosu, ikonu ve gerçek uygulama ekran görüntüleri.
 - `src/config/videos.ts`: Dile göre YouTube video kimlik haritası.
 - `src/lib/releases.ts`: `esmeda-releases` `latest.json` sürüm okuyucusu.
+- `src/lib/structuredData.ts` & `public/{robots.txt,llms.txt,_headers}`: JSON-LD şemaları, tarayıcı/AI indeksleme ve Cloudflare başlık kuralları.
+- `wrangler.jsonc` & `.node-version`: Cloudflare Workers Static Assets dağıtım yapılandırması.
 - `scripts/check-i18n-parity.mjs`: Diller arası anahtar eşitliği denetleyicisi.
