@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   brandSubtitle: 'Document & Finance OS',
   siteUrl: 'https://esmeda.ch',
   tagline: 'Local-First · AI-Powered · Precision for Swiss Documents',
-  versionFallback: '0.1.14',
+  versionFallback: '0.1.15',
   trialDays: 14,
   annualPriceChf: '118.80',
   monthlyEquivalentChf: '9.90',
