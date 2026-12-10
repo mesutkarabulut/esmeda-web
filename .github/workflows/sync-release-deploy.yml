@@ -1,0 +1,40 @@
+name: Sync Release Deploy
+
+on:
+  schedule:
+    # Check every 30 minutes whether esmeda-releases published a newer version than esmeda.ch
+    - cron: '*/30 * * * *'
+  repository_dispatch:
+    # Optional instant trigger from mesutkarabulut/esmeda-releases on release publication
+    types: [esmeda-release]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force Cloudflare rebuild even if live site matches latest.json'
+        required: false
+        default: 'false'
+        type: boolean
+
+concurrency:
+  group: sync-release-deploy
+  cancel-in-progress: false
+
+jobs:
+  check-and-trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check latest release and trigger Cloudflare Deploy Hook if outdated
+        env:
+          CLOUDFLARE_DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+          FORCE_DEPLOY: ${{ inputs.force || 'false' }}
+          EXPECTED_VERSION: ${{ github.event.client_payload.version || github.event.client_payload.tag_name || '' }}
+        run: node .github/scripts/check-release-deploy.mjs
