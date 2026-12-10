@@ -242,6 +242,22 @@
       {
         "q": "macOS sürümü ne zaman çıkacak?",
         "a": "Şu anda Windows (64-bit) aktif olarak indirilebilir durumdadır. macOS paketi Yakında olarak planlanmıştır ve aynı sürüm kanalında yayınlanacaktır."
+      },
+      {
+        "q": "Bulut muhasebe yazılımlarından farkı nedir?",
+        "a": "Bulut muhasebe araçları evraklarınızı ve banka hareketlerinizi harici sunucularda saklarken Esmeda tüm verileri kendi bilgisayarınızdaki yerel SQLite dosyasında tutar. Ayrıca İsviçre resmi mektupları (DIN 5008), KVG Franchise/Selbstbehalt ve Säule 3a takibini ek abonelik olmadan tek masaüstü uygulamada birleştirir."
+      },
+      {
+        "q": "Hangi İsviçre belge ve banka formatları destekleniyor?",
+        "a": "PDF ve taranmış görseller (OCR), IBAN ve referans okumalı İsviçre QR-Bill faturaları (60 günlük mükerrer uyarı dahil), ISO 20022 CAMT.053 XML ve CSV banka ekstreleri (CHF, EUR, USD ve diğer para birimleri) ile DIN 5008 A4 resmi mektup çıktısı desteklenir."
+      },
+      {
+        "q": "Yapay zekâ ve PDF araçları internetsiz (çevrimdışı) çalışır mı?",
+        "a": "Evet. Bilgisayarınızda yerel Ollama kuruluysa belge analizi ve CORE Terminali sorguları harici AI sunucularına veri göndermeden tamamen çevrimdışı çalışır. QR fatura okuma, CAMT.053 eşleştirme ve PDF birleştirme/bölme/döndürme araçları da internet gerektirmez."
+      },
+      {
+        "q": "Otomatik abonelik yenilemesi var mı, verilerimi nasıl yedeklerim?",
+        "a": "Hayır. 14 günlük deneme için kredi kartı istenmez ve yıllık 118.80 CHF lisans (KDV muaf) otomatik yenilenmez; süre dolduğunda yalnızca siz isterseniz manuel uzatırsınız. Tüm çalışma alanınızı ve yerel SQLite veritabanınızı istediğiniz zaman standart ZIP yedeği olarak dışa aktarabilirsiniz."
       }
     ]
   },

@@ -32,21 +32,20 @@ Bu dosya `esmeda.ch` alan adının yayına alınması, Google ve yapay zekâ ara
 - [x] **Bing Webmaster Tools (ChatGPT Search / Copilot için):** `esmeda.ch` içe aktarıldı (`2026-12-09`). *(Son dokunuş: sol menüden `Site Haritaları` → `https://esmeda.ch/sitemap-index.xml` gönder.)*
 - [ ] **Çerezsiz takip:** Site kuralı gereği izleme çerezi eklemeden Cloudflare sunucu taraflı trafik/analitik istatistiklerini ve GitHub Releases indirme sayılarını izle.
 
-### 3. Adım — YouTube Marka Kanalı ve 7 Video Entegrasyonu *(Tamamlanıyor — 2026-12-10)*
+### 3. Adım — YouTube Marka Kanalı ve 7 Video Entegrasyonu *(Tamamlandı — 2026-12-10)*
 *(Hazır başlık, açıklama, sabitlenmiş yorum ve etiket metinleri için `context/youtube-ve-buyume-plani.md` dosyasına bak.)*
 - [x] Tek Marka Kanalı açıldı, ülke (`İsviçre`) ve kanal anahtar kelimeleri ayarlandı; doğrulama ve özelleştirme adımları başlatıldı.
 - [x] 7 dil oynatma listesi oluşturuldu ve 7 reklam videosu **Herkese Açık (Public)** olarak yayınlandı (`de: _zoHVg0kiEQ`, `en: F37Sb_LTzEE`, `tr: I-4bkbGx4D4`, `fr: fERU-OiWMv4`, `it: BFpDhTS3FiA`, `es: _etqQr2LF74`, `pt: NxN_nF-Urgo`, `2026-12-10`).
-- [x] 7 video ID’si `src/config/videos.ts` içine (`youtubeId`, `localSrc: null`, `produced: true`) eklendi ve `src/i18n/locales/*.json` içindeki `video.readyNote` metinleri `youtube-nocookie` gizlilik açıklamasıyla güncellendi (`npm run build` doğrulandı).
-- [ ] **Şu an kalınan yer:** Cloudflare dağıtımı tamamlandığında `https://esmeda.ch` üzerinde her 7 dil sayfasında `youtube-nocookie.com` oynatıcısının açıldığını (tüm videolarda *"Yerleştirmeye izin ver"* açık olduğunu) ve YouTube’da sabitlenmiş yorumların eklendiğini doğrula.
+- [x] 7 video ID’si `src/config/videos.ts` içine (`youtubeId`, `localSrc: null`, `produced: true`) eklendi, `src/i18n/locales/*.json` içindeki `video.readyNote` metinleri güncellendi ve `02f5e4a` ile canlıya alındı (`https://esmeda.ch` üzerinde videolar sorunsuz doğrulandı, `2026-12-10`).
 
-### 4. Adım — Site İçi SEO / GEO Genişletmeleri (Kod Tarafı)
-- [ ] **SSS (FAQ) genişletmesi:** `src/i18n/locales/*.json` içindeki `faq.items` listesine kullanıcıların Google ve yapay zekâya sorduğu karşılaştırma ve teknik soruları ekle (bulut muhasebe farkı, desteklenen İsviçre belge/banka formatları, çevrimdışı Ollama kullanımı).
-- [ ] **Konu / problem odaklı rehber sayfaları (`src/pages/[lang]/guides/...`):**
+### 4. Adım — Site İçi SEO / GEO Genişletmeleri (Kod Tarafı) *(Aktif Aşama — 2026-12-10)*
+- [x] **SSS (FAQ) genişletmesi:** `src/i18n/locales/*.json` içindeki `faq.items` listesi 7 dilde `5` sorudan `9` soruya çıkarıldı (`2026-12-10`: bulut muhasebe farkı, desteklenen İsviçre belge/banka formatları, çevrimdışı Ollama & PDF araçları, otomatik aboneliksiz lisans & ZIP yedekleme).
+- [ ] **Şu an kalınan yer — Konu / problem odaklı rehber sayfaları (`src/pages/[lang]/guides/...`):**
   - [ ] İsviçre resmi mektupları (`Steueramt`, `Gemeinde`) ve `DIN 5008` yanıt rehberi
   - [ ] İsviçre `QR-Bill` ve `CAMT.053` yerel banka eşleştirme rehberi
   - [ ] `KVG` (`Franchise` / `Selbstbehalt`) ve `Säule 3a` takip rehberi
   - [ ] `%100` yerel SQLite + çevrimdışı Ollama gizlilik mimarisi
-- [ ] **Özel `1200×630` Open Graph görseli:** `BaseLayout.astro` içindeki sosyal paylaşım görseli için ham logo yerine özel OG kartı hazırla.
+- [x] **Özel `1200×630` Open Graph görseli:** `src/assets/esmeda/00_Esmeda_OG.png` (`1200×630`) üretildi ve `BaseLayout.astro` sosyal paylaşım meta etiketlerine bağlandı (`2026-12-10`).
 
 ### 5. Adım — Site Dışı Otorite ve Uzun Vadeli Büyüme
 - [ ] **`mesutkarabulut/esmeda-releases` GitHub `README.md`:** `https://esmeda.ch/` bağlantısı, modül özeti, 7 dil desteği ve ekran görüntüleriyle güncelle.

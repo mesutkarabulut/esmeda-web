@@ -2,7 +2,7 @@
 
 Bu dosya Esmeda’nın 7 dilde hazırlanan reklam videolarının YouTube’a yüklenmesi, kanal mimarisi, büyüme stratejisi ve **YouTube Studio’da hangi alana ne yazılacağını** adım adım gösteren hazır yayın rehberini içerir.
 
-> **Mevcut Durum (2026-12-10):** `https://esmeda.ch` canlıda. YouTube Marka Kanalı açıldı, 7 dil oynatma listesi oluşturuldu, 7 reklam videosu **Herkese Açık (Public)** olarak yayınlandı (`de: _zoHVg0kiEQ`, `en: F37Sb_LTzEE`, `tr: I-4bkbGx4D4`, `fr: fERU-OiWMv4`, `it: BFpDhTS3FiA`, `es: _etqQr2LF74`, `pt: NxN_nF-Urgo`) ve `src/config/videos.ts` içine bağlandı. Sıradaki adım: canlı sitede oynatıcı + sabitlenmiş yorum kontrollerini yapıp 4. Adım (SEO/GEO genişletmeleri) aşamasına geçmek.
+> **Mevcut Durum (2026-12-10):** `https://esmeda.ch` üzerinde 7 dil YouTube reklam videosu (`de: _zoHVg0kiEQ`, `en: F37Sb_LTzEE`, `tr: I-4bkbGx4D4`, `fr: fERU-OiWMv4`, `it: BFpDhTS3FiA`, `es: _etqQr2LF74`, `pt: NxN_nF-Urgo`) canlıda ve sorunsuz doğrulandı (`02f5e4a`). Sıradaki çalışma `context/lansman-ve-seo-takip.md` 4. Adım (SEO/GEO genişletmeleri) ve ileride Shorts/demo üretimleridir.
 
 ---
 

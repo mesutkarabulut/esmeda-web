@@ -242,6 +242,22 @@
       {
         "q": "Wann erscheint die macOS-Version?",
         "a": "Aktuell steht Windows (64-Bit) zum Download bereit. Die macOS-Version ist als Demnächst eingeplant und erscheint auf demselben Release-Kanal."
+      },
+      {
+        "q": "Wie unterscheidet sich Esmeda von Cloud-Buchhaltungssoftware?",
+        "a": "Während Cloud-Tools Ihre Briefe und Kontoauszüge auf externen Servern speichern, verwaltet Esmeda alle Daten lokal in einer SQLite-Datenbank auf Ihrem Windows-PC. Zudem vereint Esmeda Schweizer Alltagsmodule wie DIN-5008-Briefe, KVG-Franchise/Selbstbehalt und Säule 3a ohne automatisches Abo."
+      },
+      {
+        "q": "Welche Schweizer Dokument- und Bankformate werden unterstützt?",
+        "a": "Unterstützt werden PDFs und Scans (OCR), Schweizer QR-Rechnungen inklusive IBAN-/Referenzauslesung und 60-Tage-Duplikatwarnung, ISO-20022-Kontoauszüge im Format CAMT.053 XML sowie CSV (CHF, EUR, USD u. a.) und DIN-5008-A4-Briefexport."
+      },
+      {
+        "q": "Funktionieren KI-Analyse und PDF-Werkzeuge komplett offline?",
+        "a": "Ja. Mit lokal installiertem Ollama laufen Dokumentanalysen und das CORE-Terminal zu 100 % offline, ohne Texte an externe KI-Anbieter zu senden. QR-Rechnungs-Parsing, CAMT.053-Abgleich, SQLite-Speicherung und die PDF-Werkzeuge (Zusammenfügen, Teilen, Drehen, QR-Code) arbeiten ebenfalls offline."
+      },
+      {
+        "q": "Gibt es ein automatisches Abo und wie sichere ich meine Daten?",
+        "a": "Nein. Für die 14-tägige Testphase ist keine Kreditkarte nötig und die Jahreslizenz (118.80 CHF, ohne MWST) verlängert sich nicht automatisch – Sie verlängern nur manuell bei Bedarf. Ihren gesamten lokalen Arbeitsbereich samt SQLite-Datenbank können Sie jederzeit als ZIP-Backup exportieren."
       }
     ]
   },

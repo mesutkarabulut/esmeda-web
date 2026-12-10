@@ -242,6 +242,22 @@
       {
         "q": "¿Cuándo saldrá el instalador para macOS?",
         "a": "Windows (64 bits) está disponible hoy. La versión para macOS figura como Próximamente en el mismo canal de lanzamientos."
+      },
+      {
+        "q": "¿En qué se diferencia de un software contable en la nube?",
+        "a": "Mientras las plataformas en la nube guardan tus cartas y extractos en servidores externos, Esmeda mantiene todo en una base SQLite local en tu PC con Windows. Además reúne módulos suizos del día a día (cartas DIN 5008, franquicia KVG, Pilar 3a) sin suscripción automática."
+      },
+      {
+        "q": "¿Qué formatos suizos de documentos y bancos son compatibles?",
+        "a": "Admite PDF y escaneos (OCR), facturas QR suizas con lectura de IBAN/referencia y alerta de duplicados a 60 días, extractos bancarios ISO 20022 CAMT.053 XML y CSV (CHF, EUR, USD y otras divisas) y exportación de cartas A4 DIN 5008."
+      },
+      {
+        "q": "¿Funcionan sin conexión la IA y las herramientas PDF?",
+        "a": "Sí. Con Ollama instalado en local en tu ordenador, los resúmenes y consultas del terminal CORE funcionan 100 % sin conexión y sin enviar texto a proveedores externos. La lectura QR, la conciliación CAMT.053 y las herramientas PDF también operan offline."
+      },
+      {
+        "q": "¿Hay renovación automática y cómo hago una copia de seguridad?",
+        "a": "No. La prueba de 14 días no exige tarjeta de crédito y la licencia anual de 118.80 CHF (exento de IVA) nunca se renueva automáticamente; tú decides de forma manual al vencer. Puedes exportar todo tu espacio local y la base SQLite en un archivo ZIP estándar en cualquier momento."
       }
     ]
   },

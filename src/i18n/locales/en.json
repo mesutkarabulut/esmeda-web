@@ -242,6 +242,22 @@
       {
         "q": "When will the macOS installer be released?",
         "a": "Windows (64-bit) is available today. The macOS build is marked as Coming soon and will be published on the same release channel."
+      },
+      {
+        "q": "How is Esmeda different from cloud accounting software?",
+        "a": "Unlike cloud tools that store your letters and bank statements on external servers, Esmeda keeps everything in a local SQLite database on your Windows PC. It also combines Swiss everyday workflows—DIN 5008 replies, KVG Franchise/copay tracking, and Pillar 3a checklists—with no recurring auto-subscription."
+      },
+      {
+        "q": "Which Swiss document and bank formats are supported?",
+        "a": "Esmeda supports PDF and image scans (OCR), Swiss QR-Bills with IBAN/reference extraction and 60-day duplicate warnings, ISO 20022 CAMT.053 XML and CSV bank statements (CHF, EUR, USD, and more), plus DIN 5008 A4 formal letter export."
+      },
+      {
+        "q": "Can AI analysis and PDF tools run completely offline?",
+        "a": "Yes. With local Ollama installed on your PC, document summaries and CORE Terminal queries run 100% offline without sending text to external AI providers. QR-Bill parsing, CAMT.053 reconciliation, SQLite storage, and PDF tools (merge, split, rotate, QR generation) also work offline."
+      },
+      {
+        "q": "Is there an automatic subscription, and how do I back up my data?",
+        "a": "No. The 14-day trial needs no credit card, and the 118.80 CHF/year license (VAT-exempt) never auto-renews—you only renew manually if you choose to. You can export your entire local workspace and SQLite database as a standard ZIP backup anytime."
       }
     ]
   },

@@ -4,7 +4,7 @@ import { getImage } from 'astro:assets';
 import { SUPPORTED_LANGUAGES, getLanguageConfig } from '../i18n/languages';
 import { SITE_CONFIG } from '../config/site';
 import type { TranslationDictionary } from '../i18n';
-import logoBanner from '../assets/esmeda/00_Esmeda_Logo.png';
+import ogBanner from '../assets/esmeda/00_Esmeda_OG.png';
 
 interface Props {
   lang: string;
@@ -20,7 +20,7 @@ const langConfig = getLanguageConfig(lang);
 const normalizedPath = pagePath ? `${pagePath.replace(/^\/+|\/+$/g, '')}/` : '';
 const siteBase = Astro.site ?? SITE_CONFIG.siteUrl;
 const canonicalUrl = new URL(`/${langConfig.code}/${normalizedPath}`, siteBase);
-const ogImage = await getImage({ src: logoBanner, width: 1200, format: 'png' });
+const ogImage = await getImage({ src: ogBanner, width: 1200, height: 630, format: 'png' });
 const ogImageUrl = new URL(ogImage.src, siteBase);
 const resolvedTitle = metaTitle ?? t.meta.title;
 const resolvedDescription = metaDescription ?? t.meta.description;
