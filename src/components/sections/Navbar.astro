@@ -15,6 +15,7 @@ const { lang, t, pagePath = '' } = Astro.props;
 const currentLang = getLanguageConfig(lang);
 const normalizedPath = pagePath ? `${pagePath.replace(/^\/+|\/+$/g, '')}/` : '';
 const homePrefix = normalizedPath ? `/${currentLang.code}/` : '';
+const isGuidesPage = pagePath === 'guides' || pagePath.startsWith('guides/');
 ---
 
 <header class="fixed inset-x-0 top-0 z-50 h-[72px] border-b border-white/10 bg-[#060913]/95 backdrop-blur-md">
@@ -33,17 +34,26 @@ const homePrefix = normalizedPath ? `/${currentLang.code}/` : '';
       <span class="text-lg font-semibold tracking-tight">Esmeda</span>
     </a>
 
-    <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
-      <a href={`${homePrefix}#workflow`} class="text-[15px] font-medium text-[#cbd5e1] transition-colors hover:text-white">
+    <nav class="hidden items-center gap-6 xl:gap-7 lg:flex" aria-label="Main navigation">
+      <a href={`${homePrefix}#workflow`} class="whitespace-nowrap text-[15px] font-medium text-[#cbd5e1] transition-colors hover:text-white">
         {t.nav.workflow}
       </a>
-      <a href={`${homePrefix}#modules`} class="text-[15px] font-medium text-[#cbd5e1] transition-colors hover:text-white">
+      <a href={`${homePrefix}#modules`} class="whitespace-nowrap text-[15px] font-medium text-[#cbd5e1] transition-colors hover:text-white">
         {t.nav.modules}
       </a>
-      <a href={`${homePrefix}#pricing`} class="text-[15px] font-medium text-[#cbd5e1] transition-colors hover:text-white">
+      <a href={`${homePrefix}#pricing`} class="whitespace-nowrap text-[15px] font-medium text-[#cbd5e1] transition-colors hover:text-white">
         {t.nav.pricing}
       </a>
-      <a href={`${homePrefix}#download`} class="text-[15px] font-medium text-[#38bdf8] transition-colors hover:text-white">
+      <a
+        href={`/${currentLang.code}/guides/`}
+        aria-current={isGuidesPage ? 'page' : undefined}
+        class={`whitespace-nowrap text-[15px] font-medium transition-colors hover:text-white ${
+          isGuidesPage ? 'text-white underline decoration-[#38bdf8] decoration-2 underline-offset-8' : 'text-[#cbd5e1]'
+        }`}
+      >
+        {t.guides.navLabel}
+      </a>
+      <a href={`${homePrefix}#download`} class="whitespace-nowrap text-[15px] font-medium text-[#38bdf8] transition-colors hover:text-white">
         {t.nav.download}
       </a>
     </nav>
@@ -125,6 +135,15 @@ const homePrefix = normalizedPath ? `/${currentLang.code}/` : '';
       </a>
       <a href={`${homePrefix}#pricing`} class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#e2e8f0] hover:bg-white/5">
         {t.nav.pricing}
+      </a>
+      <a
+        href={`/${currentLang.code}/guides/`}
+        aria-current={isGuidesPage ? 'page' : undefined}
+        class={`flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium hover:bg-white/5 ${
+          isGuidesPage ? 'bg-[#2563eb]/20 text-[#38bdf8]' : 'text-[#e2e8f0]'
+        }`}
+      >
+        {t.guides.navLabel}
       </a>
       <a href={`${homePrefix}#download`} class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#38bdf8] hover:bg-white/5">
         {t.nav.download}

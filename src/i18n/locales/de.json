@@ -417,5 +417,225 @@
         }
       ]
     }
+  },
+  "guides": {
+    "navLabel": "Ratgeber",
+    "backToHome": "Zur Startseite",
+    "backToGuides": "Alle Ratgeber",
+    "hubBadge": "Praxis-Ratgeber Schweiz",
+    "hubTitle": "Schweizer Alltagspost & Finanzen lokal gelöst",
+    "hubSubtitle": "Schritt-für-Schritt-Anleitungen für Schweizer Behördenbriefe, DIN-5008-Antworten, QR-Rechnungen, CAMT.053, KVG-Kosten, Säule 3a und Offline-Ollama.",
+    "hubMetaTitle": "Schweizer Dokument- & Finanzratgeber — Esmeda",
+    "hubMetaDescription": "Praxisnahe Anleitungen für Steueramt- und Gemeindebriefe, DIN-5008-Schreiben, QR-Rechnungen und CAMT.053, KVG-Franchise und Säule 3a sowie lokales SQLite mit Ollama.",
+    "readGuideCta": "Ratgeber lesen",
+    "homeStripHeading": "Praxis-Ratgeber für Schweizer Dokumente",
+    "homeStripSubheading": "Konkrete Abläufe für Behördenbriefe, QR-Rechnungen, KVG, Säule 3a und lokale SQLite-Datensicherheit.",
+    "ctaHeading": "Esmeda 14 Tage kostenlos auf Windows testen",
+    "ctaBody": "100 % lokales SQLite auf Ihrem PC, keine Kreditkarte erforderlich und manuelle Jahresverlängerung (118.80 CHF/Jahr, ohne MWST).",
+    "ctaPrimary": "Für Windows laden (64-Bit)",
+    "ctaSecondary": "Preise ansehen",
+    "disclaimer": "Rechtlicher Hinweis: Esmeda ist ausschliesslich ein lokales technisches Hilfsmittel und bietet keine Rechts-, Steuer- oder Versicherungsberatung. Bitte prüfen Sie Fristen, Beträge und IBANs vor Versand oder Zahlung stets selbst.",
+    "items": [
+      {
+        "slug": "swiss-letters-din-5008",
+        "badge": "Ratgeber 01 · Behördenbriefe & DIN 5008",
+        "title": "Schweizer Behördenbriefe (Steueramt, Gemeinde) & DIN-5008-Leitfaden",
+        "metaTitle": "Schweizer Behördenbriefe & DIN-5008-Leitfaden — Esmeda",
+        "metaDescription": "Wie Sie Briefe von Steueramt, Gemeinde oder Kasse schnell erfassen und normgerechte DIN-5008-Antworten lokal als A4-PDF erstellen.",
+        "summary": "Briefe von Steueramt, Gemeinde oder Versicherung klar zusammenfassen und fensterkuvert-konforme DIN-5008-Antworten erzeugen.",
+        "imageAlt": "Esmeda Dokumente und OCR-KI-Zusammenfassung für Schweizer Behördenbriefe",
+        "secondaryImageAlt": "Esmeda DIN-5008-Brief-Studio mit A4-Faltmarken und formellem Entwurf",
+        "takeawaysTitle": "Das Wichtigste in Kürze",
+        "takeaways": [
+          "OCR + KI extrahiert Fristen, Risiken, Aktenzeichen und nächste Schritte in Ihrer bevorzugten Sprache.",
+          "Das DIN-5008-Brief-Studio richtet Absender, Empfänger, Datum und Faltmarken millimetergenau für Schweizer Fensterkuverts aus.",
+          "Alle Daten bleiben lokal in SQLite – oder laufen mit lokalem Ollama komplett ohne Internetverbindung."
+        ],
+        "sections": [
+          {
+            "heading": "Warum Fristen bei Schweizer Behördenbriefen sofort klar sein müssen",
+            "paragraphs": [
+              "Schreiben von Steueramt, Gemeinde, Betreibungsamt oder Krankenkasse enthalten oft formelle Formulierungen auf Deutsch, Französisch oder Italienisch sowie verbindliche 10- bis 30-Tage-Fristen.",
+              "Wird eine Frist oder eine Nachforderung fehlender Belege übersehen, drohen Mahngebühren oder Ermessenseinschätzungen. Esmeda fasst hochgeladene PDFs oder Scans verständlich zusammen und hebt jedes Datum samt Handlungsschritt hervor."
+            ]
+          },
+          {
+            "heading": "DIN-5008-Antworten mit A4-Faltmarken sauber vorbereiten",
+            "paragraphs": [
+              "Für eine Fristverlängerung, eine Korrekturmeldung oder eine Kündigung wählen Sie im Brief-Studio zwischen drei formellen Tonlagen und erhalten einen strukturierten deutschen Briefentwurf.",
+              "Das exportierte A4-PDF enthält exakte Faltmarken und die richtige Adressposition für C5/C6-Fensterkuverts – direkt bereit zum Drucken, Unterschreiben und Versenden."
+            ]
+          },
+          {
+            "heading": "Briefe direkt mit Aufgaben und Ihrem Archiv verknüpfen",
+            "paragraphs": [
+              "Aus jedem analysierten Schreiben lässt sich sofort eine verknüpfte Aufgabe mit Fälligkeitsdatum anlegen, sodass keine Frist untergeht.",
+              "Original-PDF, OCR-Text, Notizen und Antwortentwurf bleiben gemeinsam in Ihrer lokalen SQLite-Datenbank durchsuchbar."
+            ]
+          }
+        ],
+        "faqTitle": "Fragen zu Behördenbriefen & DIN 5008",
+        "faqs": [
+          {
+            "q": "Kann ich deutsche, französische und italienische Briefe in meiner eigenen Sprache zusammenfassen lassen?",
+            "a": "Ja. Esmeda verarbeitet Schreiben in den Schweizer Amtssprachen und zeigt Zusammenfassung, Fristen und Schritte in Ihrer gewählten UI-Sprache an."
+          },
+          {
+            "q": "Lässt sich der DIN-5008-Entwurf vor dem PDF-Export noch anpassen?",
+            "a": "Ja. Absender, Referenznummer, Betreff und Brieftext können im Brief-Studio vor dem Export frei bearbeitet werden."
+          }
+        ]
+      },
+      {
+        "slug": "swiss-qr-bill-camt053",
+        "badge": "Ratgeber 02 · QR-Rechnungen & CAMT.053",
+        "title": "Schweizer QR-Rechnungen & CAMT.053 lokal abgleichen",
+        "metaTitle": "Schweizer QR-Rechnungen & CAMT.053 Abgleich-Ratgeber — Esmeda",
+        "metaDescription": "QR-Rechnungen auslesen, 60-Tage-Duplikate erkennen und ISO-20022-CAMT.053- sowie CSV-Kontoauszüge lokal in SQLite abgleichen.",
+        "summary": "QR-IBAN und Referenznummern automatisch erfassen, Duplikate innerhalb von 60 Tagen erkennen und CAMT.053 lokal abgleichen.",
+        "imageAlt": "Esmeda QR-Rechnungsverwaltung mit Duplikatwarnung",
+        "secondaryImageAlt": "Esmeda Finanzübersicht mit CAMT.053-Kontoabgleich",
+        "takeawaysTitle": "Das Wichtigste in Kürze",
+        "takeaways": [
+          "Liest IBAN, QR-IBAN, QRR/SCOR-Referenz, Betrag und Fälligkeitsdatum aus Schweizer QR-Rechnungen automatisch aus.",
+          "Warnt vor möglichen Doppelzahlungen innerhalb von 60 Tagen.",
+          "Gleicht ISO-20022-CAMT.053-XML- und CSV-Kontoauszüge lokal über CHF, EUR und USD ab."
+        ],
+        "sections": [
+          {
+            "heading": "Schweizer QR-Rechnungen ohne Abtippen erfassen",
+            "paragraphs": [
+              "Die Schweizer QR-Rechnung bündelt IBAN/QR-IBAN und 27-stellige Referenznummern maschinenlesbar im QR-Code. Manuelles Übertragen kostet Zeit und führt schnell zu Zahlendrehern.",
+              "Beim Import einer QR-Rechnung übernimmt Esmeda Empfänger, IBAN, Referenz, Währung und Fälligkeit in Ihr lokales Rechnungsbuch und prüft auf ähnliche Rechnungen der letzten 60 Tage."
+            ]
+          },
+          {
+            "heading": "CAMT.053-XML- und CSV-Auszüge ohne Cloud-Zugriff abgleichen",
+            "paragraphs": [
+              "Statt E-Banking-Zugangsdaten an externe Cloud-Dienste zu geben, exportieren Sie einfach Ihren CAMT.053-XML- oder CSV-Auszug aus dem E-Banking und laden ihn lokal in Esmeda.",
+              "Esmeda verfolgt CHF-, EUR-, USD- und weitere Kontosalden, rechnet Summen in Ihre Standardwährung um, trennt interne Umbuchungen von echten Ausgaben und schliesst bezahlte Rechnungen automatisch."
+            ]
+          },
+          {
+            "heading": "Arztrechnungen direkt mit dem KVG-Modul verbinden",
+            "paragraphs": [
+              "QR-Rechnungen von Ärzten, Apotheken oder Spitälern lassen sich direkt nach dem Scan mit dem Gesundheits- und KVG-Modul verknüpfen.",
+              "So bleiben offene Rechnungen, Bankzahlungen und Ihre jährliche Franchise in einer einzigen lokalen SQLite-Datei synchron."
+            ]
+          }
+        ],
+        "faqTitle": "Fragen zu QR-Rechnungen & CAMT.053",
+        "faqs": [
+          {
+            "q": "Benötigt Esmeda mein E-Banking-Passwort oder einen Bank-API-Zugang?",
+            "a": "Nein. Esmeda verbindet sich niemals mit Ihrem Bank-Login; Sie importieren standardisierte CAMT.053-XML- oder CSV-Exporte lokal."
+          },
+          {
+            "q": "Funktionieren QR-Auslesung und CAMT.053-Abgleich auch ohne Internet?",
+            "a": "Ja. Beide Funktionen laufen vollständig lokal auf Ihrem Windows-PC."
+          }
+        ]
+      },
+      {
+        "slug": "kvg-franchise-pillar-3a",
+        "badge": "Ratgeber 03 · KVG & Säule 3a",
+        "title": "KVG (Franchise / Selbstbehalt) & Säule 3a lokal verfolgen",
+        "metaTitle": "Schweizer KVG Franchise & Säule 3a Ratgeber — Esmeda",
+        "metaDescription": "Behalten Sie KVG-Franchise (300–2'500 CHF), 700-CHF-Selbstbehalt-Grenze und kantonale Steuer- sowie Säule-3a-Belege lokal im Blick.",
+        "summary": "Jährliche KVG-Franchise und 700-CHF-Selbstbehalt sowie kantonale Steuer- und Säule-3a-Checklisten übersichtlich lokal verwalten.",
+        "imageAlt": "Esmeda KVG-Gesundheitsmodul mit Franchise- und Selbstbehalt-Anzeige",
+        "secondaryImageAlt": "Esmeda Steuer- und Säule-3a-Checkliste nach Kanton",
+        "takeawaysTitle": "Das Wichtigste in Kürze",
+        "takeaways": [
+          "Überwacht Ihre gewählte KVG-Franchise (300 bis 2'500 CHF) sowie die 700-CHF-Selbstbehalt-Obergrenze für Erwachsene.",
+          "Verknüpft Arztrechnungen und Leistungsabrechnungen der Krankenkasse übersichtlich an einem Ort.",
+          "Strukturiert kantonale Steuerbelege und berechnet vor Jahresende den verbleibenden Säule-3a-Spielraum."
+        ],
+        "sections": [
+          {
+            "heading": "KVG-Franchise und Selbstbehalt transparent im Blick behalten",
+            "paragraphs": [
+              "In der obligatorischen Schweizer Krankenpflegeversicherung (KVG) tragen Erwachsene medizinische Kosten zunächst bis zur gewählten Franchise (300–2'500 CHF) selbst und danach 10 % Selbstbehalt bis maximal 700 CHF pro Jahr.",
+              "Verstreute Arzt-, Labor- und Rückerstattungsbelege erschweren den Überblick. Esmeda zeigt jederzeit den verbleibenden Betrag bis zur vollen Franchise und zum Selbstbehalt-Limit."
+            ]
+          },
+          {
+            "heading": "Kantonale Steuerbelege und Säule 3a rechtzeitig vorbereiten",
+            "paragraphs": [
+              "Jeder Kanton verlangt für die Steuererklärung strukturierte Nachweise – vom Lohnausweis über Zinsbescheinigungen und abzugsfähige Krankheitskosten bis zur Säule-3a-Einzahlungsbestätigung.",
+              "Das Steuer- & Säule-3a-Modul hilft Ihnen, fehlende kantonale Belege frühzeitig zu prüfen und offenes 3a-Potenzial vor der Bankfrist im Dezember zu kalkulieren."
+            ]
+          },
+          {
+            "heading": "Kündigungsfristen parallel zu Versicherungen steuern",
+            "paragraphs": [
+              "Zusatzversicherungen, Internetverträge und Mietverhältnisse unterliegen festen Kündigungsfristen – ebenso der Stichtag am 30. November für einen Wechsel der Grundversicherung.",
+              "Im Vertragsmodul hinterlegte Policen erinnern rechtzeitig, und das Kündigungsschreiben entsteht direkt im DIN-5008-Brief-Studio."
+            ]
+          }
+        ],
+        "faqTitle": "Fragen zu KVG & Säule 3a",
+        "faqs": [
+          {
+            "q": "Ersetzt Esmeda eine Steuerberatung oder einen Versicherungsmakler?",
+            "a": "Nein. Esmeda ist ein lokales technisches Organisationswerkzeug und leistet keine Steuer-, Rechts- oder Versicherungsberatung."
+          },
+          {
+            "q": "Bleiben meine medizinischen Belege und Steuerdokumente vollständig ausserhalb der Cloud?",
+            "a": "Ja. Alle Gesundheits-PDFs, KVG-Werte und Steuer-Checklisten liegen ausschliesslich in Ihrer lokalen SQLite-Datenbank."
+          }
+        ]
+      },
+      {
+        "slug": "local-sqlite-ollama-privacy",
+        "badge": "Ratgeber 04 · Lokales SQLite & Ollama",
+        "title": "100 % lokales SQLite & Offline-Ollama Datenschutz-Architektur",
+        "metaTitle": "Lokales SQLite & Offline-Ollama Datenschutz-Ratgeber — Esmeda",
+        "metaDescription": "Wie Esmedas Tauri-, Python- und SQLite-Architektur ohne zentrale Cloud arbeitet: eigenes API-Key-Modell, Offline-Ollama, Minisign und ZIP-Backups.",
+        "summary": "Erfahren Sie, wie Tauri, lokales Python, SQLite, Minisign und Offline-Ollama Ihre Schweizer Unterlagen ausschliesslich auf Ihrem PC halten.",
+        "imageAlt": "Esmeda CORE KI-Terminal bei Abfragen auf lokalen SQLite-Daten",
+        "secondaryImageAlt": "Esmeda Einstellungen und lokaler ZIP-Backup-Export",
+        "takeawaysTitle": "Das Wichtigste in Kürze",
+        "takeaways": [
+          "Desktop-Architektur: Tauri-Oberfläche + lokales Python/FastAPI + 100 % lokales SQLite ohne zentrale Esmeda-Cloud.",
+          "Freie KI-Wahl: komplett offline mit lokalem Ollama oder mit Ihrem eigenen API-Schlüssel (Gemini, OpenAI, Claude, Groq, DeepSeek).",
+          "Portable ZIP-Backups und Minisign-signierte Releases sichern volle Daten- und Update-Kontrolle."
+        ],
+        "sections": [
+          {
+            "heading": "Warum lokales SQLite für Schweizer Unterlagen sicherer ist als Cloud-Speicher",
+            "paragraphs": [
+              "Steuererklärungen, Kontoauszüge, Lohnausweise und Arztbelege gehören zu den sensibelsten persönlichen Daten. Viele Online-Plattformen laden jedes PDF auf fremde Server und binden Ihr Archiv an ein laufendes Abo.",
+              "Esmeda speichert alle strukturierten Datensätze direkt neben Ihrem Dokumentenordner in einer lokalen SQLite-Datei auf Ihrem Windows-PC – ohne Cloud-Konto und ohne zentralen Dokumentenserver."
+            ]
+          },
+          {
+            "heading": "KI-Analysen offline mit Ollama oder mit eigenem API-Key ausführen",
+            "paragraphs": [
+              "Wenn beim Zusammenfassen von Steueramt-Briefen oder bei Abfragen im CORE-Terminal keinerlei Text Ihren Rechner verlassen soll, installieren Sie lokal Ollama und wählen das Modell direkt in den Einstellungen.",
+              "Für Cloud-Modelle hinterlegen Sie bei Bedarf Ihren eigenen Schlüssel von Google Gemini, OpenAI, Anthropic Claude, Groq oder DeepSeek – jederzeit austauschbar und ohne Aufschlag."
+            ]
+          },
+          {
+            "heading": "Kryptografische Update-Prüfung und portables ZIP-Backup",
+            "paragraphs": [
+              "Jede über GitHub Releases bereitgestellte Esmeda-Windows-Version wird vor der Installation per Minisign kryptografisch verifiziert.",
+              "Da Datenbank und PDFs auf Ihrer eigenen Festplatte liegen, erstellen Sie jederzeit mit einem Klick ein vollständiges ZIP-Backup – und Ihr Bestand bleibt selbst ohne Lizenzverlängerung auf dem PC lesbar."
+            ]
+          }
+        ],
+        "faqTitle": "Fragen zu lokalem Datenschutz & Ollama",
+        "faqs": [
+          {
+            "q": "Welche Daten verlassen meinen PC bei Nutzung von lokalem Ollama?",
+            "a": "Mit lokalem Ollama laufen Dokument-OCR, Zusammenfassungen und CORE-Terminal-Abfragen vollständig offline, ohne Dokumenttext an externe KI-APIs zu senden."
+          },
+          {
+            "q": "Was geschieht mit meiner SQLite-Datenbank, wenn ich die Jahreslizenz nicht verlängere?",
+            "a": "Ihre Datenbank und abgelegten PDFs bleiben lokal lesbar; die manuelle Verlängerung schaltet lediglich neue Einträge, KI-Funktionen und Updates wieder frei."
+          }
+        ]
+      }
+    ]
   }
 }

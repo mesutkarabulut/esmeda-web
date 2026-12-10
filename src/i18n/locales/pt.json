@@ -417,5 +417,225 @@
         }
       ]
     }
+  },
+  "guides": {
+    "navLabel": "Guias",
+    "backToHome": "Voltar ao início",
+    "backToGuides": "Todos os guias",
+    "hubBadge": "Guias práticos Suíça",
+    "hubTitle": "Burocracia e finanças suíças resolvidas localmente",
+    "hubSubtitle": "Fluxos passo a passo para cartas oficiais suíças, respostas DIN 5008, faturas QR, extratos CAMT.053, seguro KVG, Pilar 3a e Ollama offline.",
+    "hubMetaTitle": "Guias de documentos e finanças na Suíça — Esmeda",
+    "hubMetaDescription": "Guias práticos para entender cartas fiscais e comunais suíças, redigir cartas DIN 5008, conciliar faturas QR e CAMT.053, acompanhar KVG e Pilar 3a com SQLite e Ollama.",
+    "readGuideCta": "Ler guia",
+    "homeStripHeading": "Guias práticos para documentos na Suíça",
+    "homeStripSubheading": "Fluxos detalhados para cartas oficiais, faturas QR, KVG, Pilar 3a e privacidade local em SQLite.",
+    "ctaHeading": "Teste o Esmeda grátis por 14 dias no Windows",
+    "ctaBody": "Banco SQLite 100% local no seu PC, sem cartão de crédito e com renovação anual manual (118.80 CHF/ano, isento de IVA).",
+    "ctaPrimary": "Baixar para Windows (64 bits)",
+    "ctaSecondary": "Ver preços",
+    "disclaimer": "Aviso legal: O Esmeda é apenas uma ferramenta técnica de produtividade local e não oferece aconselhamento jurídico, tributário ou de seguros. Confira sempre prazos, valores e IBAN antes de enviar cartas ou pagar.",
+    "items": [
+      {
+        "slug": "swiss-letters-din-5008",
+        "badge": "Guia 01 · Cartas oficiais & DIN 5008",
+        "title": "Cartas oficiais suíças (Steueramt, Gemeinde) e respostas DIN 5008",
+        "metaTitle": "Cartas oficiais suíças & respostas DIN 5008 — Esmeda",
+        "metaDescription": "Entenda cartas fiscais, comunais ou de seguros no seu idioma e exporte respostas em alemão no padrão DIN 5008 localmente.",
+        "summary": "Resuma cartas em alemão, francês ou italiano no seu idioma e crie respostas DIN 5008 prontas para envelope com janela.",
+        "imageAlt": "Tela Documentos e resumo OCR com IA do Esmeda para cartas suíças",
+        "secondaryImageAlt": "Estúdio Carta DIN 5008 do Esmeda com marcas de dobra A4",
+        "takeawaysTitle": "Pontos principais",
+        "takeaways": [
+          "OCR + IA extrai prazos, riscos, números de referência e próximos passos no seu idioma.",
+          "O Estúdio Carta DIN 5008 alinha remetente, destinatário, data e marcas de dobra para envelopes suíços com janela.",
+          "Tudo fica no seu banco SQLite local — ou roda 100% offline com Ollama local."
+        ],
+        "sections": [
+          {
+            "heading": "Por que esclarecer rápido os prazos das cartas oficiais suíças",
+            "paragraphs": [
+              "Cartas de repartições fiscais (Steueramt), comunas (Gemeinde), execuções ou seguradoras costumam usar termos jurídicos formais com prazos rígidos de 10 a 30 dias.",
+              "Perder um prazo ou um pedido de comprovantes (Belege) pode gerar multas de cobrança ou lançamentos arbitrários. O Esmeda resume cada PDF ou foto destacando datas e ações."
+            ]
+          },
+          {
+            "heading": "Criar respostas DIN 5008 com layout A4 milimétrico",
+            "paragraphs": [
+              "Para solicitar prorrogação (Fristverlängerung), enviar retificação ou cancelar um contrato, escolha entre três tons formais no Estúdio Carta para gerar um rascunho em alemão.",
+              "O PDF A4 exportado traz marcas de dobra precisas e endereço alinhado para envelopes com janela C5/C6."
+            ]
+          },
+          {
+            "heading": "Conectar cartas às tarefas e ao seu arquivo local",
+            "paragraphs": [
+              "A partir de qualquer carta analisada, você cria uma tarefa vinculada com data de vencimento.",
+              "O PDF original, o texto OCR, suas anotações e as respostas ficam indexados juntos no banco SQLite local."
+            ]
+          }
+        ],
+        "faqTitle": "Perguntas sobre cartas & DIN 5008",
+        "faqs": [
+          {
+            "q": "Posso analisar cartas em alemão ou francês com a interface em português?",
+            "a": "Sim. O Esmeda lê os idiomas administrativos suíços e exibe o resumo, os riscos e as etapas no idioma selecionado na interface."
+          },
+          {
+            "q": "Posso editar a carta DIN 5008 antes de exportar em PDF?",
+            "a": "Sim. Remetente, número de referência, assunto e texto podem ser ajustados livremente no Estúdio Carta antes da exportação."
+          }
+        ]
+      },
+      {
+        "slug": "swiss-qr-bill-camt053",
+        "badge": "Guia 02 · Faturas QR & CAMT.053",
+        "title": "Faturas QR suíças e conciliação bancária CAMT.053 no PC",
+        "metaTitle": "Faturas QR suíças & conciliação CAMT.053 — Esmeda",
+        "metaDescription": "Leia faturas QR suíças, detecte duplicidades em 60 dias e concilie extratos ISO 20022 CAMT.053 XML e CSV localmente em SQLite.",
+        "summary": "Extraia QR-IBAN e referências, evite pagamentos em duplicidade em 60 dias e concilie extratos CAMT.053 sem nuvem.",
+        "imageAlt": "Controle de faturas QR suíças com alerta de duplicidade no Esmeda",
+        "secondaryImageAlt": "Tela Finanças do Esmeda conciliando extratos CAMT.053 multimoeda",
+        "takeawaysTitle": "Pontos principais",
+        "takeaways": [
+          "Extrai automaticamente IBAN, QR-IBAN, referência QRR/SCOR, valor e vencimento de faturas QR suíças.",
+          "Alerta sobre possíveis faturas duplicadas dentro de uma janela de 60 dias.",
+          "Concilia extratos ISO 20022 CAMT.053 XML e CSV em CHF, EUR e USD."
+        ],
+        "sections": [
+          {
+            "heading": "Ler faturas QR suíças sem digitação manual",
+            "paragraphs": [
+              "A fatura QR suíça reúne IBAN/QR-IBAN e referências de 27 dígitos em um código estruturado. Digitar manualmente consome tempo e aumenta erros.",
+              "Ao importar uma fatura QR no Esmeda, os dados entram no seu registro local com aviso automático caso exista fatura parecida nos últimos 60 dias."
+            ]
+          },
+          {
+            "heading": "Conciliar CAMT.053 XML e CSV sem conectar seu e-banking",
+            "paragraphs": [
+              "Em vez de fornecer senhas bancárias a agregadores na nuvem, basta exportar o extrato CAMT.053 XML ou CSV do seu banco suíço e importar localmente.",
+              "O Esmeda acompanha saldos em CHF, EUR, USD e outras moedas, separa transferências internas de despesas reais e baixa faturas pagas."
+            ]
+          },
+          {
+            "heading": "Conectar faturas médicas diretamente ao módulo KVG",
+            "paragraphs": [
+              "Faturas QR de médicos, farmácias ou hospitais podem ser vinculadas ao módulo Saúde & KVG logo após a leitura.",
+              "Assim contas em aberto, pagamentos bancários e avanço da franquia ficam sincronizados em um único arquivo SQLite."
+            ]
+          }
+        ],
+        "faqTitle": "Perguntas sobre faturas QR & CAMT.053",
+        "faqs": [
+          {
+            "q": "O Esmeda pede minha senha do e-banking ou credenciais de API bancária?",
+            "a": "Não. O Esmeda nunca se conecta ao seu banco; você importa localmente os arquivos CAMT.053 XML ou CSV exportados."
+          },
+          {
+            "q": "A leitura QR e a conciliação CAMT.053 funcionam sem internet?",
+            "a": "Sim. Ambos os processos rodam localmente no seu PC Windows sem acesso à internet."
+          }
+        ]
+      },
+      {
+        "slug": "kvg-franchise-pillar-3a",
+        "badge": "Guia 03 · KVG & Pilar 3a",
+        "title": "Acompanhamento de KVG (Franquia / Coparticipação) e Pilar 3a",
+        "metaTitle": "Guia KVG Franquia & Pilar 3a Suíça — Esmeda",
+        "metaDescription": "Acompanhe sua franquia KVG (300–2.500 CHF), o teto adulto de 700 CHF e listas fiscais cantonais do Pilar 3a localmente.",
+        "summary": "Monitore sua franquia anual KVG e o teto de 700 CHF junto às listas fiscais por cantão e ao Pilar 3a no PC.",
+        "imageAlt": "Módulo Saúde KVG do Esmeda mostrando franquia e coparticipação",
+        "secondaryImageAlt": "Lista fiscal cantonal e cálculo de Pilar 3a no Esmeda",
+        "takeawaysTitle": "Pontos principais",
+        "takeaways": [
+          "Acompanha sua franquia anual KVG (300 a 2.500 CHF) e o limite adulto de coparticipação (Selbstbehalt) de 700 CHF.",
+          "Reúne faturas médicas e demonstrativos de reembolso da seguradora (Leistungsabrechnung).",
+          "Organiza documentos fiscais por cantão e calcula a margem restante do Pilar 3a antes do fim do ano."
+        ],
+        "sections": [
+          {
+            "heading": "Visibilidade clara da franquia e coparticipação KVG",
+            "paragraphs": [
+              "No seguro de saúde obrigatório suíço (KVG/LAMal), adultos arcam com as despesas até a franquia escolhida (300–2.500 CHF) e depois pagam 10% de coparticipação até o teto anual de 700 CHF.",
+              "Controlar dezenas de recibos médicos e reembolsos em planilhas soltas confunde facilmente. O Esmeda exibe quanto falta para atingir cada limite."
+            ]
+          },
+          {
+            "heading": "Preparar comprovantes cantonais e Pilar 3a antes de dezembro",
+            "paragraphs": [
+              "Cada cantão exige documentos específicos para a declaração de imposto: certificado salarial (Lohnausweis), extratos de juros, despesas médicas dedutíveis e comprovantes do Pilar 3a.",
+              "O módulo Impostos & Pilar 3a ajuda a identificar documentos faltantes cedo e simular o aporte 3a restante antes do prazo bancário de dezembro."
+            ]
+          },
+          {
+            "heading": "Controlar prazos de cancelamento junto com apólices",
+            "paragraphs": [
+              "Seguros complementares, internet e contratos de aluguel têm prazos rígidos de aviso prévio (Kündigungsfrist), como 30 de novembro para alterar o seguro básico.",
+              "Ao cadastrar contratos, você recebe lembretes no prazo e prepara a carta de cancelamento no Estúdio Carta."
+            ]
+          }
+        ],
+        "faqTitle": "Perguntas sobre KVG & Pilar 3a",
+        "faqs": [
+          {
+            "q": "O Esmeda substitui um consultor tributário ou corretor de seguros?",
+            "a": "Não. O Esmeda é uma ferramenta técnica de organização local e não presta consultoria tributária, jurídica ou de seguros."
+          },
+          {
+            "q": "Meus recibos médicos e comprovantes fiscais ficam totalmente fora da nuvem?",
+            "a": "Sim. Todos os PDFs médicos, valores KVG e listas fiscais ficam exclusivamente no seu banco SQLite local."
+          }
+        ]
+      },
+      {
+        "slug": "local-sqlite-ollama-privacy",
+        "badge": "Guia 04 · SQLite local & Ollama",
+        "title": "Arquitetura de privacidade: SQLite 100% local e Ollama offline",
+        "metaTitle": "Privacidade SQLite 100% local & Ollama offline — Esmeda",
+        "metaDescription": "Entenda a arquitetura Tauri + Python + SQLite do Esmeda: zero nuvem central, chave API própria ou Ollama offline, Minisign e backups ZIP.",
+        "summary": "Como Tauri, Python local, SQLite, Minisign e Ollama offline mantêm seus documentos suíços apenas no seu PC.",
+        "imageAlt": "Terminal IA CORE do Esmeda consultando registros SQLite locais",
+        "secondaryImageAlt": "Configurações do Esmeda e exportação de backup ZIP local",
+        "takeawaysTitle": "Pontos principais",
+        "takeaways": [
+          "Stack desktop: interface Tauri + backend Python/FastAPI local + banco SQLite 100% local sem nuvem do Esmeda.",
+          "Escolha de IA: rode 100% offline com Ollama local ou conecte sua própria chave API (Gemini, OpenAI, Claude, Groq, DeepSeek).",
+          "Backups ZIP portáteis e atualizações verificadas criptograficamente via Minisign."
+        ],
+        "sections": [
+          {
+            "heading": "Por que SQLite local supera a nuvem para documentos suíços",
+            "paragraphs": [
+              "Declarações de impostos, extratos bancários, holerites e faturas médicas reúnem dados altamente sensíveis. Muitos serviços web enviam cada PDF para servidores externos e prendem o arquivo a uma assinatura contínua.",
+              "O Esmeda grava todos os registros estruturados em um banco SQLite local ao lado da sua pasta de documentos no Windows, sem conta na nuvem."
+            ]
+          },
+          {
+            "heading": "Executar IA offline com Ollama ou com sua própria chave API",
+            "paragraphs": [
+              "Se você não quer nenhum tráfego externo ao resumir cartas fiscais ou consultar faturas no terminal CORE, instale o Ollama no seu PC e selecione o modelo local nas Configurações.",
+              "Se preferir modelos na nuvem, informe sua própria chave API do Google Gemini, OpenAI, Anthropic Claude, Groq ou DeepSeek sem intermediários."
+            ]
+          },
+          {
+            "heading": "Verificação criptográfica e backups ZIP padrão",
+            "paragraphs": [
+              "Cada versão Windows publicada no GitHub Releases é verificada criptograficamente com Minisign antes da atualização.",
+              "Como o banco SQLite e os PDFs ficam no seu disco, você gera um backup ZIP completo em um clique — e seu arquivo continua legível mesmo sem renovar a licença anual."
+            ]
+          }
+        ],
+        "faqTitle": "Perguntas sobre privacidade local & Ollama",
+        "faqs": [
+          {
+            "q": "Quais dados saem do computador quando uso o Ollama local?",
+            "a": "Com o Ollama local configurado, OCR, resumos e consultas no terminal CORE rodam offline sem enviar textos para APIs externas."
+          },
+          {
+            "q": "O que acontece com meu banco SQLite se eu não renovar a licença anual?",
+            "a": "Seu banco de dados e PDFs permanecem no computador e continuam legíveis; a renovação manual apenas libera novos cadastros, IA e atualizações."
+          }
+        ]
+      }
+    ]
   }
 }

@@ -48,3 +48,11 @@
 - [Impressum (EN)](https://esmeda.ch/en/impressum/): Mandatory Swiss operator disclosure (UWG Art. 3)
 - [Privacy Policy (EN)](https://esmeda.ch/en/privacy/): Static site with zero forms and zero tracking cookies (nDSG / FMG Art. 45c)
 - [Terms & Disclaimers (EN)](https://esmeda.ch/en/terms/): Licensing terms and non-advisory disclaimer (OR / PBV)
+
+## Practical Guides (Available in all 7 languages under /<lang>/guides/)
+
+- [Guides Hub (EN)](https://esmeda.ch/en/guides/): All practical guides for Swiss everyday paperwork
+- [Swiss Official Letters & DIN 5008](https://esmeda.ch/en/guides/swiss-letters-din-5008/): Understand Steueramt/Gemeinde letters and export A4 DIN 5008 German replies
+- [Swiss QR-Bill & CAMT.053](https://esmeda.ch/en/guides/swiss-qr-bill-camt053/): Parse QR-Bills, catch 60-day duplicates, and reconcile CAMT.053 locally
+- [KVG Franchise & Pillar 3a](https://esmeda.ch/en/guides/kvg-franchise-pillar-3a/): Track Franchise, 700 CHF adult Selbstbehalt cap, and cantonal Pillar 3a checklists
+- [100% Local SQLite & Offline Ollama](https://esmeda.ch/en/guides/local-sqlite-ollama-privacy/): Tauri + Python + SQLite privacy architecture, BYOK AI, offline Ollama, and ZIP backups

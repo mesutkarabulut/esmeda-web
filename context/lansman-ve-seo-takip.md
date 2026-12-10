@@ -38,16 +38,16 @@ Bu dosya `esmeda.ch` alan adının yayına alınması, Google ve yapay zekâ ara
 - [x] 7 dil oynatma listesi oluşturuldu ve 7 reklam videosu **Herkese Açık (Public)** olarak yayınlandı (`de: _zoHVg0kiEQ`, `en: F37Sb_LTzEE`, `tr: I-4bkbGx4D4`, `fr: fERU-OiWMv4`, `it: BFpDhTS3FiA`, `es: _etqQr2LF74`, `pt: NxN_nF-Urgo`, `2026-12-10`).
 - [x] 7 video ID’si `src/config/videos.ts` içine (`youtubeId`, `localSrc: null`, `produced: true`) eklendi, `src/i18n/locales/*.json` içindeki `video.readyNote` metinleri güncellendi ve `02f5e4a` ile canlıya alındı (`https://esmeda.ch` üzerinde videolar sorunsuz doğrulandı, `2026-12-10`).
 
-### 4. Adım — Site İçi SEO / GEO Genişletmeleri (Kod Tarafı) *(Aktif Aşama — 2026-12-10)*
+### 4. Adım — Site İçi SEO / GEO Genişletmeleri (Kod Tarafı) *(Tamamlandı — 2026-12-10)*
 - [x] **SSS (FAQ) genişletmesi:** `src/i18n/locales/*.json` içindeki `faq.items` listesi 7 dilde `5` sorudan `9` soruya çıkarıldı (`2026-12-10`: bulut muhasebe farkı, desteklenen İsviçre belge/banka formatları, çevrimdışı Ollama & PDF araçları, otomatik aboneliksiz lisans & ZIP yedekleme).
-- [ ] **Şu an kalınan yer — Konu / problem odaklı rehber sayfaları (`src/pages/[lang]/guides/...`):**
-  - [ ] İsviçre resmi mektupları (`Steueramt`, `Gemeinde`) ve `DIN 5008` yanıt rehberi
-  - [ ] İsviçre `QR-Bill` ve `CAMT.053` yerel banka eşleştirme rehberi
-  - [ ] `KVG` (`Franchise` / `Selbstbehalt`) ve `Säule 3a` takip rehberi
-  - [ ] `%100` yerel SQLite + çevrimdışı Ollama gizlilik mimarisi
+- [x] **Konu / problem odaklı rehber sayfaları (`src/pages/[lang]/guides/...`):** 7 dilde rehber merkezi (`/[lang]/guides/`) ve 4 rehber sayfası (`28` makale + `7` merkez = `35` yeni statik sayfa, `TechArticle` + `BreadcrumbList` + `FAQPage` JSON-LD ve `public/llms.txt` bağlantılarıyla) tamamlandı (`2026-12-10`):
+  - [x] İsviçre resmi mektupları (`Steueramt`, `Gemeinde`) ve `DIN 5008` yanıt rehberi (`swiss-letters-din-5008`)
+  - [x] İsviçre `QR-Bill` ve `CAMT.053` yerel banka eşleştirme rehberi (`swiss-qr-bill-camt053`)
+  - [x] `KVG` (`Franchise` / `Selbstbehalt`) ve `Säule 3a` takip rehberi (`kvg-franchise-pillar-3a`)
+  - [x] `%100` yerel SQLite + çevrimdışı Ollama gizlilik mimarisi (`local-sqlite-ollama-privacy`)
 - [x] **Özel `1200×630` Open Graph görseli:** `src/assets/esmeda/00_Esmeda_OG.png` (`1200×630`) üretildi ve `BaseLayout.astro` sosyal paylaşım meta etiketlerine bağlandı (`2026-12-10`).
 
-### 5. Adım — Site Dışı Otorite ve Uzun Vadeli Büyüme
+### 5. Adım — Site Dışı Otorite ve Uzun Vadeli Büyüme *(Sıradaki Aşama)*
 - [ ] **`mesutkarabulut/esmeda-releases` GitHub `README.md`:** `https://esmeda.ch/` bağlantısı, modül özeti, 7 dil desteği ve ekran görüntüleriyle güncelle.
 - [ ] **Yazılım dizinleri:** `AlternativeTo`, `SaaSHub` ve lansman döneminde `Product Hunt` kaydı ekle ("local-first" alternatif aramalarında LLM’lerin kaynak bulması için).
 - [ ] **Shorts ve topluluk paylaşımları:** Her dilde `20–40` saniyelik Shorts kesitleri yayınla ve İsviçre yaşam topluluklarında (`r/askswitzerland` vb.) spam olmadan pratik rehberler paylaş.

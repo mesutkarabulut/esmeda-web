@@ -1,0 +1,186 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from './Navbar.astro';
+import Footer from './Footer.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { GUIDE_MEDIA, type GuideSlug } from '../../config/guides';
+import type { TranslationDictionary } from '../../i18n';
+import { buildGuideArticleJsonLd } from '../../lib/structuredData';
+
+interface Props {
+  lang: string;
+  t: TranslationDictionary;
+  slug: GuideSlug;
+  windowsUrl: string;
+}
+
+const { lang, t, slug, windowsUrl } = Astro.props;
+const guide = t.guides.items.find((item) => item.slug === slug) ?? t.guides.items[0];
+const otherGuides = t.guides.items.filter((item) => item.slug !== guide.slug);
+const media = GUIDE_MEDIA[slug];
+
+const siteBase = Astro.site ?? SITE_CONFIG.siteUrl;
+const pagePath = `guides/${guide.slug}`;
+const guidesUrl = new URL(`/${lang}/guides/`, siteBase).toString();
+const canonicalUrl = new URL(`/${lang}/guides/${guide.slug}/`, siteBase).toString();
+const optimizedPrimary = await getImage({ src: media.primary, width: 1280, format: 'webp' });
+const articleImageUrl = new URL(optimizedPrimary.src, siteBase).toString();
+
+const articleJsonLd = buildGuideArticleJsonLd({
+  lang,
+  siteBase,
+  canonicalUrl,
+  guidesUrl,
+  title: guide.title,
+  description: guide.metaDescription,
+  imageUrl: articleImageUrl,
+  guidesLabel: t.guides.navLabel,
+  homeLabel: SITE_CONFIG.brandName,
+  faqs: guide.faqs,
+});
+---
+
+<BaseLayout
+  lang={lang}
+  t={t}
+  pagePath={pagePath}
+  metaTitle={guide.metaTitle}
+  metaDescription={guide.metaDescription}
+  jsonLd={articleJsonLd}
+>
+  <Navbar lang={lang} t={t} pagePath={pagePath} />
+
+  <main id="top">
+    <section class="relative overflow-hidden bg-[#060913] pt-[108px] pb-14 text-white swiss-grid-dark lg:pt-[124px] lg:pb-16">
+      <div class="site-wrap relative z-10">
+        <div class="flex flex-wrap items-center gap-4 text-sm font-medium">
+          <a
+            href={`/${lang}/`}
+            class="inline-flex items-center gap-2 text-[#cbd5e1] no-underline transition-colors hover:text-white"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3.5L5.5 8 10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>{t.guides.backToHome}</span>
+          </a>
+          <span class="text-white/25" aria-hidden="true">/</span>
+          <a
+            href={`/${lang}/guides/`}
+            class="text-[#38bdf8] no-underline transition-colors hover:text-white"
+          >
+            {t.guides.backToGuides}
+          </a>
+        </div>
+
+        <div class="mt-6 max-w-3xl">
+          <span class="inline-block rounded-md border border-[#38bdf8]/35 bg-[#2563eb]/20 px-2.5 py-1 font-mono text-[12px] font-medium text-[#38bdf8]">
+            {guide.badge}
+          </span>
+          <h1 class="mt-4 text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px]">
+            {guide.title}
+          </h1>
+          <p class="mt-3 text-base leading-relaxed text-[#cbd5e1] sm:text-lg">
+            {guide.summary}
+          </p>
+        </div>
+
+        <div class="mt-8 grid max-w-4xl grid-cols-1 gap-4 md:grid-cols-2">
+          <div class="overflow-hidden rounded-xl border border-white/15 bg-[#0b1120]">
+            <Image src={media.primary} alt={guide.imageAlt} width={960} class="aspect-video w-full object-cover" loading="eager" />
+          </div>
+          <div class="overflow-hidden rounded-xl border border-white/15 bg-[#0b1120]">
+            <Image src={media.secondary} alt={guide.secondaryImageAlt} width={960} class="aspect-video w-full object-cover" loading="eager" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-[#e2e8f0] bg-[#f4f7fa] py-14 text-[#0f172a] lg:py-16">
+      <div class="site-wrap">
+        <div class="max-w-3xl space-y-6">
+          <aside class="rounded-2xl border border-[#2563eb]/25 bg-white p-6 shadow-xs sm:p-7">
+            <h2 class="font-mono text-xs font-semibold tracking-wide text-[#2563eb] uppercase">
+              {guide.takeawaysTitle}
+            </h2>
+            <ul class="mt-3 space-y-2.5 pl-5 text-base leading-relaxed text-[#1e293b]">
+              {guide.takeaways.map((point) => <li>{point}</li>)}
+            </ul>
+          </aside>
+
+          {
+            guide.sections.map((section) => (
+              <article class="rounded-2xl border border-[#e2e8f0] bg-white p-6 shadow-xs sm:p-8">
+                <h2 class="text-xl font-semibold tracking-tight text-[#0f172a] sm:text-2xl">
+                  {section.heading}
+                </h2>
+                <div class="mt-3 space-y-3 text-base leading-relaxed text-[#334155]">
+                  {section.paragraphs.map((paragraph) => <p class="m-0">{paragraph}</p>)}
+                </div>
+              </article>
+            ))
+          }
+
+          <div class="rounded-2xl border border-[#e2e8f0] bg-white p-6 shadow-xs sm:p-8">
+            <h2 class="text-xl font-semibold tracking-tight text-[#0f172a] sm:text-2xl">
+              {guide.faqTitle}
+            </h2>
+            <div class="mt-5 divide-y divide-[#e2e8f0]">
+              {
+                guide.faqs.map((item) => (
+                  <details class="group py-4 first:pt-0 last:pb-0">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-[#0f172a]">
+                      <span>{item.q}</span>
+                      <span class="shrink-0 font-mono text-lg text-[#5a6b82] transition-transform duration-150 group-open:rotate-45" aria-hidden="true">
+                        +
+                      </span>
+                    </summary>
+                    <p class="mt-2.5 text-base leading-relaxed text-[#5a6b82]">{item.a}</p>
+                  </details>
+                ))
+              }
+            </div>
+          </div>
+
+          <p class="rounded-xl border border-[#e2e8f0] bg-white/70 px-5 py-4 text-sm leading-relaxed text-[#5a6b82]">
+            {t.guides.disclaimer}
+          </p>
+
+          <div class="rounded-2xl border border-[#2563eb]/30 bg-[#080c16] p-6 text-white sm:p-8">
+            <h2 class="text-xl font-medium tracking-tight text-white sm:text-2xl">
+              {t.guides.ctaHeading}
+            </h2>
+            <p class="mt-2 text-base leading-relaxed text-[#cbd5e1]">{t.guides.ctaBody}</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href={windowsUrl} class="btn-primary" rel="noopener noreferrer">
+                {t.guides.ctaPrimary}
+              </a>
+              <a href={`/${lang}/#pricing`} class="btn-tonal-dark">
+                {t.guides.ctaSecondary}
+              </a>
+            </div>
+          </div>
+
+          <nav class="pt-4" aria-label={t.guides.navLabel}>
+            <p class="font-mono text-xs font-semibold text-[#5a6b82] uppercase">{t.guides.navLabel}</p>
+            <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {
+                otherGuides.map((other) => (
+                  <a
+                    href={`/${lang}/guides/${other.slug}/`}
+                    class="rounded-xl border border-[#e2e8f0] bg-white p-4 text-sm font-medium text-[#0f172a] no-underline transition-colors hover:border-[#2563eb]/45 hover:text-[#2563eb]"
+                  >
+                    <span class="block font-mono text-[11px] text-[#2563eb]">{other.badge}</span>
+                    <span class="mt-1 block leading-snug">{other.title}</span>
+                  </a>
+                ))
+              }
+            </div>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} t={t} pagePath={pagePath} />
+</BaseLayout>

@@ -417,5 +417,225 @@
         }
       ]
     }
+  },
+  "guides": {
+    "navLabel": "Guides",
+    "backToHome": "Retour à l'accueil",
+    "backToGuides": "Tous les guides",
+    "hubBadge": "Guides pratiques Suisses",
+    "hubTitle": "Démarches et finances suisses gérées en local",
+    "hubSubtitle": "Procédures détaillées pour les courriers officiels suisses, lettres DIN 5008, QR-factures, relevés CAMT.053, suivi LAMal, 3e pilier et Ollama hors ligne.",
+    "hubMetaTitle": "Guides documents et finances suisses — Esmeda",
+    "hubMetaDescription": "Guides pratiques pour comprendre les courriers fiscaux et communaux suisses, rédiger en DIN 5008, rapprocher QR-factures et CAMT.053, suivre LAMal et 3e pilier avec SQLite et Ollama.",
+    "readGuideCta": "Lire le guide",
+    "homeStripHeading": "Guides pratiques pour vos documents suisses",
+    "homeStripSubheading": "Parcours concrets pour courriers officiels, QR-factures, LAMal, 3e pilier et confidentialité SQLite.",
+    "ctaHeading": "Essayez Esmeda gratuitement pendant 14 jours sur Windows",
+    "ctaBody": "Base SQLite 100 % locale sur votre PC, sans carte bancaire, avec renouvellement annuel manuel (118.80 CHF/an, sans TVA).",
+    "ctaPrimary": "Télécharger pour Windows (64 bits)",
+    "ctaSecondary": "Voir les tarifs",
+    "disclaimer": "Mentions légales : Esmeda est uniquement un outil technique de productivité locale et ne fournit aucun conseil juridique, fiscal ou d'assurance. Vérifiez toujours les délais, montants et IBAN avant tout envoi ou paiement.",
+    "items": [
+      {
+        "slug": "swiss-letters-din-5008",
+        "badge": "Guide 01 · Courriers officiels & DIN 5008",
+        "title": "Courriers officiels suisses (Steueramt, Gemeinde) et réponses DIN 5008",
+        "metaTitle": "Courriers officiels suisses & réponses DIN 5008 — Esmeda",
+        "metaDescription": "Comprenez les courriers fiscaux, communaux ou d'assurance dans votre langue et exportez des réponses allemandes conformes DIN 5008 en local.",
+        "summary": "Décryptez les courriers en allemand, français ou italien et préparez des réponses DIN 5008 prêtes pour enveloppe à fenêtre.",
+        "imageAlt": "Écran Esmeda Documents et résumé OCR IA pour courriers suisses",
+        "secondaryImageAlt": "Studio Lettre DIN 5008 d'Esmeda avec repères de pliage A4",
+        "takeawaysTitle": "Points essentiels",
+        "takeaways": [
+          "L'OCR + IA extrait délais, risques, références et actions concrètes dans votre langue.",
+          "Le Studio Lettre DIN 5008 aligne expéditeur, destinataire, date et repères de pliage pour les enveloppes suisses à fenêtre.",
+          "Tout reste dans votre base SQLite locale — ou fonctionne 100 % hors ligne via Ollama."
+        ],
+        "sections": [
+          {
+            "heading": "Pourquoi clarifier rapidement les délais des courriers suisses",
+            "paragraphs": [
+              "Les lettres des autorités fiscales (Steueramt), des communes (Gemeinde), des offices des poursuites ou des caisses maladie utilisent souvent une formulation formelle avec des délais stricts de 10 à 30 jours.",
+              "Oublier une échéance ou une demande de justificatifs (Belege) peut entraîner des frais de rappel ou une taxation d'office. Esmeda résume chaque PDF ou photo importée et met en avant chaque date clé."
+            ]
+          },
+          {
+            "heading": "Rédiger des réponses DIN 5008 prêtes pour le format A4",
+            "paragraphs": [
+              "Pour demander une prolongation de délai (Fristverlängerung), envoyer un correctif ou résilier un contrat, choisissez parmi trois tons juridiques dans le Studio Lettre pour générer un courrier formel en allemand.",
+              "Le PDF A4 exporté intègre les repères de pliage millimétrés et le bloc d'adresse calibré pour les enveloppes à fenêtre C5/C6."
+            ]
+          },
+          {
+            "heading": "Relier chaque lettre aux tâches et à vos archives locales",
+            "paragraphs": [
+              "Chaque courrier analysé permet de créer en un clic une tâche associée avec sa date d'échéance.",
+              "Le PDF d'origine, le texte OCR, vos notes et votre réponse restent indexés ensemble dans votre base SQLite locale."
+            ]
+          }
+        ],
+        "faqTitle": "Questions sur les courriers & DIN 5008",
+        "faqs": [
+          {
+            "q": "Puis-je analyser des courriers allemands ou italiens avec une interface en français ?",
+            "a": "Oui. Esmeda lit les langues administratives suisses et affiche le résumé, les risques et les étapes dans votre langue d'interface."
+          },
+          {
+            "q": "Puis-je modifier la lettre DIN 5008 avant de l'exporter en PDF ?",
+            "a": "Oui. Expéditeur, numéro de référence, objet et corps du texte sont entièrement modifiables dans le Studio Lettre avant l'export."
+          }
+        ]
+      },
+      {
+        "slug": "swiss-qr-bill-camt053",
+        "badge": "Guide 02 · QR-factures & CAMT.053",
+        "title": "Suivi des QR-factures suisses et rapprochement CAMT.053 en local",
+        "metaTitle": "QR-factures suisses & rapprochement CAMT.053 — Esmeda",
+        "metaDescription": "Lisez les QR-factures suisses, détectez les doublons sur 60 jours et rapprochez vos relevés ISO 20022 CAMT.053 XML et CSV en local dans SQLite.",
+        "summary": "Extrayez QR-IBAN et références, évitez les doublons sur 60 jours et rapprochez vos relevés CAMT.053 sans cloud.",
+        "imageAlt": "Suivi des QR-factures suisses et alerte doublon dans Esmeda",
+        "secondaryImageAlt": "Écran Finances d'Esmeda avec rapprochement CAMT.053 multidevises",
+        "takeawaysTitle": "Points essentiels",
+        "takeaways": [
+          "Extrait automatiquement IBAN, QR-IBAN, référence QRR/SCOR, montant et échéance des QR-factures suisses.",
+          "Signale les factures similaires détectées dans une fenêtre de 60 jours.",
+          "Rapproche les relevés bancaires ISO 20022 CAMT.053 XML et CSV en CHF, EUR et USD."
+        ],
+        "sections": [
+          {
+            "heading": "Lire les QR-factures suisses sans saisie manuelle",
+            "paragraphs": [
+              "La QR-facture suisse regroupe l'IBAN/QR-IBAN et des numéros de référence à 27 chiffres dans un code QR structuré. Les recopier à la main augmente le risque d'erreur.",
+              "En déposant une QR-facture dans Esmeda, les champs sont extraits dans votre registre local avec une alerte automatique si une facture proche existe déjà sur les 60 derniers jours."
+            ]
+          },
+          {
+            "heading": "Rapprocher CAMT.053 XML et CSV sans connecter votre banque en ligne",
+            "paragraphs": [
+              "Au lieu de confier vos identifiants bancaires à un agrégateur cloud, exportez simplement votre relevé CAMT.053 XML ou CSV depuis votre e-banking et importez-le en local.",
+              "Esmeda suit vos soldes en CHF, EUR, USD et autres devises, sépare les virements internes des dépenses réelles et clôture les factures payées."
+            ]
+          },
+          {
+            "heading": "Associer les factures médicales au suivi LAMal",
+            "paragraphs": [
+              "Les QR-factures de médecins, pharmacies ou hôpitaux peuvent être liées directement au module Santé & LAMal dès leur lecture.",
+              "Vos factures ouvertes, règlements bancaires et soldes de franchise restent ainsi synchronisés dans un seul fichier SQLite local."
+            ]
+          }
+        ],
+        "faqTitle": "Questions sur QR-factures & CAMT.053",
+        "faqs": [
+          {
+            "q": "Esmeda demande-t-il mon mot de passe e-banking ou une connexion bancaire directe ?",
+            "a": "Non. Esmeda ne se connecte jamais à votre banque ; vous importez localement les fichiers CAMT.053 XML ou CSV exportés."
+          },
+          {
+            "q": "La lecture QR et le rapprochement CAMT.053 fonctionnent-ils hors ligne ?",
+            "a": "Oui. Les deux traitements s'exécutent localement sur votre PC Windows sans connexion Internet."
+          }
+        ]
+      },
+      {
+        "slug": "kvg-franchise-pillar-3a",
+        "badge": "Guide 03 · LAMal (KVG) & 3e pilier",
+        "title": "Suivi LAMal (Franchise / Quote-part) et 3e pilier en Suisse",
+        "metaTitle": "Suivi LAMal Franchise & 3e pilier en Suisse — Esmeda",
+        "metaDescription": "Suivez votre franchise LAMal (300–2 500 CHF), le plafond adulte de quote-part de 700 CHF et vos listes fiscales cantonales du 3e pilier en local.",
+        "summary": "Visualisez votre franchise annuelle LAMal et le plafond de 700 CHF de quote-part avec vos justificatifs fiscaux cantonaux et 3e pilier.",
+        "imageAlt": "Module Santé LAMal d'Esmeda affichant franchise et quote-part",
+        "secondaryImageAlt": "Liste fiscale cantonale et suivi 3e pilier dans Esmeda",
+        "takeawaysTitle": "Points essentiels",
+        "takeaways": [
+          "Suit votre franchise annuelle LAMal (300 à 2 500 CHF) et le plafond adulte de quote-part (Selbstbehalt) de 700 CHF.",
+          "Regroupe factures médicales et décomptes de prestations (Leistungsabrechnung) de l'assureur.",
+          "Organise les pièces fiscales par canton et estime la marge restante du 3e pilier avant fin d'année."
+        ],
+        "sections": [
+          {
+            "heading": "Garder une vue claire sur la franchise et la quote-part LAMal",
+            "paragraphs": [
+              "Dans l'assurance de base suisse (LAMal/KVG), les adultes règlent leurs soins jusqu'à la franchise choisie (300–2 500 CHF), puis 10 % de quote-part plafonnée à 700 CHF par an.",
+              "Suivre factures de médecins, laboratoires et remboursements dans des tableurs épars devient vite confus. Esmeda calcule en temps réel le reste à charge avant d'atteindre vos plafonds."
+            ]
+          },
+          {
+            "heading": "Préparer les justificatifs cantonaux et le 3e pilier avant décembre",
+            "paragraphs": [
+              "Chaque canton demande des pièces précises pour la déclaration fiscale : certificat de salaire (Lohnausweis), relevés d'intérêts, frais médicaux déductibles et attestations du 3e pilier.",
+              "Le module Impôts & 3e pilier aide à repérer les documents manquants tôt dans l'année et à estimer le versement 3a restant avant l'échéance bancaire de décembre."
+            ]
+          },
+          {
+            "heading": "Anticiper les délais de résiliation des polices et contrats",
+            "paragraphs": [
+              "Assurances complémentaires, abonnements Internet et baux imposent des délais de préavis stricts (comme le 30 novembre pour l'assurance de base).",
+              "Le module Contrats suit chaque échéance et permet de rédiger la lettre de résiliation directement dans le Studio Lettre."
+            ]
+          }
+        ],
+        "faqTitle": "Questions sur LAMal & 3e pilier",
+        "faqs": [
+          {
+            "q": "Esmeda remplace-t-il un conseiller fiscal ou un courtier en assurance ?",
+            "a": "Non. Esmeda est un outil technique d'organisation locale et ne délivre aucun conseil fiscal, juridique ou d'assurance."
+          },
+          {
+            "q": "Mes factures médicales et attestations fiscales restent-elles hors du cloud ?",
+            "a": "Oui. Tous vos PDF médicaux, données LAMal et listes fiscales restent exclusivement dans votre base SQLite locale."
+          }
+        ]
+      },
+      {
+        "slug": "local-sqlite-ollama-privacy",
+        "badge": "Guide 04 · SQLite local & Ollama",
+        "title": "Architecture confidentialité : SQLite 100 % local et Ollama hors ligne",
+        "metaTitle": "Confidentialité SQLite 100 % local & Ollama hors ligne — Esmeda",
+        "metaDescription": "Découvrez l'architecture Tauri + Python + SQLite d'Esmeda : zéro cloud Esmeda, clé API au choix ou Ollama hors ligne, Minisign et sauvegardes ZIP.",
+        "summary": "Comment Tauri, Python local, SQLite, Minisign et Ollama hors ligne conservent vos dossiers suisses uniquement sur votre PC.",
+        "imageAlt": "Terminal IA CORE d'Esmeda interrogeant la base SQLite locale",
+        "secondaryImageAlt": "Paramètres Esmeda et exportation de sauvegarde ZIP locale",
+        "takeawaysTitle": "Points essentiels",
+        "takeaways": [
+          "Architecture bureau : interface Tauri + backend Python/FastAPI local + base SQLite 100 % locale sans cloud central Esmeda.",
+          "Choix IA libre : mode 100 % hors ligne avec Ollama local ou votre propre clé API (Gemini, OpenAI, Claude, Groq, DeepSeek).",
+          "Sauvegardes ZIP portables et mises à jour vérifiées par signature Minisign."
+        ],
+        "sections": [
+          {
+            "heading": "Pourquoi SQLite local surpasse le cloud pour les archives suisses",
+            "paragraphs": [
+              "Déclarations fiscales, relevés bancaires, fiches de salaire et factures médicales contiennent des données hautement personnelles. Beaucoup de services en ligne hébergent vos PDF sur des serveurs distants et lient l'accès à un abonnement continu.",
+              "Esmeda enregistre toutes vos données structurées dans une base SQLite locale aux côtés de vos documents sur votre PC Windows, sans compte cloud ni serveur central."
+            ]
+          },
+          {
+            "heading": "Exécuter l'IA hors ligne avec Ollama ou avec votre propre clé API",
+            "paragraphs": [
+              "Pour qu'aucun texte ne quitte votre machine lors de l'analyse de courriers fiscaux ou des requêtes dans le terminal CORE, installez Ollama localement et sélectionnez votre modèle dans les Paramètres.",
+              "Si vous préférez un moteur cloud, saisissez directement votre propre clé API Google Gemini, OpenAI, Anthropic Claude, Groq ou DeepSeek, modifiable ou révocable à tout moment."
+            ]
+          },
+          {
+            "heading": "Vérification cryptographique et sauvegardes ZIP standard",
+            "paragraphs": [
+              "Chaque version Windows publiée sur GitHub Releases est contrôlée cryptographiquement par Minisign avant installation.",
+              "Vos fichiers restant sur votre disque, vous exportez une sauvegarde ZIP complète en un clic — et votre base SQLite reste lisible sur votre PC même si vous ne renouvelez pas la licence annuelle."
+            ]
+          }
+        ],
+        "faqTitle": "Questions sur SQLite local & Ollama",
+        "faqs": [
+          {
+            "q": "Quelles données quittent mon ordinateur avec Ollama en local ?",
+            "a": "Avec Ollama configuré en local, l'OCR, les résumés et les requêtes du terminal CORE tournent hors ligne sans envoyer vos textes à des API externes."
+          },
+          {
+            "q": "Que devient ma base SQLite si je ne renouvelle pas ma licence annuelle ?",
+            "a": "Votre base de données et vos PDF restent lisibles sur votre ordinateur ; le renouvellement manuel réactive uniquement les ajouts, fonctions IA et mises à jour."
+          }
+        ]
+      }
+    ]
   }
 }

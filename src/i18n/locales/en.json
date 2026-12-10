@@ -417,5 +417,225 @@
         }
       ]
     }
+  },
+  "guides": {
+    "navLabel": "Guides",
+    "backToHome": "Back to home",
+    "backToGuides": "All guides",
+    "hubBadge": "Practical Swiss Guides",
+    "hubTitle": "Swiss everyday paperwork, solved locally",
+    "hubSubtitle": "Step-by-step workflows for Swiss official letters, DIN 5008 replies, QR-Bills, CAMT.053 statements, KVG health tracking, Pillar 3a checklists, and offline Ollama.",
+    "hubMetaTitle": "Swiss Paperwork & Finance Guides — Esmeda",
+    "hubMetaDescription": "Practical guides for understanding Swiss Steueramt and Gemeinde letters, drafting DIN 5008 replies, tracking QR-Bills and CAMT.053, monitoring KVG Franchise and Pillar 3a, and running local SQLite with Ollama.",
+    "readGuideCta": "Read guide",
+    "homeStripHeading": "Practical guides for Swiss paperwork",
+    "homeStripSubheading": "Deep-dive workflows for official letters, QR-Bills, KVG, Pillar 3a, and local SQLite privacy.",
+    "ctaHeading": "Try Esmeda free for 14 days on Windows",
+    "ctaBody": "100% local SQLite storage on your PC, no credit card required, and manual annual renewal (118.80 CHF/year, VAT-exempt).",
+    "ctaPrimary": "Download for Windows (64-bit)",
+    "ctaSecondary": "View pricing",
+    "disclaimer": "Disclaimer: Esmeda is a local technical productivity tool and does not provide legal, tax, or insurance advice. Always verify deadlines, amounts, and IBAN details before sending letters or executing payments.",
+    "items": [
+      {
+        "slug": "swiss-letters-din-5008",
+        "badge": "Guide 01 · Official Letters & DIN 5008",
+        "title": "Swiss Official Letters (Steueramt, Gemeinde) & DIN 5008 Reply Guide",
+        "metaTitle": "Swiss Official Letters & DIN 5008 Reply Guide — Esmeda",
+        "metaDescription": "How to understand Swiss official letters from Steueramt, Gemeinde, and insurers in your own language and export DIN 5008 German replies locally.",
+        "summary": "Decode German, French, or Italian letters from Steueramt, Gemeinde, or insurers and draft window-envelope-ready DIN 5008 replies.",
+        "imageAlt": "Esmeda Documents & OCR AI summary screen for Swiss official letters",
+        "secondaryImageAlt": "Esmeda DIN 5008 Letter Studio with A4 fold marks and formal German draft",
+        "takeawaysTitle": "Key takeaways",
+        "takeaways": [
+          "OCR + AI extracts deadlines, legal risks, reference numbers, and concrete next steps into your own language.",
+          "DIN 5008 Letter Studio aligns sender, recipient, date, and fold marks for standard Swiss window envelopes.",
+          "Everything stays inside your local SQLite workspace—or runs 100% offline with local Ollama."
+        ],
+        "sections": [
+          {
+            "heading": "Why Swiss official letters require fast deadline clarity",
+            "paragraphs": [
+              "Letters from cantonal tax offices (Steueramt), municipalities (Gemeinde), debt enforcement offices, or insurers often use formal legal phrasing in German, French, or Italian along with strict 10- to 30-day objection or payment deadlines.",
+              "Missing a deadline or misunderstanding a request for missing documents (Belege) can trigger reminder fees (Mahngebühren) or estimated assessments. Esmeda summarizes the uploaded PDF or photo scan in your chosen language and highlights every date and action item."
+            ]
+          },
+          {
+            "heading": "Drafting DIN 5008 replies with millimeter-accurate A4 layout",
+            "paragraphs": [
+              "When you need to request a deadline extension (Fristverlängerung), submit a correction, or cancel a contract, Esmeda's Letter Studio lets you choose from three formal legal tones and generates a properly structured German reply.",
+              "The exported A4 PDF includes millimeter-accurate fold marks and address block placement aligned for C5/C6 window envelopes—so you can print, sign, and mail without manual word-processor formatting."
+            ]
+          },
+          {
+            "heading": "Linking letters directly to tasks and your archive",
+            "paragraphs": [
+              "Every analyzed letter can create a linked follow-up task with its due date so nothing gets buried in a folder.",
+              "Original PDFs, OCR text, notes, and sent replies remain indexed together in your local SQLite database for future tax or insurance audits."
+            ]
+          }
+        ],
+        "faqTitle": "Letter & DIN 5008 questions",
+        "faqs": [
+          {
+            "q": "Can I analyze German, French, and Italian letters if my interface is in English or Turkish?",
+            "a": "Yes. Esmeda reads official documents in Swiss administrative languages and presents the summary, risks, and action steps in your selected UI language."
+          },
+          {
+            "q": "Can I edit the generated DIN 5008 letter before exporting to PDF?",
+            "a": "Yes. You can review and adjust sender details, reference numbers, subject, and body text inside Letter Studio before exporting the A4 PDF."
+          }
+        ]
+      },
+      {
+        "slug": "swiss-qr-bill-camt053",
+        "badge": "Guide 02 · QR-Bills & CAMT.053",
+        "title": "Swiss QR-Bill & CAMT.053 Local Bank Reconciliation Guide",
+        "metaTitle": "Swiss QR-Bill & CAMT.053 Bank Reconciliation Guide — Esmeda",
+        "metaDescription": "Parse Swiss QR-Bills, catch 60-day duplicate invoices, and reconcile ISO 20022 CAMT.053 XML and CSV bank statements locally in SQLite.",
+        "summary": "Extract QR-IBAN and reference numbers, catch 60-day duplicates, and match ISO 20022 CAMT.053 statements without cloud access.",
+        "imageAlt": "Esmeda Swiss QR-Bill invoice tracking and duplicate alert view",
+        "secondaryImageAlt": "Esmeda Finance screen reconciling multi-currency CAMT.053 bank statements",
+        "takeawaysTitle": "Key takeaways",
+        "takeaways": [
+          "Automatically parses Swiss QR-Bill payment slips (IBAN, QR-IBAN, reference number, amount, and due date).",
+          "Flags potential duplicate bills within a 60-day window before you pay twice.",
+          "Matches bank transactions from ISO 20022 CAMT.053 XML and CSV exports across CHF, EUR, and USD."
+        ],
+        "sections": [
+          {
+            "heading": "Reading Swiss QR-Bills cleanly without manual typing",
+            "paragraphs": [
+              "Switzerland replaced orange and red payment slips with the Swiss QR-Bill containing structured IBAN/QR-IBAN and QRR/SCOR reference fields. Manually retyping 27-digit references increases errors and slows down monthly bill checks.",
+              "When you drop a QR-Bill PDF or scan into Esmeda, it extracts the payee, IBAN, reference, currency, and due date into your local invoice ledger and warns you if a similar invoice appeared within the last 60 days."
+            ]
+          },
+          {
+            "heading": "Reconciling CAMT.053 XML and CSV bank statements locally",
+            "paragraphs": [
+              "Instead of connecting your e-banking login to an external cloud aggregator, simply export your bank statement as ISO 20022 CAMT.053 XML (or CSV) from your Swiss bank and import it locally into Esmeda.",
+              "Esmeda tracks CHF, EUR, USD, and other currency balances, converts totals to your default display currency, separates internal transfers between your own accounts from real expenses, and closes matching open invoices."
+            ]
+          },
+          {
+            "heading": "Connecting medical QR-Bills directly to KVG tracking",
+            "paragraphs": [
+              "Doctor, pharmacy, and hospital QR-Bills can be linked directly to the Health & KVG module right after scanning.",
+              "This keeps your unpaid bills, bank settlement status, and annual insurance deductible progress synchronized in one local SQLite file."
+            ]
+          }
+        ],
+        "faqTitle": "QR-Bill & CAMT.053 questions",
+        "faqs": [
+          {
+            "q": "Does Esmeda require my e-banking password or open-banking API credentials?",
+            "a": "No. Esmeda never connects to your bank login; you import standard CAMT.053 XML or CSV files exported from your bank."
+          },
+          {
+            "q": "Does QR-Bill parsing and CAMT.053 matching work without an internet connection?",
+            "a": "Yes. Both QR-Bill parsing and CAMT.053/CSV reconciliation run locally on your Windows PC."
+          }
+        ]
+      },
+      {
+        "slug": "kvg-franchise-pillar-3a",
+        "badge": "Guide 03 · KVG & Pillar 3a",
+        "title": "KVG (Franchise / Selbstbehalt) & Pillar 3a Tracking Guide",
+        "metaTitle": "Swiss KVG Franchise & Pillar 3a Tracking Guide — Esmeda",
+        "metaDescription": "Track your Swiss KVG Franchise (300–2,500 CHF), 700 CHF adult Selbstbehalt copay cap, and cantonal Pillar 3a tax checklists locally.",
+        "summary": "Monitor your annual KVG Franchise and 700 CHF copay cap alongside cantonal tax and Pillar 3a deduction checklists.",
+        "imageAlt": "Esmeda KVG health insurance Franchise and Selbstbehalt tracking screen",
+        "secondaryImageAlt": "Esmeda Tax and Pillar 3a cantonal checklist and calculator view",
+        "takeawaysTitle": "Key takeaways",
+        "takeaways": [
+          "Tracks your chosen annual KVG Franchise (300 to 2,500 CHF) and the 700 CHF adult Selbstbehalt copay limit.",
+          "Links medical invoices and insurer reimbursement statements (Leistungsabrechnung) in one timeline.",
+          "Organizes cantonal tax checklists and estimates year-end Pillar 3a (Säule 3a) contribution headroom."
+        ],
+        "sections": [
+          {
+            "heading": "Keeping clear visibility on Swiss KVG Franchise and Selbstbehalt",
+            "paragraphs": [
+              "Under Swiss mandatory health insurance (KVG/LAMal), adults cover medical bills up to their chosen annual Franchise (300–2,500 CHF) and then pay a 10% copayment (Selbstbehalt) capped at 700 CHF per year.",
+              "Tracking dozens of doctor invoices, laboratory bills, and insurer benefit statements across spreadsheets gets messy quickly. Esmeda visualizes how much of your Franchise and copay cap remains and records insurer reimbursements."
+            ]
+          },
+          {
+            "heading": "Preparing cantonal tax documents and Pillar 3a before year-end",
+            "paragraphs": [
+              "Each Swiss canton requires a structured set of annual tax documents—from salary certificates (Lohnausweis) and bank interest statements to deductible medical costs and Pillar 3a deposit certificates.",
+              "Esmeda's Tax & Pillar 3a module helps you check missing cantonal documents early and model remaining Pillar 3a contribution space before the December bank cutoff."
+            ]
+          },
+          {
+            "heading": "Tracking contract cancellation deadlines alongside insurance",
+            "paragraphs": [
+              "Supplementary insurance, internet, and rental agreements often enforce strict cancellation notice windows (Kündigungsfrist), such as November 30 for basic KVG changes.",
+              "By logging policies in the Contracts module, you receive timely reminders and can draft cancellation notices directly in Letter Studio."
+            ]
+          }
+        ],
+        "faqTitle": "KVG & Pillar 3a questions",
+        "faqs": [
+          {
+            "q": "Does Esmeda replace a licensed Swiss tax advisor or insurance broker?",
+            "a": "No. Esmeda is a local technical organization tool; it does not provide tax, legal, or insurance advice."
+          },
+          {
+            "q": "Can I keep medical receipts and tax certificates completely off the cloud?",
+            "a": "Yes. All medical PDFs, KVG figures, and tax checklists are stored exclusively in your local SQLite database and folder on your PC."
+          }
+        ]
+      },
+      {
+        "slug": "local-sqlite-ollama-privacy",
+        "badge": "Guide 04 · Local SQLite & Ollama",
+        "title": "100% Local SQLite & Offline Ollama Privacy Architecture",
+        "metaTitle": "100% Local SQLite & Offline Ollama Privacy Guide — Esmeda",
+        "metaDescription": "Inside Esmeda's local-first Tauri + Python + SQLite architecture: zero Esmeda cloud storage, optional BYOK API keys, offline Ollama, and ZIP backups.",
+        "summary": "Understand how Tauri, local Python, SQLite, Minisign verification, and offline Ollama keep your Swiss records solely on your PC.",
+        "imageAlt": "Esmeda CORE AI Terminal querying local SQLite records",
+        "secondaryImageAlt": "Esmeda Settings and local ZIP backup configuration screen",
+        "takeawaysTitle": "Key takeaways",
+        "takeaways": [
+          "Desktop stack: Tauri UI + local Python/FastAPI backend + 100% local SQLite database with zero Esmeda cloud storage.",
+          "AI choice: run completely offline with local Ollama, or enter your own API key (Gemini, OpenAI, Claude, Groq, DeepSeek).",
+          "Portable ZIP backups and Minisign-verified installers keep you in control of your files and updates."
+        ],
+        "sections": [
+          {
+            "heading": "Why local-first SQLite beats central cloud storage for Swiss paperwork",
+            "paragraphs": [
+              "Tax returns, bank statements, salary slips, and medical invoices contain highly sensitive personal information. Many modern apps upload every PDF to a vendor's cloud servers and lock your archive behind an ongoing subscription.",
+              "Esmeda stores your structured records in a local SQLite database right beside your document folder on your Windows PC. There is no Esmeda cloud account and no central document server."
+            ]
+          },
+          {
+            "heading": "Running AI analysis offline with Ollama or with your own API key",
+            "paragraphs": [
+              "If you want zero external AI traffic—even for summarizing Steueramt letters or querying unpaid QR-Bills in the CORE Terminal—install Ollama locally and select your local model inside Esmeda Settings.",
+              "Prefer cloud reasoning speed? You can supply your own API key from Google Gemini, OpenAI, Anthropic Claude, Groq, or DeepSeek and switch or remove it anytime without middleman markup."
+            ]
+          },
+          {
+            "heading": "Cryptographic update verification and standard ZIP backups",
+            "paragraphs": [
+              "Every Esmeda Windows release distributed via GitHub Releases is verified with Minisign before updates are applied.",
+              "Because your SQLite database and uploaded files live on your own drive, you can create full portable ZIP backups in one click—and your existing archive stays readable on your PC even if you do not renew after a year."
+            ]
+          }
+        ],
+        "faqTitle": "Local privacy & Ollama questions",
+        "faqs": [
+          {
+            "q": "What data leaves my computer if I use local Ollama?",
+            "a": "When configured with local Ollama, document OCR, summaries, and CORE Terminal queries run locally without sending document text to external AI APIs."
+          },
+          {
+            "q": "What happens to my local SQLite database if I stop renewing the annual license?",
+            "a": "Your database and uploaded PDFs remain on your computer and stay readable; manual license renewal only unlocks new entries, AI features, and updates."
+          }
+        ]
+      }
+    ]
   }
 }

@@ -417,5 +417,225 @@
         }
       ]
     }
+  },
+  "guides": {
+    "navLabel": "Rehberler",
+    "backToHome": "Ana sayfaya dön",
+    "backToGuides": "Tüm rehberler",
+    "hubBadge": "Pratik İsviçre Rehberleri",
+    "hubTitle": "İsviçre günlük evrak düzeni, yerelde çözüldü",
+    "hubSubtitle": "İsviçre resmi mektupları, DIN 5008 yanıt taslağı, QR-Bill faturalar, CAMT.053 banka eşleştirme, KVG sağlık takibi, Säule 3a ve çevrimdışı Ollama için adım adım rehberler.",
+    "hubMetaTitle": "İsviçre Evrak ve Finans Rehberleri — Esmeda",
+    "hubMetaDescription": "Steueramt ve Gemeinde mektuplarını anlama, DIN 5008 yanıt yazma, İsviçre QR-Bill ve CAMT.053 eşleştirme, KVG Franchise ve Säule 3a takibi ile yerel SQLite + Ollama mimarisi rehberleri.",
+    "readGuideCta": "Rehberi oku",
+    "homeStripHeading": "İsviçre evrakları için pratik rehberler",
+    "homeStripSubheading": "Resmi mektuplar, QR faturalar, KVG, Säule 3a ve yerel SQLite gizliliği için ayrıntılı iş akışları.",
+    "ctaHeading": "Esmeda’yı Windows’ta 14 gün ücretsiz deneyin",
+    "ctaBody": "Kendi bilgisayarınızda %100 yerel SQLite depolama, kredi kartı gerekmez ve manuel yıllık yenileme (118.80 CHF/yıl, KDV muaf).",
+    "ctaPrimary": "Windows için İndir (64-bit)",
+    "ctaSecondary": "Fiyatlandırmayı gör",
+    "disclaimer": "Yasal Uyarı: Esmeda yalnızca yerel çalışan teknik bir üretkenlik aracıdır; hukuk, vergi veya sigorta danışmanlığı vermez. Mektup göndermeden veya ödeme yapmadan önce tüm tarih, tutar ve IBAN bilgilerini bizzat doğrulayın.",
+    "items": [
+      {
+        "slug": "swiss-letters-din-5008",
+        "badge": "Rehber 01 · Resmi Mektuplar & DIN 5008",
+        "title": "İsviçre Resmi Mektupları (Steueramt, Gemeinde) ve DIN 5008 Yanıt Rehberi",
+        "metaTitle": "İsviçre Resmi Mektupları ve DIN 5008 Yanıt Rehberi — Esmeda",
+        "metaDescription": "Steueramt, Gemeinde ve sigorta mektuplarını kendi dilinizde anlayın; pencereli zarfa uyumlu DIN 5008 Almanca yanıtları yerelde hazırlayın.",
+        "summary": "Almanca, Fransızca veya İtalyanca resmi yazıları kendi dilinizde özetleyin ve pencereli zarfa uyumlu DIN 5008 yanıtlar üretin.",
+        "imageAlt": "İsviçre resmi mektupları için Esmeda Belgeler ve OCR AI özet ekranı",
+        "secondaryImageAlt": "A4 katlama çizgili Esmeda DIN 5008 Mektup Stüdyosu ekranı",
+        "takeawaysTitle": "Öne çıkan noktalar",
+        "takeaways": [
+          "OCR + AI son tarihleri, olası ceza risklerini, dosya numaralarını ve sonraki adımları kendi dilinize özetler.",
+          "DIN 5008 Mektup Stüdyosu gönderen, alıcı, tarih ve katlama çizgilerini standart İsviçre pencereli zarflarına milimetrik hizalar.",
+          "Tüm belgeler yerel SQLite çalışma alanınızda kalır veya yerel Ollama ile %100 çevrimdışı işlenir."
+        ],
+        "sections": [
+          {
+            "heading": "İsviçre resmi yazılarında son tarihleri neden hızlıca netleştirmek gerekir?",
+            "paragraphs": [
+              "Kanton vergi daireleri (Steueramt), belediyeler (Gemeinde), icra daireleri veya sigorta kurumlarından gelen mektuplar çoğunlukla ağır hukuki kalıplar ve 10 ila 30 günlük kesin itiraz veya ödeme süreleri içerir.",
+              "Tek bir süreyi veya eksik belge (Belege) talebini gözden kaçırmak ihtar ücretlerine (Mahngebühren) ya da resen takdir işlemlerine yol açabilir. Esmeda yüklediğiniz PDF veya fotoğrafı seçtiğiniz dilde özetleyip tüm tarihleri ve aksiyon adımlarını öne çıkarır."
+            ]
+          },
+          {
+            "heading": "Milimetrik A4 düzeniyle DIN 5008 Almanca yanıt oluşturma",
+            "paragraphs": [
+              "Süre uzatımı (Fristverlängerung) istemeniz, düzeltme bildirmeniz veya bir sözleşmeyi feshetmeniz gerektiğinde Mektup Stüdyosu üç farklı hukuki ton seçeneğiyle düzenli Almanca taslak üretir.",
+              "Dışa aktarılan A4 PDF çıktısı C5/C6 pencereli zarflara uygun adres bloğu ve milimetrik katlama çizgileri içerir; kelime işlemcide satır ayarı yapmadan yazdırıp gönderebilirsiniz."
+            ]
+          },
+          {
+            "heading": "Mektupları doğrudan görevlere ve arşivinize bağlama",
+            "paragraphs": [
+              "Analiz edilen her mektuptan son tarihi tanımlı bir takip görevi oluşturabilir, böylece önemli evrakların klasörler arasında kaybolmasını önleyebilirsiniz.",
+              "Orijinal PDF dosyası, OCR metni, notlarınız ve gönderdiğiniz yanıt taslakları gelecekteki vergi veya sigorta kontrolleri için aynı yerel SQLite veritabanında indekslenir."
+            ]
+          }
+        ],
+        "faqTitle": "Mektup ve DIN 5008 hakkında sorular",
+        "faqs": [
+          {
+            "q": "Arayüzüm Türkçe veya İngilizceyken Almanca, Fransızca ya da İtalyanca mektupları analiz edebilir miyim?",
+            "a": "Evet. Esmeda İsviçre idari dillerindeki belgeleri okur; özeti, riskleri ve yapılacak adımları seçtiğiniz arayüz dilinde sunar."
+          },
+          {
+            "q": "Üretilen DIN 5008 mektubunu PDF olarak dışa aktarmadan önce düzenleyebilir miyim?",
+            "a": "Evet. A4 PDF oluşturmadan önce gönderici bilgilerini, referans numarasını, konuyu ve metni Mektup Stüdyosu içinde serbestçe düzenleyebilirsiniz."
+          }
+        ]
+      },
+      {
+        "slug": "swiss-qr-bill-camt053",
+        "badge": "Rehber 02 · QR-Bill & CAMT.053",
+        "title": "İsviçre QR-Bill ve CAMT.053 Yerel Banka Eşleştirme Rehberi",
+        "metaTitle": "İsviçre QR-Bill ve CAMT.053 Banka Eşleştirme Rehberi — Esmeda",
+        "metaDescription": "İsviçre QR faturalarını okuyun, 60 günlük mükerrer ödeme uyarıları alın ve ISO 20022 CAMT.053 XML ile CSV ekstrelerini yerelde eşleştirin.",
+        "summary": "QR-IBAN ve referans numaralarını otomatik çıkarın, 60 günlük mükerrer faturaları yakalayın ve CAMT.053 ekstrelerini bulut olmadan eşleştirin.",
+        "imageAlt": "Esmeda İsviçre QR-Bill fatura takibi ve mükerrer uyarı ekranı",
+        "secondaryImageAlt": "Esmeda çoklu para birimli CAMT.053 banka ekstresi eşleştirme ekranı",
+        "takeawaysTitle": "Öne çıkan noktalar",
+        "takeaways": [
+          "İsviçre QR faturalarından IBAN, QR-IBAN, referans numarası, tutar ve son ödeme tarihini otomatik çıkarır.",
+          "60 gün içinde benzer fatura gelirse mükerrer ödeme riskine karşı önceden uyarır.",
+          "ISO 20022 CAMT.053 XML ve CSV banka ekstrelerini CHF, EUR ve USD bakiyeleriyle yerelde eşleştirir."
+        ],
+        "sections": [
+          {
+            "heading": "İsviçre QR faturalarını elle yazmadan hatasız okuma",
+            "paragraphs": [
+              "İsviçre’de eski turuncu ve kırmızı ödeme fişlerinin yerini alan QR-Bill faturaları yapılandırılmış IBAN/QR-IBAN ve 27 haneli QRR/SCOR referans bilgileri taşır. Bu numaraları tek tek elle girmek hem zaman alır hem hata riskini artırır.",
+              "Esmeda’ya bir QR fatura PDF’i veya taraması bıraktığınızda alacaklı, IBAN, referans, para birimi ve vade tarihini yerel fatura defterinize işler; son 60 gün içinde benzer fatura varsa uyarır."
+            ]
+          },
+          {
+            "heading": "CAMT.053 XML ve CSV ekstrelerini bankaya bağlanmadan eşleştirme",
+            "paragraphs": [
+              "E-bankacılık şifrenizi harici bir bulut aracına bağlamak yerine İsviçre bankanızdan standart ISO 20022 CAMT.053 XML veya CSV ekstrenizi indirip Esmeda’ya yerel olarak aktarabilirsiniz.",
+              "Esmeda CHF, EUR, USD ve diğer para birimi bakiyelerinizi izler, toplamları seçtiğiniz ana para birimine çevirir, kendi hesaplarınız arasındaki iç virmanları gerçek giderlerden ayırır ve ödenen faturaları kapatır."
+            ]
+          },
+          {
+            "heading": "Sağlık QR faturalarını doğrudan KVG modülüne bağlama",
+            "paragraphs": [
+              "Doktor, eczane ve hastane QR faturalarını okuttuktan hemen sonra Sağlık ve KVG modülüne bağlayabilirsiniz.",
+              "Böylece açık faturalarınız, banka ödeme durumu ve yıllık sigorta muafiyet (Franchise) ilerlemeniz tek yerel SQLite dosyasında güncel kalır."
+            ]
+          }
+        ],
+        "faqTitle": "QR-Bill ve CAMT.053 hakkında sorular",
+        "faqs": [
+          {
+            "q": "Esmeda benden e-bankacılık şifresi veya açık bankacılık API izni ister mi?",
+            "a": "Hayır. Esmeda banka hesabınıza uzaktan bağlanmaz; bankanızdan dışa aktardığınız standart CAMT.053 XML veya CSV dosyalarını yerelde işler."
+          },
+          {
+            "q": "QR fatura okuma ve CAMT.053 eşleştirme internet olmadan çalışır mı?",
+            "a": "Evet. Hem QR-Bill ayrıştırma hem CAMT.053/CSV banka eşleştirme işlemleri Windows bilgisayarınızda çevrimdışı çalışır."
+          }
+        ]
+      },
+      {
+        "slug": "kvg-franchise-pillar-3a",
+        "badge": "Rehber 03 · KVG & Säule 3a",
+        "title": "KVG (Franchise / Selbstbehalt) ve Säule 3a Takip Rehberi",
+        "metaTitle": "İsviçre KVG Franchise ve Säule 3a Takip Rehberi — Esmeda",
+        "metaDescription": "İsviçre KVG sağlık sigortası Franchise (300–2.500 CHF), 700 CHF yetişkin Selbstbehalt sınırı ve kantona göre Säule 3a vergi belgelerini yerelde izleyin.",
+        "summary": "Yıllık KVG Franchise ve 700 CHF Selbstbehalt limitinizi kantona özel vergi ve Säule 3a belgeleriyle aynı yerden takip edin.",
+        "imageAlt": "Esmeda KVG sağlık sigortası Franchise ve Selbstbehalt takip ekranı",
+        "secondaryImageAlt": "Esmeda Vergi ve Säule 3a kanton kontrol listesi ekranı",
+        "takeawaysTitle": "Öne çıkan noktalar",
+        "takeaways": [
+          "Seçtiğiniz yıllık KVG Franchise tutarını (300–2.500 CHF) ve 700 CHF yetişkin Selbstbehalt üst sınırını takip eder.",
+          "Sağlık faturaları ile sigorta geri ödeme dökümlerini (Leistungsabrechnung) tek zaman çizelgesinde birleştirir.",
+          "Kantonunuza göre vergi kontrol listesini düzenler ve yıl sonu öncesi Säule 3a katkı payı alanını hesaplar."
+        ],
+        "sections": [
+          {
+            "heading": "İsviçre KVG Franchise ve Selbstbehalt limitlerini net izleme",
+            "paragraphs": [
+              "İsviçre zorunlu sağlık sigortasında (KVG/LAMal) yetişkinler seçtikleri yıllık Franchise (300–2.500 CHF) dolana kadar sağlık giderlerini kendileri karşılar, ardından yıllık en fazla 700 CHF’ye kadar %10 katılım payı (Selbstbehalt) öder.",
+              "Yıl boyunca biriken doktor faturalarını, laboratuvar fişlerini ve sigorta dökümlerini tablolarda takip etmek kolayca karışabilir. Esmeda kalan Franchise ve katılım payı sınırınızı görselleştirip sigorta geri ödemelerini kaydeder."
+            ]
+          },
+          {
+            "heading": "Yıl bitmeden kanton vergi belgeleri ve Säule 3a hazırlığı",
+            "paragraphs": [
+              "Her İsviçre kantonunda yıllık vergi beyanı (Steuererklärung) için maaş belgesi (Lohnausweis), banka faiz dökümleri, sağlık giderleri ve Säule 3a makbuzları gibi belirli evraklar gerekir.",
+              "Esmeda’nın Vergi ve Säule 3a modülü eksik belgelerinizi erken fark etmenize ve Aralık ayı banka son tarihinden önce kalan Säule 3a yatırım payını görmenize yardımcı olur."
+            ]
+          },
+          {
+            "heading": "Sigorta ve sözleşme fesih tarihlerini birlikte yönetme",
+            "paragraphs": [
+              "Ek sağlık sigortaları, internet ve kira sözleşmeleri katı fesih bildirim sürelerine (Kündigungsfrist) bağlıdır; örneğin temel KVG değişikliği için 30 Kasım son tarihtir.",
+              "Sözleşmelerinizi Sözleşmeler modülüne ekleyerek zamanında hatırlatma alabilir ve fesih yazısını doğrudan Mektup Stüdyosu’nda hazırlayabilirsiniz."
+            ]
+          }
+        ],
+        "faqTitle": "KVG ve Säule 3a hakkında sorular",
+        "faqs": [
+          {
+            "q": "Esmeda lisanslı bir İsviçre vergi danışmanının veya sigorta uzmanının yerini alır mı?",
+            "a": "Hayır. Esmeda yerel çalışan teknik bir düzenleme ve takip aracıdır; hukuk, vergi veya sigorta danışmanlığı vermez."
+          },
+          {
+            "q": "Sağlık fişlerim ve vergi belgelerim tamamen bulut dışında kalabilir mi?",
+            "a": "Evet. Tüm sağlık PDF’leri, KVG hesaplamaları ve vergi listeleri yalnızca kendi bilgisayarınızdaki yerel SQLite veritabanında tutulur."
+          }
+        ]
+      },
+      {
+        "slug": "local-sqlite-ollama-privacy",
+        "badge": "Rehber 04 · Yerel SQLite & Ollama",
+        "title": "%100 Yerel SQLite ve Çevrimdışı Ollama Gizlilik Mimarisi",
+        "metaTitle": "%100 Yerel SQLite ve Çevrimdışı Ollama Gizlilik Mimarisi — Esmeda",
+        "metaDescription": "Esmeda’nın yerel öncelikli Tauri + Python + SQLite mimarisi: merkezi bulut yok, isteğe bağlı kendi API anahtarınız veya çevrimdışı Ollama, Minisign ve ZIP yedekleme.",
+        "summary": "Tauri, yerel Python, SQLite, Minisign imza doğrulama ve çevrimdışı Ollama’nın İsviçre verilerinizi nasıl yalnızca bilgisayarınızda tuttuğunu görün.",
+        "imageAlt": "Yerel SQLite kayıtlarını sorgulayan Esmeda CORE AI Terminali ekranı",
+        "secondaryImageAlt": "Esmeda Ayarlar ve yerel ZIP yedekleme ekranı",
+        "takeawaysTitle": "Öne çıkan noktalar",
+        "takeaways": [
+          "Masaüstü yığını: Tauri arayüz + yerel Python/FastAPI arka uç + merkezi Esmeda bulutu olmayan %100 yerel SQLite veritabanı.",
+          "AI seçimi: yerel Ollama ile sıfır internet trafiğiyle çalışın veya kendi API anahtarınızı (Gemini, OpenAI, Claude, Groq, DeepSeek) kullanın.",
+          "Taşınabilir ZIP yedekleme ve Minisign ile imzalanmış sürümler tüm dosya ve güncelleme kontrolünü sizde tutar."
+        ],
+        "sections": [
+          {
+            "heading": "İsviçre evrakları için yerel SQLite neden merkezi buluttan üstündür?",
+            "paragraphs": [
+              "Vergi beyanları, banka ekstreleri, maaş bordroları ve sağlık faturaları en hassas kişisel verileri içerir. Pek çok web uygulaması tüm PDF’leri harici sunuculara yükler ve arşivinizi süresiz aboneliğe bağlar.",
+              "Esmeda yapılandırılmış tüm kayıtları Windows bilgisayarınızdaki belge klasörünün yanında tek bir yerel SQLite veritabanında saklar. Esmeda’nın merkezi bir bulut hesabı veya belge sunucusu yoktur."
+            ]
+          },
+          {
+            "heading": "Ollama ile tamamen çevrimdışı ya da kendi API anahtarınızla çalışma",
+            "paragraphs": [
+              "Steueramt mektuplarını özetlerken veya CORE Terminali üzerinden ödenmemiş QR faturalarınızı sorgularken dışarıya hiç veri çıkmasın istiyorsanız bilgisayarınıza Ollama kurup Ayarlar’dan yerel modeli seçmeniz yeterlidir.",
+              "Bulut modellerinin hızını tercih ederseniz Google Gemini, OpenAI, Anthropic Claude, Groq veya DeepSeek anahtarınızı aracı komisyonu olmadan doğrudan girebilir, istediğiniz zaman değiştirebilirsiniz."
+            ]
+          },
+          {
+            "heading": "Kriptografik sürüm doğrulama ve tek tıkla ZIP yedekleme",
+            "paragraphs": [
+              "GitHub Releases üzerinden dağıtılan her Esmeda Windows sürümü uygulanmadan önce Minisign ile kriptografik olarak doğrulanır.",
+              "SQLite veritabanınız ve belgeleriniz kendi diskinizde durduğu için tek tıkla taşınabilir ZIP yedeği alabilirsiniz; yıllık lisansı yenilemeseniz bile mevcut veritabanınız ve PDF’leriniz bilgisayarınızda okunabilir kalır."
+            ]
+          }
+        ],
+        "faqTitle": "Yerel gizlilik ve Ollama hakkında sorular",
+        "faqs": [
+          {
+            "q": "Yerel Ollama kullandığımda bilgisayarımdan dışarı hangi veriler çıkar?",
+            "a": "Yerel Ollama yapılandırıldığında belge OCR, özetleme ve CORE Terminali sorguları bilgisayarınızda çalışır; harici yapay zekâ API’lerine belge metni gönderilmez."
+          },
+          {
+            "q": "Yıllık lisansı yenilemezsem yerel SQLite veritabanıma ne olur?",
+            "a": "Veritabanınız ve yüklediğiniz PDF’ler bilgisayarınızda okunabilir olarak kalır; manuel yenileme yalnızca yeni kayıt ekleme, yapay zekâ ve güncellemeleri açık tutar."
+          }
+        ]
+      }
+    ]
   }
 }

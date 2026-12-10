@@ -1,0 +1,22 @@
+---
+import GuideArticlePage from '../../../components/sections/GuideArticlePage.astro';
+import { SUPPORTED_LANGUAGES } from '../../../i18n/languages';
+import { GUIDE_SLUGS, isGuideSlug } from '../../../config/guides';
+import { getTranslations } from '../../../i18n';
+import { getLatestRelease } from '../../../lib/releases';
+
+export function getStaticPaths() {
+  return SUPPORTED_LANGUAGES.flatMap((item) =>
+    GUIDE_SLUGS.map((slug) => ({
+      params: { lang: item.code, slug },
+    }))
+  );
+}
+
+const { lang, slug } = Astro.params;
+const t = getTranslations(lang);
+const release = await getLatestRelease();
+const safeSlug = isGuideSlug(slug) ? slug : GUIDE_SLUGS[0];
+---
+
+<GuideArticlePage lang={lang} t={t} slug={safeSlug} windowsUrl={release.windowsUrl} />

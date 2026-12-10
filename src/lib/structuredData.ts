@@ -23,6 +23,30 @@ interface LegalJsonLdParams {
   homeLabel: string;
 }
 
+interface GuidesIndexJsonLdParams {
+  lang: string;
+  siteBase: string | URL;
+  canonicalUrl: string;
+  title: string;
+  description: string;
+  guidesLabel: string;
+  homeLabel: string;
+  items: ReadonlyArray<{ url: string; name: string }>;
+}
+
+interface GuideArticleJsonLdParams {
+  lang: string;
+  siteBase: string | URL;
+  canonicalUrl: string;
+  guidesUrl: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  guidesLabel: string;
+  homeLabel: string;
+  faqs: ReadonlyArray<{ q: string; a: string }>;
+}
+
 export function buildHomeJsonLd({
   lang,
   siteBase,
@@ -178,5 +202,139 @@ export function buildLegalJsonLd({
         ],
       },
     ],
+  };
+}
+
+export function buildGuidesIndexJsonLd({
+  lang,
+  siteBase,
+  canonicalUrl,
+  title,
+  description,
+  guidesLabel,
+  homeLabel,
+  items,
+}: GuidesIndexJsonLdParams): Record<string, unknown> {
+  const homeUrl = new URL(`/${lang}/`, siteBase).toString();
+  const websiteId = new URL('/#website', siteBase).toString();
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonicalUrl}#collection`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        inLanguage: lang,
+        isPartOf: { '@id': websiteId },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: items.map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: item.name,
+            url: item.url,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: homeLabel,
+            item: homeUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: guidesLabel,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildGuideArticleJsonLd({
+  lang,
+  siteBase,
+  canonicalUrl,
+  guidesUrl,
+  title,
+  description,
+  imageUrl,
+  guidesLabel,
+  homeLabel,
+  faqs,
+}: GuideArticleJsonLdParams): Record<string, unknown> {
+  const homeUrl = new URL(`/${lang}/`, siteBase).toString();
+  const websiteId = new URL('/#website', siteBase).toString();
+  const softwareId = new URL('/#software', siteBase).toString();
+  const publisherId = new URL('/#publisher', siteBase).toString();
+
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': 'TechArticle',
+      '@id': `${canonicalUrl}#article`,
+      headline: title,
+      description,
+      image: imageUrl,
+      inLanguage: lang,
+      dateModified: SITE_CONFIG.operator.lastUpdated,
+      mainEntityOfPage: canonicalUrl,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': softwareId },
+      author: { '@id': publisherId },
+      publisher: { '@id': publisherId },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: homeLabel,
+          item: homeUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: guidesLabel,
+          item: guidesUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: title,
+          item: canonicalUrl,
+        },
+      ],
+    },
+  ];
+
+  if (faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      inLanguage: lang,
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
   };
 }
