@@ -62,7 +62,7 @@
     "comingSoonTitle": "La vidéo promotionnelle en français arrive bientôt",
     "comingSoonBody": "La version turque est déjà disponible. Les versions française, allemande, anglaise, italienne, espagnole et portugaise suivront prochainement.",
     "watchLabel": "Lire le film promo",
-    "readyNote": "Lecture locale pendant l'aperçu ; flux YouTube activé dès publication.",
+    "readyNote": "Aucune connexion à YouTube avant le clic ; lecture via le mode confidentialité renforcée (youtube-nocookie).",
     "previewAlt": "Aperçu de la vidéo promotionnelle Esmeda Document and Finance OS"
   },
   "workflow": {

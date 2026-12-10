@@ -12,11 +12,11 @@ export interface PromoVideoEntry {
  * Priority: youtubeId -> localSrc -> "Coming soon" teaser.
  */
 export const PROMO_VIDEOS: Record<string, PromoVideoEntry> = {
-  tr: { youtubeId: null, localSrc: '/videos/Reklam_1_TR.mp4', produced: true },
-  de: { youtubeId: null, localSrc: null, produced: false },
-  en: { youtubeId: null, localSrc: null, produced: false },
-  fr: { youtubeId: null, localSrc: null, produced: false },
-  it: { youtubeId: null, localSrc: null, produced: false },
-  es: { youtubeId: null, localSrc: null, produced: false },
-  pt: { youtubeId: null, localSrc: null, produced: false },
+  tr: { youtubeId: 'I-4bkbGx4D4', localSrc: null, produced: true },
+  de: { youtubeId: '_zoHVg0kiEQ', localSrc: null, produced: true },
+  en: { youtubeId: 'F37Sb_LTzEE', localSrc: null, produced: true },
+  fr: { youtubeId: 'fERU-OiWMv4', localSrc: null, produced: true },
+  it: { youtubeId: 'BFpDhTS3FiA', localSrc: null, produced: true },
+  es: { youtubeId: '_etqQr2LF74', localSrc: null, produced: true },
+  pt: { youtubeId: 'NxN_nF-Urgo', localSrc: null, produced: true },
 };

@@ -35,7 +35,7 @@ Esmeda Web, `D:\AIPROJELERI\Esmeda` konumunda geliştirilen yerel öncelikli (*l
 - Astro 5 + Tailwind CSS v4 + React Bits kurulumu, 7 dilli (`tr`, `de`, `en`, `fr`, `it`, `es`, `pt`) ana tanıtım sayfaları ve 21 yasal sayfa (`impressum`, `privacy`, `terms`) dahil toplam 28 statik sayfa tamamlandı.
 - `npm run check:i18n` (`258` yaprak anahtar) ve `npm run build` (`astro check && astro build`) başarıyla geçti.
 - Türkçe reklam videosu (`Reklam_1_TR.mp4`) YouTube yüklemesi öncesinde `context/kaynaklar/ses-ve-video/` altında arşivlendi ve `.gitignore` kapsamına alındı.
-- Site `mesutkarabulut/esmeda-web` deposu üzerinden **Cloudflare Workers Static Assets** (`wrangler.jsonc`) ile **`https://esmeda.ch`** alan adında canlıya alındı (`2026-12-09`); Google Search Console ve Bing Webmaster Tools bağlandı; YouTube Marka Kanalı kurulumu (oynatma listeleri aşaması) devam ediyor.
+- Site `mesutkarabulut/esmeda-web` deposu üzerinden **Cloudflare Workers Static Assets** (`wrangler.jsonc`) ile **`https://esmeda.ch`** alan adında canlıya alındı (`2026-12-09`); Google Search Console ve Bing Webmaster Tools bağlandı; 7 dil YouTube reklam videosu yayınlanıp `src/config/videos.ts` ile siteye bağlandı (`2026-12-10`).
 
 ## Önemli konumlar
 

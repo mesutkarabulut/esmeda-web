@@ -1,24 +1,31 @@
 # YouTube ve Müşteri Büyüme Planı
 
-Bu dosya Esmeda’nın 7 dilde hazırlanan reklam videolarının YouTube’a yüklenmesi, kanal mimarisi, organik/ücretli müşteri kazanımı, uyum sınırları ve 7 dil için kullanıma hazır YouTube yayın metinlerini içerir.
+Bu dosya Esmeda’nın 7 dilde hazırlanan reklam videolarının YouTube’a yüklenmesi, kanal mimarisi, büyüme stratejisi ve **YouTube Studio’da hangi alana ne yazılacağını** adım adım gösteren hazır yayın rehberini içerir.
 
-> **Mevcut Durum (2026-12-09):** `https://esmeda.ch` canlıya alındı ve aşağıdaki tüm bağlantılar güncellendi. YouTube Marka Kanalı açıldı (ülke `İsviçre`, kanal anahtar kelimeleri ve doğrulama başlatıldı); kullanıcı şu anda **7 dil oynatma listesi oluşturma aşamasındadır**. Listeler tamamlanınca 7 video yüklenip `src/config/videos.ts` ile siteye bağlanacaktır.
+> **Mevcut Durum (2026-12-10):** `https://esmeda.ch` canlıda. YouTube Marka Kanalı açıldı, 7 dil oynatma listesi oluşturuldu, 7 reklam videosu **Herkese Açık (Public)** olarak yayınlandı (`de: _zoHVg0kiEQ`, `en: F37Sb_LTzEE`, `tr: I-4bkbGx4D4`, `fr: fERU-OiWMv4`, `it: BFpDhTS3FiA`, `es: _etqQr2LF74`, `pt: NxN_nF-Urgo`) ve `src/config/videos.ts` içine bağlandı. Sıradaki adım: canlı sitede oynatıcı + sabitlenmiş yorum kontrollerini yapıp 4. Adım (SEO/GEO genişletmeleri) aşamasına geçmek.
+
+---
 
 ## 1. Kapsam ve Sınır (Neden `Esmeda-Web` İçinde?)
 
 - İlk lansman ve 7 reklam videosunun (`tr`, `de`, `en`, `fr`, `it`, `es`, `pt`) yayına alınıp `src/config/videos.ts` ile siteye bağlanması bu proje içinde yürütülür; böylece 7 dil terminolojisi (`src/i18n/locales/*.json`) ve İsviçre mevzuatı/marka sınırları (`context/kurallar-ve-sinirlar.md`) tek merkezden korunur.
-- **Depo sınırı:** Ham `.mp4` dosyaları, proje dosyaları ve büyük kapak görselleri git geçmişine eklenmez (`.gitignore` kapsamındaki yerel arşivde veya bilgisayarınızda ayrı medya klasöründe tutulur).
+- **Depo sınırı:** Ham `.mp4` dosyaları, proje dosyaları ve büyük kapak görselleri git geçmişine eklenmez (`.gitignore` kapsamındaki `youtube-assets/` ve `context/kaynaklar/ses-ve-video/` içinde yerel tutulur).
 - **Ayrı projeye ayırma eşiği:** Haftalık düzenli Shorts üretimi, eğitim serileri, Google Ads raporlama tabloları ve YouTube dışı sosyal kanallar (LinkedIn, Reddit vb.) sürekli operasyona dönüştüğünde ayrı bir `Esmeda-Marketing` çalışma alanına ayrılır.
 
 ---
 
-## 2. Kanal Mimarisi ve Yükleme Akışı
+## 2. Kanal Kurulumu ve YouTube Studio Alan Rehberi (Karışıklığı Önleyen Özet)
 
-### Tek Marka Kanalı Modeli ve Kurulum Bilgileri
+YouTube Studio’da 3 farklı yer doldurulur: **Kanal Ayarları** (1 kez), **Oynatma Listeleri** (7 kez) ve **Video Yükleme** (7 kez).
+
+### A) Kanal Genel Ayarları (Tek Seferlik)
+
 - **Kanal adı:** `Esmeda` (veya `Esmeda — Document & Finance OS`), tek Marka Hesabı (Brand Account).
-- **Önerilen handle:** `@esmeda-os` (veya müsaitse `@esmeda` / `@esmedach`).
-- **Görsel kimlik:** Profil resmi için `src/assets/esmeda/00_Esmeda_Icon.png` (`512x512`); kanal afişi (banner) ve 7 dil kapak görselleri (`.gitignore` kapsamındaki `youtube-assets/` altında `esmeda-youtube-banner-2560x1440.png` ve `thumbnails/esmeda-thumb-{de,en,tr,fr,it,es,pt}-1280x720.png`) üretilmiştir.
-- **Kanal açıklaması (About — İngilizce ana kanal metni):**
+- **Handle:** `@esmeda-os` (müsaitse `@esmeda` veya `@esmedach`).
+- **Profil Resmi:** `src/assets/esmeda/00_Esmeda_Icon.png` (`512×512`)
+- **Banner Görseli:** `youtube-assets/esmeda-youtube-banner-2560x1440.png` (`2560×1440`)
+- **Ülke:** İsviçre
+- **Kanal Açıklaması (About — İngilizce ana metin):**
   ```text
   Esmeda (Document & Finance OS) is a local-first desktop workspace built for Swiss everyday paperwork and finances. Understand official letters from Steueramt, Gemeinde, or insurers in your own language, draft DIN 5008 replies, and track Swiss QR-Bills, CAMT.053 statements, KVG health costs, and Pillar 3a checklists in 100% local SQLite—with no central Esmeda cloud storage.
 
@@ -28,17 +35,46 @@ Bu dosya Esmeda’nın 7 dilde hazırlanan reklam videolarının YouTube’a yü
 
   Disclaimer: Esmeda is a technical productivity tool and does not provide legal, tax, or insurance advice.
   ```
-- **7 Oynatma Listesi:** Her dil için ayrı bir oynatma listesi oluşturulur (`Esmeda Deutsch — Schweizer Dokumente & Finanzen`, `Esmeda English — Swiss Paperwork & Finances`, `Esmeda Türkçe — İsviçre Evrak & Finans Yönetimi`, `Esmeda Français — Documents & Finances Suisses`, `Esmeda Italiano — Documenti e Finanze Svizzere`, `Esmeda Español — Documentos y Finanzas en Suiza`, `Esmeda Português — Documentos e Finanças na Suíça`).
-- **Yayın ritmi:** Siteye `youtubeId` eklemek için acele varsa önce videolar *Liste Dışı (Unlisted)* yüklenip `src/config/videos.ts` test edilebilir; ancak müşteriye ulaşım için **3–4 gün arayla sırayla *Herkese Açık (Public)*** yayınlanması önerilir (önerilen öncelik sırası: `DE` → `EN` → `TR` → `FR` → `IT` → `PT` → `ES`).
 
-### Yükleme Öncesi Zorunlu Kontrol Listesi
+### B) Oynatma Listesi Oluştururken Hangi Alana Ne Yazılır?
+
+YouTube Studio → **İçerik** → **Oynatma Listeleri** → **Yeni Oynatma Listesi** ekranında yalnızca 3 alan vardır:
+
+| YouTube Studio Alanı | Ne Yapılacak? |
+|---|---|
+| **Başlık (Title)** | Aşağıdaki Bölüm 5’te ilgili dilin `Oynatma Listesi → Başlık` satırını kopyalayın. |
+| **Açıklama (Description)** | Aşağıdaki Bölüm 5’te ilgili dilin `Oynatma Listesi → Açıklama` kutusunu kopyalayın. |
+| **Görünürlük (Visibility)** | **`Herkese Açık` (Public)** seçin. *(Liste herkese açık olabilir; içine koyacağınız videoyu isterseniz önce Liste Dışı tutabilirsiniz.)* |
+
+### C) Video Yüklerken Hangi Alana Ne Yazılır?
+
+YouTube Studio → **Oluştur** → **Video Yükle** ekranında sırayla şu alanları doldurun:
+
+| Ekran / Alan Adı | Ne Seçilecek / Ne Yazılacak? |
+|---|---|
+| **1. Ayrıntılar → Başlık** | İlgili dilin `Video Yükleme → Başlık` metnini yapıştırın. |
+| **1. Ayrıntılar → Açıklama** | İlgili dilin `Video Yükleme → Açıklama` kutusunu yapıştırın. *(Video içindeki saniyeler farklıysa `00:00` bölüm saatlerini kontrol edin.)* |
+| **1. Ayrıntılar → Küçük Resim (Thumbnail)** | `youtube-assets/thumbnails/esmeda-thumb-<dil>-1280x720.png` dosyasını yükleyin. |
+| **1. Ayrıntılar → Oynatma Listeleri** | O dil için az önce oluşturduğunuz oynatma listesini işaretleyin. |
+| **1. Ayrıntılar → Kitle** | **`Hayır, çocuklara özel değil`** seçin. |
+| **1. Ayrıntılar → Daha Fazlasını Göster → Etiketler** | İlgili dilin `Etiketler` satırını kopyalayıp yapıştırın. |
+| **1. Ayrıntılar → Daha Fazlasını Göster → Dil** | **Video dili** olarak videonun dilini seçin (`Deutsch`, `English`, `Türkçe`, `Français`, `Italiano`, `Español`, `Português`). |
+| **1. Ayrıntılar → Daha Fazlasını Göster → Kategori** | **`Bilim ve Teknoloji`** (*Science & Technology*) seçin. |
+| **1. Ayrıntılar → Daha Fazlasını Göster → Yerleştirme** | **`Yerleştirmeye izin ver` (Allow embedding)** kutusu **MUTLAKA İŞARETLİ** olmalı! *(Kapalı olursa `esmeda.ch` sitesinde video oynamaz.)* |
+| **2. Video Öğeleri** | İsteğe bağlıdır (doğrulama tamamlandıktan sonra aynı dilin oynatma listesini bitiş ekranına ekleyebilirsiniz). |
+| **3. Kontroller** | Telif/uygunluk kontrolünün bitmesini bekleyin. |
+| **4. Görünürlük** | Siteyi hemen test etmek için **`Liste Dışı` (Unlisted)**; müşterilere yayınlarken **`Herkese Açık` (Public)** seçin. *(Önerilen sıra: `DE` → `EN` → `TR` → `FR` → `IT` → `PT` → `ES`, 3–4 gün arayla.)* |
+| **5. Yayınladıktan Hemen Sonra (Video Sayfası)** | Videoyu açıp yorumlar kısmına ilgili dilin **`Sabitlenmiş Yorum`** metnini yazın ve sağındaki 3 noktadan **Sabitle** deyin. |
+
+### Yükleme Öncesi Zorunlu Uyum Kontrol Listesi
+
 - [x] **Marka ve sicil kontrolü:** `zefix.admin.ch` ve `swissreg.ch` kontrolleri yapıldı, çakışan kayıt bulunmadı (`2026-12-08`, `context/hedefler.md`).
-- [x] **Canlı alan adı (`esmeda.ch`):** `astro.config.mjs` ve `src/config/site.ts` içinde tanımlandı (`PUBLIC_SITE_URL=https://esmeda.ch` Cloudflare Pages dağıtımıyla canlıya alınacak).
-- [ ] **YouTube Kanal Doğrulaması:** Özel küçük resim (thumbnail) ve açıklamalarda tıklanabilir dış bağlantı için YouTube Studio orta/gelişmiş doğrulamaları tamamlanmış olmalı.
-- [ ] **Yerleştirme (Embed) izni:** Her videoda *"Yerleştirmeye izin ver"* açık olmalı (aksi halde `src/components/sections/PromoVideo.astro` içindeki `youtube-nocookie.com` oynatıcısı çalışmaz).
-- [ ] **Swissness (`MSchG`) uyumu:** Başlık, kapak ve açıklamalarda *"Swiss Precision / Schweizer Präzision"* gibi köken-kalite iddiaları yerine *"İsviçre belgeleri için"* odağı korunmalı.
-- [ ] **Platform ve fiyat doğruluğu:** Windows 10/11 (64-bit) indirilebilir olarak, macOS yalnızca *"Yakında"* olarak belirtilmeli; `14` gün ücretsiz deneme, `118.80 CHF/yıl`, KDV muafiyeti (`ohne MWST`) ve otomatik abonelik olmadığı (manuel yenileme) şeffaf yazılmalı.
-- [ ] **Danışmanlık reddi:** Her video açıklamasında Esmeda’nın hukuk, vergi veya sigorta danışmanlığı vermediği kısaca belirtilmeli.
+- [x] **Canlı alan adı (`esmeda.ch`):** `https://esmeda.ch` canlıda ve aşağıdaki tüm bağlantılar güncel.
+- [ ] **YouTube Kanal Doğrulaması:** Özel küçük resim (thumbnail) ve tıklanabilir dış linkler için YouTube Studio orta/gelişmiş doğrulamalar tamamlanmış olmalı.
+- [ ] **Yerleştirme (Embed) izni:** Her videoda *"Yerleştirmeye izin ver"* işaretli olmalı (`youtube-nocookie.com` oynatıcısı için şart).
+- [ ] **Swissness (`MSchG`) uyumu:** *"Swiss Precision / Schweizer Präzision"* gibi köken-kalite iddiaları yerine *"İsviçre belgeleri için"* odağı korunmalı.
+- [ ] **Platform ve fiyat doğruluğu:** Windows 10/11 (64-bit) indirilebilir, macOS *"Yakında"*, `14` gün ücretsiz deneme, `118.80 CHF/yıl` (`ohne MWST` / KDV muaf, manuel yenileme, otomatik abonelik yok).
+- [ ] **Danışmanlık reddi:** Her video açıklamasında hukuk, vergi veya sigorta danışmanlığı verilmediği yer almalı.
 
 ---
 
@@ -50,76 +86,50 @@ Reklam videosu marka adını bilen kullanıcıyı ikna eder ve web sitesinde dö
    - Başlıklarda ürün adı sona, kullanıcının aradığı İsviçre bürokrasi/fatura problemi başa konur (`Steueramt`, `QR-Rechnung`, `DIN 5008`, `KVG/LAMal`, `Säule 3a`, `CAMT.053`, `local SQLite`).
    - Her videonun ilk 2 satırında o dilin doğrudan URL’i yer alır (`https://esmeda.ch/<lang>/`).
 2. **YouTube Shorts (Hızlı Organik Dağıtım):**
-   - Mevcut reklam videolarından veya kısa ekran kayıtlarından her dilde **20–40 saniyelik 9:16 dikey Shorts** kesitleri çıkarılır (ör. *"İsviçre resmi mektubunu 10 saniyede anla"*, *"QR faturayı yerel SQLite ile takip et"*, *"Buluta yüklemeden DIN 5008 yanıt yaz"*).
+   - Mevcut reklam videolarından veya kısa ekran kayıtlarından her dilde **20–40 saniyelik 9:16 dikey Shorts** kesitleri çıkarılır.
    - Her Short’un **İlgili Video (Related Video)** alanı ilgili dildeki tam tanıtım videosuna bağlanır.
-3. **2–3 Dakikalık "Nasıl Yapılır" Ekran Demoları:**
-   - Ayda 1–2 adet gerçek ürün demosu (`CAMT.053 banka eşleştirme`, `KVG Franchise & Selbstbehalt takibi`, `Säule 3a vergi kontrol listesi`, `Ollama ile %100 çevrimdışı analiz`).
-4. **İsteğe Bağlı Mikro Bütçeli Google Ads Testi:**
-   - **Hedefleme:** Coğrafya = İsviçre (`CH`) + Dil = tek tek hedef diller (`TR`, `PT`, `ES`, `EN`, `DE`, `FR`, `IT`). Özellikle İsviçre’de yaşayan ancak Almanca/Fransızca resmi evrakta zorlanan expat topluluklarında rekabet düşüktür.
-   - **Ölçüm:** Sitede izleme çerezi ve form bulunmadığından (`context/kurallar-ve-sinirlar.md`), performans YouTube CTR (%4+ hedefi), video içi bağlantı tıklaması ve GitHub Releases (`esmeda-releases`) indirme artışıyla takip edilir.
+3. **2–3 Dakikalık "Nasıl Yapılır" Ekran Demoları & İsteğe Bağlı Google Ads Testi:**
+   - Ayda 1–2 adet gerçek ürün demosu (`CAMT.053`, `KVG`, `Säule 3a`, çevrimdışı `Ollama`).
+   - Google Ads testinde coğrafya = İsviçre (`CH`), dil = tek tek hedef diller; ölçüm YouTube CTR (%4+ hedefi) ve GitHub Releases indirme artışıyla yapılır (sitede izleme çerezi yoktur).
 
 ---
 
 ## 4. Site Entegrasyonu (`src/config/videos.ts`)
 
-Her video YouTube’da yayınlandığında:
-1. Video kimliğini (`youtubeId`, ör. `dQw4w9WgXcQ`) `src/config/videos.ts` içindeki ilgili dil anahtarına ekleyin (`produced: true`, `localSrc: null`).
-2. `npm run build` çalıştırarak `check:i18n`, `astro check` ve statik derlemeyi doğrulayın.
-3. Yerel önizlemede (`npm run preview`) oynatıcının `youtube-nocookie.com` üzerinden açıldığını kontrol edin.
+Her video YouTube’a yüklendiğinde:
+1. Video linkindeki ID’yi alın (ör. `https://www.youtube.com/watch?v=ABC123xyz` → `ABC123xyz`).
+2. Bu ID’yi `src/config/videos.ts` içindeki ilgili dile ekleyin (`youtubeId: 'ABC123xyz'`, `localSrc: null`, `produced: true`).
+3. `npm run build` (`check:i18n && astro check && astro build`) çalıştırın ve GitHub’a push edin; site otomatik olarak `youtube-nocookie.com` oynatıcısını ve `VideoObject` yapısal verisini aktif eder.
 
 ---
 
-## 5. 7 Dil İçin Hazır YouTube Yayın Paketi
+## 5. 7 Dil İçin Birebir Kopyalanacak Paketler (Oynatma Listesi + Video)
 
-> [!NOTE]
-> Tüm bağlantılar canlı alan adınız **`https://esmeda.ch/...`** ile güncellenmiştir. Yükleme sırasında `[00:00]` bölüm zaman damgalarını videonuzdaki gerçek sahne geçiş saniyelerine göre doğrulayın.
+> [!TIP]
+> Önce **1. Kısım (Oynatma Listesi)** ile YouTube Studio’da 7 listeyi oluşturun. Sonra her videoyu yüklerken **2. Kısım (Video Yükleme)** içindeki kutuları sırayla kopyalayıp yapıştırın.
 
 ---
 
-### 🇹🇷 Türkçe (`tr`)
+### 1) 🇩🇪 Almanca (`de`) — Önerilen Yayın Sırası: 1.
 
-- **Başlık:** `İsviçre Resmi Mektupları ve QR Faturalar Tek Yerde | Esmeda`
-- **Oynatma Listesi:** `Esmeda Türkçe — İsviçre Evrak & Finans Yönetimi`
-- **Kapak Metni (Thumbnail):** `İsviçre Evrakları` / `Kendi Dilinizde`
+#### Oynatma Listesi Alanları
+- **Başlık:** `Esmeda Deutsch — Schweizer Dokumente & Finanzen`
+- **Görünürlük:** `Herkese Açık` (`Öffentlich`)
 - **Açıklama:**
   ```text
-  İsviçre resmi mektuplarını kendi dilinizde anlayın, DIN 5008 yanıt taslağı oluşturun ve QR faturaları %100 yerel SQLite veritabanında takip edin.
-  14 gün ücretsiz indirin (Windows 10/11): https://esmeda.ch/tr/
-
-  Esmeda (Document & Finance OS), İsviçre belgeleri için tasarlanmış yerel öncelikli bir masaüstü çalışma alanıdır. Evraklarınız merkezi bir bulut sunucusuna yüklenmez; kendi cihazınızda saklanır.
-
-  Öne çıkan özellikler:
-  • Belgeler & OCR: Steueramt, Gemeinde veya sigorta mektuplarını özetleyin, son tarihleri yakalayın
-  • Mektup Stüdyosu (DIN 5008): Milimetrik A4 katlama çizgili Almanca resmi yanıt taslakları
-  • İsviçre QR-Bill & CAMT.053: QR fatura okuma, 60 günlük mükerrer ödeme uyarısı ve banka ekstresi eşleştirme
-  • Sağlık (KVG) & Vergi (Säule 3a): Franchise, Selbstbehalt ve vergi belgeleri takibi
-  • Esnek AI seçimi: Kendi API anahtarınız (Gemini, OpenAI, Claude, Groq, DeepSeek) veya çevrimdışı Ollama
-
-  Lisans ve Platform:
-  • Windows 10 & 11 (64-bit) — 14 gün ücretsiz deneme (kredi kartı gerekmez)
-  • Yıllık masaüstü lisansı: 118.80 CHF/yıl (KDV muaf / otomatik abonelik yok, manuel yenileme)
-  • macOS sürümü: Yakında
-
-  Bölümler:
-  00:00 İsviçre bürokrasisi ve yerel çözüm
-  00:20 Resmi mektup analizi & DIN 5008 mektup taslağı
-  00:40 QR-Bill, CAMT.053, KVG ve Säule 3a modülleri
-  01:00 %100 yerel SQLite gizliliği ve 14 gün ücretsiz deneme
-
-  Yasal Uyarı: Esmeda yalnızca yerel çalışan teknik bir üretkenlik aracıdır; hukuk, vergi veya sigorta danışmanlığı vermez. Resmi işlemler ve ödemeler öncesinde tüm tarih ve tutarları bizzat kontrol ediniz.
+  Offizielle Einführungsvideos und Anleitungen zu Esmeda (Document & Finance OS) auf Deutsch: Schweizer Behördenbriefe verstehen, DIN-5008-Antworten erstellen sowie QR-Rechnungen, CAMT.053, KVG (Franchise & Selbstbehalt) und Säule 3a zu 100 % lokal in SQLite verwalten.
+  14 Tage kostenlos testen (Windows 10/11): https://esmeda.ch/de/
   ```
-- **Sabitlenmiş Yorum:**
-  `İsviçre resmi mektupları, QR faturalar ve KVG / Säule 3a takibi için Esmeda’yı 14 gün ücretsiz deneyin (kredi kartı gerekmez, Windows): https://esmeda.ch/tr/`
-- **Etiketler:**
-  `Esmeda, İsviçre resmi mektup, İsviçre QR fatura, DIN 5008 mektup, KVG Franchise takip, Säule 3a vergi, CAMT 053, İsviçre yaşam, yerel SQLite, belge yönetimi`
 
----
-
-### 🇩🇪 Almanca (`de`)
-
-- **Başlık:** `Schweizer Behördenbriefe, QR-Rechnungen & KVG lokal | Esmeda`
+#### Video Yükleme Alanları
+- **Video Dosyası:** Almanca reklam videosu (`.mp4`)
+- **Küçük Resim (Thumbnail):** `youtube-assets/thumbnails/esmeda-thumb-de-1280x720.png`
 - **Oynatma Listesi:** `Esmeda Deutsch — Schweizer Dokumente & Finanzen`
-- **Kapak Metni (Thumbnail):** `Schweizer Post` / `Lokal im Griff`
+- **Kitle:** `Hayır, çocuklara özel değil` | **Video Dili:** `Deutsch` | **Kategori:** `Bilim ve Teknoloji` | **Yerleştirmeye izin ver:** `Açık`
+- **Başlık:**
+  ```text
+  Schweizer Behördenbriefe, QR-Rechnungen & KVG lokal | Esmeda
+  ```
 - **Açıklama:**
   ```text
   Verstehen Sie Schweizer Behördenbriefe in Sekunden, erstellen Sie normgerechte DIN-5008-Antworten und verfolgen Sie QR-Rechnungen zu 100 % lokal in SQLite.
@@ -147,18 +157,37 @@ Her video YouTube’da yayınlandığında:
 
   Rechtlicher Hinweis: Esmeda ist ausschliesslich ein lokales technisches Hilfsmittel und bietet keine Rechts-, Steuer- oder Versicherungsberatung. Bitte prüfen Sie Fristen, Beträge und IBANs vor Versand oder Zahlung stets selbst.
   ```
-- **Sabitlenmiş Yorum:**
-  `Testen Sie Esmeda 14 Tage kostenlos auf Windows (ohne Kreditkarte, 100 % lokal in SQLite): https://esmeda.ch/de/`
 - **Etiketler:**
-  `Esmeda, Schweizer Behördenbriefe, QR Rechnung verwalten, DIN 5008 Brief Vorlage, KVG Franchise Rechner, Säule 3a Steuern, CAMT 053 Abgleich, lokale Dokumentenverwaltung, SQLite Desktop App, Schweiz`
+  ```text
+  Esmeda, Schweizer Behördenbriefe, QR Rechnung verwalten, DIN 5008 Brief Vorlage, KVG Franchise Rechner, Säule 3a Steuern, CAMT 053 Abgleich, lokale Dokumentenverwaltung, SQLite Desktop App, Schweiz
+  ```
+- **Sabitlenmiş Yorum (Yayın sonrası):**
+  ```text
+  Testen Sie Esmeda 14 Tage kostenlos auf Windows (ohne Kreditkarte, 100 % lokal in SQLite): https://esmeda.ch/de/
+  ```
 
 ---
 
-### 🇬🇧 İngilizce (`en`)
+### 2) 🇬🇧 İngilizce (`en`) — Önerilen Yayın Sırası: 2.
 
-- **Başlık:** `Swiss Letters, QR-Bills & KVG Solved 100% Locally | Esmeda`
+#### Oynatma Listesi Alanları
+- **Başlık:** `Esmeda English — Swiss Paperwork & Finances`
+- **Görünürlük:** `Herkese Açık` (`Public`)
+- **Açıklama:**
+  ```text
+  Official overview and tutorials for Esmeda (Document & Finance OS) in English: read Swiss letters in German, French, or Italian, draft DIN 5008 replies, and track QR-Bills, CAMT.053, KVG health costs, and Pillar 3a in 100% local SQLite.
+  Try free for 14 days (Windows 10/11): https://esmeda.ch/en/
+  ```
+
+#### Video Yükleme Alanları
+- **Video Dosyası:** İngilizce reklam videosu (`.mp4`)
+- **Küçük Resim (Thumbnail):** `youtube-assets/thumbnails/esmeda-thumb-en-1280x720.png`
 - **Oynatma Listesi:** `Esmeda English — Swiss Paperwork & Finances`
-- **Kapak Metni (Thumbnail):** `Swiss Paperwork` / `100% Local PC`
+- **Kitle:** `Hayır, çocuklara özel değil` | **Video Dili:** `English` | **Kategori:** `Bilim ve Teknoloji` | **Yerleştirmeye izin ver:** `Açık`
+- **Başlık:**
+  ```text
+  Swiss Letters, QR-Bills & KVG Solved 100% Locally | Esmeda
+  ```
 - **Açıklama:**
   ```text
   Read official Swiss letters in German, French, or Italian in your own language, draft DIN 5008 replies in one click, and track Swiss QR-Bills in local SQLite.
@@ -186,18 +215,95 @@ Her video YouTube’da yayınlandığında:
 
   Disclaimer: Esmeda is a local technical productivity tool and does not provide legal, tax, or insurance advice. Always verify deadlines, amounts, and IBAN details before sending mail or executing payments.
   ```
-- **Sabitlenmiş Yorum:**
-  `Start your 14-day free trial on Windows (no credit card, 100% local SQLite storage): https://esmeda.ch/en/`
 - **Etiketler:**
-  `Esmeda, Swiss official letters, Swiss QR bill tracker, DIN 5008 letter Switzerland, KVG franchise tracker, Pillar 3a Switzerland, CAMT 053 parser, expat Switzerland paperwork, local SQLite document manager`
+  ```text
+  Esmeda, Swiss official letters, Swiss QR bill tracker, DIN 5008 letter Switzerland, KVG franchise tracker, Pillar 3a Switzerland, CAMT 053 parser, expat Switzerland paperwork, local SQLite document manager
+  ```
+- **Sabitlenmiş Yorum (Yayın sonrası):**
+  ```text
+  Start your 14-day free trial on Windows (no credit card, 100% local SQLite storage): https://esmeda.ch/en/
+  ```
 
 ---
 
-### 🇫🇷 Fransızca (`fr`)
+### 3) 🇹🇷 Türkçe (`tr`) — Önerilen Yayın Sırası: 3. *(Dosya Hazır)*
 
-- **Başlık:** `Courriers suisses, QR-factures et LAMal en local | Esmeda`
+#### Oynatma Listesi Alanları
+- **Başlık:** `Esmeda Türkçe — İsviçre Evrak & Finans Yönetimi`
+- **Görünürlük:** `Herkese Açık`
+- **Açıklama:**
+  ```text
+  Esmeda (Document & Finance OS) Türkçe tanıtım ve kullanım videoları: İsviçre resmi mektuplarını kendi dilinizde anlayın, DIN 5008 yanıt taslağı oluşturun; QR fatura, CAMT.053, KVG ve Säule 3a süreçlerini %100 yerel SQLite veritabanında takip edin.
+  14 gün ücretsiz indirin (Windows 10/11): https://esmeda.ch/tr/
+  ```
+
+#### Video Yükleme Alanları
+- **Video Dosyası:** `context/kaynaklar/ses-ve-video/Reklam_1_TR.mp4`
+- **Küçük Resim (Thumbnail):** `youtube-assets/thumbnails/esmeda-thumb-tr-1280x720.png`
+- **Oynatma Listesi:** `Esmeda Türkçe — İsviçre Evrak & Finans Yönetimi`
+- **Kitle:** `Hayır, çocuklara özel değil` | **Video Dili:** `Türkçe` | **Kategori:** `Bilim ve Teknoloji` | **Yerleştirmeye izin ver:** `Açık`
+- **Başlık:**
+  ```text
+  İsviçre Resmi Mektupları ve QR Faturalar Tek Yerde | Esmeda
+  ```
+- **Açıklama:**
+  ```text
+  İsviçre resmi mektuplarını kendi dilinizde anlayın, DIN 5008 yanıt taslağı oluşturun ve QR faturaları %100 yerel SQLite veritabanında takip edin.
+  14 gün ücretsiz indirin (Windows 10/11): https://esmeda.ch/tr/
+
+  Esmeda (Document & Finance OS), İsviçre belgeleri için tasarlanmış yerel öncelikli bir masaüstü çalışma alanıdır. Evraklarınız merkezi bir bulut sunucusuna yüklenmez; kendi cihazınızda saklanır.
+
+  Öne çıkan özellikler:
+  • Belgeler & OCR: Steueramt, Gemeinde veya sigorta mektuplarını özetleyin, son tarihleri yakalayın
+  • Mektup Stüdyosu (DIN 5008): Milimetrik A4 katlama çizgili Almanca resmi yanıt taslakları
+  • İsviçre QR-Bill & CAMT.053: QR fatura okuma, 60 günlük mükerrer ödeme uyarısı ve banka ekstresi eşleştirme
+  • Sağlık (KVG) & Vergi (Säule 3a): Franchise, Selbstbehalt ve vergi belgeleri takibi
+  • Esnek AI seçimi: Kendi API anahtarınız (Gemini, OpenAI, Claude, Groq, DeepSeek) veya çevrimdışı Ollama
+
+  Lisans ve Platform:
+  • Windows 10 & 11 (64-bit) — 14 gün ücretsiz deneme (kredi kartı gerekmez)
+  • Yıllık masaüstü lisansı: 118.80 CHF/yıl (KDV muaf / otomatik abonelik yok, manuel yenileme)
+  • macOS sürümü: Yakında
+
+  Bölümler:
+  00:00 İsviçre bürokrasisi ve yerel çözüm
+  00:20 Resmi mektup analizi & DIN 5008 mektup taslağı
+  00:40 QR-Bill, CAMT.053, KVG ve Säule 3a modülleri
+  01:00 %100 yerel SQLite gizliliği ve 14 gün ücretsiz deneme
+
+  Yasal Uyarı: Esmeda yalnızca yerel çalışan teknik bir üretkenlik aracıdır; hukuk, vergi veya sigorta danışmanlığı vermez. Resmi işlemler ve ödemeler öncesinde tüm tarih ve tutarları bizzat kontrol ediniz.
+  ```
+- **Etiketler:**
+  ```text
+  Esmeda, İsviçre resmi mektup, İsviçre QR fatura, DIN 5008 mektup, KVG Franchise takip, Säule 3a vergi, CAMT 053, İsviçre yaşam, yerel SQLite, belge yönetimi
+  ```
+- **Sabitlenmiş Yorum (Yayın sonrası):**
+  ```text
+  İsviçre resmi mektupları, QR faturalar ve KVG / Säule 3a takibi için Esmeda’yı 14 gün ücretsiz deneyin (kredi kartı gerekmez, Windows): https://esmeda.ch/tr/
+  ```
+
+---
+
+### 4) 🇫🇷 Fransızca (`fr`) — Önerilen Yayın Sırası: 4.
+
+#### Oynatma Listesi Alanları
+- **Başlık:** `Esmeda Français — Documents & Finances Suisses`
+- **Görünürlük:** `Herkese Açık` (`Public`)
+- **Açıklama:**
+  ```text
+  Vidéos officielles d’Esmeda (Document & Finance OS) en français : comprenez les courriers officiels suisses, rédigez vos réponses DIN 5008 et gérez QR-factures, CAMT.053, LAMal et 3e pilier en local dans SQLite.
+  Essai gratuit de 14 jours (Windows 10/11) : https://esmeda.ch/fr/
+  ```
+
+#### Video Yükleme Alanları
+- **Video Dosyası:** Fransızca reklam videosu (`.mp4`)
+- **Küçük Resim (Thumbnail):** `youtube-assets/thumbnails/esmeda-thumb-fr-1280x720.png`
 - **Oynatma Listesi:** `Esmeda Français — Documents & Finances Suisses`
-- **Kapak Metni (Thumbnail):** `Courriers Suisses` / `100 % Local`
+- **Kitle:** `Hayır, çocuklara özel değil` | **Video Dili:** `Français` | **Kategori:** `Bilim ve Teknoloji` | **Yerleştirmeye izin ver:** `Açık`
+- **Başlık:**
+  ```text
+  Courriers suisses, QR-factures et LAMal en local | Esmeda
+  ```
 - **Açıklama:**
   ```text
   Comprenez chaque courrier officiel suisse dans votre langue, rédigez vos réponses DIN 5008 en un clic et suivez vos QR-factures en local dans SQLite.
@@ -225,18 +331,37 @@ Her video YouTube’da yayınlandığında:
 
   Mentions légales : Esmeda est un outil technique de productivité locale et ne fournit aucun conseil juridique, fiscal ou d’assurance. Vérifiez toujours les délais, montants et IBAN avant tout envoi ou paiement.
   ```
-- **Sabitlenmiş Yorum:**
-  `Essayez Esmeda gratuitement pendant 14 jours sur Windows (sans carte bancaire, base SQLite 100 % locale) : https://esmeda.ch/fr/`
 - **Etiketler:**
-  `Esmeda, courrier officiel suisse, QR facture suisse, lettre DIN 5008, suivi LAMal franchise, pilier 3a impôts Suisse, CAMT 053, gestion documents local SQLite, vivre en Suisse`
+  ```text
+  Esmeda, courrier officiel suisse, QR facture suisse, lettre DIN 5008, suivi LAMal franchise, pilier 3a impôts Suisse, CAMT 053, gestion documents local SQLite, vivre en Suisse
+  ```
+- **Sabitlenmiş Yorum (Yayın sonrası):**
+  ```text
+  Essayez Esmeda gratuitement pendant 14 jours sur Windows (sans carte bancaire, base SQLite 100 % locale) : https://esmeda.ch/fr/
+  ```
 
 ---
 
-### 🇮🇹 İtalyanca (`it`)
+### 5) 🇮🇹 İtalyanca (`it`) — Önerilen Yayın Sırası: 5.
 
-- **Başlık:** `Lettere svizzere, fatture QR e LAMal in locale | Esmeda`
+#### Oynatma Listesi Alanları
+- **Başlık:** `Esmeda Italiano — Documenti e Finanze Svizzere`
+- **Görünürlük:** `Herkese Açık` (`Pubblico`)
+- **Açıklama:**
+  ```text
+  Video ufficiali di Esmeda (Document & Finance OS) in italiano: comprendi le lettere ufficiali svizzere, prepara risposte DIN 5008 e gestisci fatture QR, CAMT.053, LAMal e Pilastro 3a in locale con SQLite.
+  Prova gratuita di 14 giorni (Windows 10/11): https://esmeda.ch/it/
+  ```
+
+#### Video Yükleme Alanları
+- **Video Dosyası:** İtalyanca reklam videosu (`.mp4`)
+- **Küçük Resim (Thumbnail):** `youtube-assets/thumbnails/esmeda-thumb-it-1280x720.png`
 - **Oynatma Listesi:** `Esmeda Italiano — Documenti e Finanze Svizzere`
-- **Kapak Metni (Thumbnail):** `Documenti Svizzeri` / `100% Locale`
+- **Kitle:** `Hayır, çocuklara özel değil` | **Video Dili:** `Italiano` | **Kategori:** `Bilim ve Teknoloji` | **Yerleştirmeye izin ver:** `Açık`
+- **Başlık:**
+  ```text
+  Lettere svizzere, fatture QR e LAMal in locale | Esmeda
+  ```
 - **Açıklama:**
   ```text
   Comprendi le lettere ufficiali svizzere nella tua lingua, prepara risposte DIN 5008 con un clic e gestisci le fatture QR svizzere in locale con SQLite.
@@ -264,57 +389,37 @@ Her video YouTube’da yayınlandığında:
 
   Avviso legale: Esmeda è uno strumento tecnico di produttività locale e non fornisce consulenza legale, fiscale o assicurativa. Verifica sempre scadenze, importi e IBAN prima di inviare lettere o effettuare pagamenti.
   ```
-- **Sabitlenmiş Yorum:**
-  `Prova Esmeda gratis per 14 giorni su Windows (senza carta di credito, database SQLite 100% locale): https://esmeda.ch/it/`
 - **Etiketler:**
-  `Esmeda, lettere ufficiali svizzere, fattura QR svizzera, lettera DIN 5008, franchigia LAMal, Pilastro 3a Svizzera, CAMT 053, gestione documenti locale SQLite, vivere in Svizzera`
+  ```text
+  Esmeda, lettere ufficiali svizzere, fattura QR svizzera, lettera DIN 5008, franchigia LAMal, Pilastro 3a Svizzera, CAMT 053, gestione documenti locale SQLite, vivere in Svizzera
+  ```
+- **Sabitlenmiş Yorum (Yayın sonrası):**
+  ```text
+  Prova Esmeda gratis per 14 giorni su Windows (senza carta di credito, database SQLite 100% locale): https://esmeda.ch/it/
+  ```
 
 ---
 
-### 🇪🇸 İspanyolca (`es`)
+### 6) 🇵🇹 Portekizce (`pt`) — Önerilen Yayın Sırası: 6.
 
-- **Başlık:** `Cartas oficiales suizas y facturas QR en local | Esmeda`
-- **Oynatma Listesi:** `Esmeda Español — Documentos y Finanzas en Suiza`
-- **Kapak Metni (Thumbnail):** `Trámites Suizos` / `100 % Local`
+#### Oynatma Listesi Alanları
+- **Başlık:** `Esmeda Português — Documentos e Finanças na Suíça`
+- **Görünürlük:** `Herkese Açık` (`Público`)
 - **Açıklama:**
   ```text
-  Entiende cartas oficiales suizas en alemán, francés o italiano en tu idioma, redacta respuestas DIN 5008 con un clic y controla tus facturas QR en local con SQLite.
-  Prueba gratis de 14 días (Windows 10/11): https://esmeda.ch/es/
-
-  Esmeda (Document & Finance OS) es una aplicación de escritorio local creada para gestionar documentos y finanzas en Suiza. Esmeda no tiene nube central: tus archivos permanecen en tu propio ordenador.
-
-  Módulos incluidos:
-  • Documentos y OCR: Resume cartas de impuestos, municipio o seguro médico con plazos clave
-  • Estudio Carta (DIN 5008): Marcas de plegado A4 exactas, sobre con ventana y 3 tonos formales
-  • Facturas QR suizas y CAMT.053: Lectura de IBAN y referencia, alerta de duplicados (60 días) y conciliación
-  • Salud (KVG) e Impuestos (Pilar 3a): Control de franquicia, copago y documentos fiscales por cantón
-  • Elige tu motor de IA: Tu propia clave API (Gemini, OpenAI, Claude, Groq, DeepSeek) u Ollama sin conexión
-
-  Licencia y Plataforma:
-  • Windows 10 y 11 (64 bits) — Prueba gratuita de 14 días (sin tarjeta de crédito)
-  • Licencia anual de escritorio: 118.80 CHF/año (exento de IVA, renovación manual sin suscripción automática)
-  • Versión macOS: Próximamente
-
-  Capítulos:
-  00:00 Trámites suizos resueltos en local
-  00:20 Lectura OCR y cartas DIN 5008
-  00:40 Facturas QR, CAMT.053, KVG y Pilar 3a
-  01:00 Privacidad SQLite local y prueba gratis de 14 días
-
-  Aviso legal: Esmeda es una herramienta técnica de productividad local y no ofrece asesoramiento legal, fiscal ni de seguros. Verifica siempre los plazos, importes e IBAN antes de enviar cartas o realizar pagos.
+  Vídeos oficiais do Esmeda (Document & Finance OS) em português: entenda cartas oficiais suíças no seu idioma, crie respostas DIN 5008 e acompanhe faturas QR, CAMT.053, KVG e Pilar 3a localmente em SQLite.
+  Teste grátis por 14 dias (Windows 10/11): https://esmeda.ch/pt/
   ```
-- **Sabitlenmiş Yorum:**
-  `Prueba Esmeda gratis durante 14 días en Windows (sin tarjeta de crédito y con base SQLite 100 % local): https://esmeda.ch/es/`
-- **Etiketler:**
-  `Esmeda, cartas oficiales suizas, factura QR Suiza, carta DIN 5008, seguro médico KVG Suiza, Pilar 3a Suiza, CAMT 053, vivir en Suiza trámites, gestor documentos local SQLite`
 
----
-
-### 🇵🇹 Portekizce (`pt`)
-
-- **Başlık:** `Cartas oficiais suíças e faturas QR no seu PC | Esmeda`
+#### Video Yükleme Alanları
+- **Video Dosyası:** Portekizce reklam videosu (`.mp4`)
+- **Küçük Resim (Thumbnail):** `youtube-assets/thumbnails/esmeda-thumb-pt-1280x720.png`
 - **Oynatma Listesi:** `Esmeda Português — Documentos e Finanças na Suíça`
-- **Kapak Metni (Thumbnail):** `Documentos Suíços` / `100% Local`
+- **Kitle:** `Hayır, çocuklara özel değil` | **Video Dili:** `Português` | **Kategori:** `Bilim ve Teknoloji` | **Yerleştirmeye izin ver:** `Açık`
+- **Başlık:**
+  ```text
+  Cartas oficiais suíças e faturas QR no seu PC | Esmeda
+  ```
 - **Açıklama:**
   ```text
   Leia cartas oficiais suíças em alemão, francês ou italiano no seu idioma, crie respostas DIN 5008 com um clique e gerencie faturas QR localmente em SQLite.
@@ -342,7 +447,69 @@ Her video YouTube’da yayınlandığında:
 
   Aviso legal: O Esmeda é uma ferramenta técnica de produtividade local e não oferece aconselhamento jurídico, tributário ou de seguros. Confira sempre prazos, valores e IBAN antes de enviar cartas ou efetuar pagamentos.
   ```
-- **Sabitlenmiş Yorum:**
-  `Teste o Esmeda gratuitamente por 14 dias no Windows (sem cartão de crédito e com banco SQLite 100% local): https://esmeda.ch/pt/`
 - **Etiketler:**
-  `Esmeda, cartas oficiais suíças, fatura QR Suíça, carta DIN 5008, franquia KVG Suíça, Pilar 3a Suíça, CAMT 053, morar na Suíça documentos, organizador local SQLite`
+  ```text
+  Esmeda, cartas oficiais suíças, fatura QR Suíça, carta DIN 5008, franquia KVG Suíça, Pilar 3a Suíça, CAMT 053, morar na Suíça documentos, organizador local SQLite
+  ```
+- **Sabitlenmiş Yorum (Yayın sonrası):**
+  ```text
+  Teste o Esmeda gratuitamente por 14 dias no Windows (sem cartão de crédito e com banco SQLite 100% local): https://esmeda.ch/pt/
+  ```
+
+---
+
+### 7) 🇪🇸 İspanyolca (`es`) — Önerilen Yayın Sırası: 7.
+
+#### Oynatma Listesi Alanları
+- **Başlık:** `Esmeda Español — Documentos y Finanzas en Suiza`
+- **Görünürlük:** `Herkese Açık` (`Público`)
+- **Açıklama:**
+  ```text
+  Vídeos oficiales de Esmeda (Document & Finance OS) en español: entiende cartas oficiales suizas en tu idioma, redacta respuestas DIN 5008 y controla facturas QR, CAMT.053, KVG y Pilar 3a en local con SQLite.
+  Prueba gratis de 14 días (Windows 10/11): https://esmeda.ch/es/
+  ```
+
+#### Video Yükleme Alanları
+- **Video Dosyası:** İspanyolca reklam videosu (`.mp4`)
+- **Küçük Resim (Thumbnail):** `youtube-assets/thumbnails/esmeda-thumb-es-1280x720.png`
+- **Oynatma Listesi:** `Esmeda Español — Documentos y Finanzas en Suiza`
+- **Kitle:** `Hayır, çocuklara özel değil` | **Video Dili:** `Español` | **Kategori:** `Bilim ve Teknoloji` | **Yerleştirmeye izin ver:** `Açık`
+- **Başlık:**
+  ```text
+  Cartas oficiales suizas y facturas QR en local | Esmeda
+  ```
+- **Açıklama:**
+  ```text
+  Entiende cartas oficiales suizas en alemán, francés o italiano en tu idioma, redacta respuestas DIN 5008 con un clic y controla tus facturas QR en local con SQLite.
+  Prueba gratis de 14 días (Windows 10/11): https://esmeda.ch/es/
+
+  Esmeda (Document & Finance OS) es una aplicación de escritorio local creada para gestionar documentos y finanzas en Suiza. Esmeda no tiene nube central: tus archivos permanecen en tu propio ordenador.
+
+  Módulos incluidos:
+  • Documentos y OCR: Resume cartas de impuestos, municipio o seguro médico con plazos clave
+  • Estudio Carta (DIN 5008): Marcas de plegado A4 exactas, sobre con ventana y 3 tonos formales
+  • Facturas QR suizas y CAMT.053: Lectura de IBAN y referencia, alerta de duplicados (60 días) y conciliación
+  • Salud (KVG) e Impuestos (Pilar 3a): Control de franquicia, copago y documentos fiscales por cantón
+  • Elige tu motor de IA: Tu propia clave API (Gemini, OpenAI, Claude, Groq, DeepSeek) u Ollama sin conexión
+
+  Licencia y Plataforma:
+  • Windows 10 y 11 (64 bits) — Prueba gratuita de 14 días (sin tarjeta de crédito)
+  • Licencia anual de escritorio: 118.80 CHF/año (exento de IVA, renovación manual sin suscripción automática)
+  • Versión macOS: Próximamente
+
+  Capítulos:
+  00:00 Trámites suizos resueltos en local
+  00:20 Lectura OCR y cartas DIN 5008
+  00:40 Facturas QR, CAMT.053, KVG y Pilar 3a
+  01:00 Privacidad SQLite local y prueba gratis de 14 días
+
+  Aviso legal: Esmeda es una herramienta técnica de productividad local y no ofrece asesoramiento legal, fiscal ni de seguros. Verifica siempre los plazos, importes e IBAN antes de enviar cartas o realizar pagos.
+  ```
+- **Etiketler:**
+  ```text
+  Esmeda, cartas oficiales suizas, factura QR Suiza, carta DIN 5008, seguro médico KVG Suiza, Pilar 3a Suiza, CAMT 053, vivir en Suiza trámites, gestor documentos local SQLite
+  ```
+- **Sabitlenmiş Yorum (Yayın sonrası):**
+  ```text
+  Prueba Esmeda gratis durante 14 días en Windows (sin tarjeta de crédito y con base SQLite 100 % local): https://esmeda.ch/es/
+  ```

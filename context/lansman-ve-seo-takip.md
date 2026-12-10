@@ -2,7 +2,7 @@
 
 Bu dosya `esmeda.ch` alan adının yayına alınması, Google ve yapay zekâ arama motorlarında (Google AI Overviews, ChatGPT Search, Perplexity, Claude) görünürlüğün artırılması ve YouTube/site dışı adımların sırayla takip edilmesi için tek kontrol listesidir.
 
-> **Son güncelleme:** 2026-12-09
+> **Son güncelleme:** 2026-12-10
 
 ---
 
@@ -28,16 +28,16 @@ Bu dosya `esmeda.ch` alan adının yayına alınması, Google ve yapay zekâ ara
 
 ### 2. Adım — Google ve Yapay Zekâ Arama Kayıtları (Yayın Günü)
 - [x] **Google Search Console:** `esmeda.ch` mülkü doğrulandı ve `https://esmeda.ch/sitemap-index.xml` gönderildi (`Durum: Başarılı`, 2026-12-09). *(İsteğe bağlı: `/de/`, `/en/`, `/tr/` için URL Denetimi → Dizine eklenmesini iste.)*
-- [x] **Yapısal veri testi:** Google Rich Results Test çalıştırıldı; `SoftwareApplication` geçerli (`priceSpecification` uyarısı `src/lib/structuredData.ts` içinde temizlendi, sonraki push ile yayına alınacak).
+- [x] **Yapısal veri testi:** Google Rich Results Test çalıştırıldı; `SoftwareApplication` geçerli (`priceSpecification` uyarısı `src/lib/structuredData.ts` içinde temizlendi ve `67c37c8` ile yayına alındı).
 - [x] **Bing Webmaster Tools (ChatGPT Search / Copilot için):** `esmeda.ch` içe aktarıldı (`2026-12-09`). *(Son dokunuş: sol menüden `Site Haritaları` → `https://esmeda.ch/sitemap-index.xml` gönder.)*
 - [ ] **Çerezsiz takip:** Site kuralı gereği izleme çerezi eklemeden Cloudflare sunucu taraflı trafik/analitik istatistiklerini ve GitHub Releases indirme sayılarını izle.
 
-### 3. Adım — YouTube Marka Kanalı ve 7 Video Entegrasyonu *(Aktif Aşama — 2026-12-09)*
+### 3. Adım — YouTube Marka Kanalı ve 7 Video Entegrasyonu *(Tamamlanıyor — 2026-12-10)*
 *(Hazır başlık, açıklama, sabitlenmiş yorum ve etiket metinleri için `context/youtube-ve-buyume-plani.md` dosyasına bak.)*
 - [x] Tek Marka Kanalı açıldı, ülke (`İsviçre`) ve kanal anahtar kelimeleri ayarlandı; doğrulama ve özelleştirme adımları başlatıldı.
-- [ ] **Şu an kalınan yer:** 7 dil oynatma listesini oluştur (`DE`, `EN`, `TR`, `FR`, `IT`, `ES`, `PT`) ve kanal özelleştirme görsellerini (`00_Esmeda_Icon.png`, `esmeda-youtube-banner-2560x1440.png`) tamamla.
-- [ ] Videoları yerleştirmeye (embed) açık şekilde sırayla yükle/yayınla (`DE` → `EN` → `TR` → `FR` → `IT` → `PT` → `ES`, 3–4 gün arayla).
-- [ ] Yayınlanan her video ID’sini `src/config/videos.ts` içine (`youtubeId`, `localSrc: null`, `produced: true`) ekle; `src/lib/structuredData.ts` (`priceSpecification` temizliği) ile birlikte `npm run build` alıp GitHub’a push et (`youtube-nocookie.com` oynatıcısı ve `VideoObject` JSON-LD otomatik devreye girer).
+- [x] 7 dil oynatma listesi oluşturuldu ve 7 reklam videosu **Herkese Açık (Public)** olarak yayınlandı (`de: _zoHVg0kiEQ`, `en: F37Sb_LTzEE`, `tr: I-4bkbGx4D4`, `fr: fERU-OiWMv4`, `it: BFpDhTS3FiA`, `es: _etqQr2LF74`, `pt: NxN_nF-Urgo`, `2026-12-10`).
+- [x] 7 video ID’si `src/config/videos.ts` içine (`youtubeId`, `localSrc: null`, `produced: true`) eklendi ve `src/i18n/locales/*.json` içindeki `video.readyNote` metinleri `youtube-nocookie` gizlilik açıklamasıyla güncellendi (`npm run build` doğrulandı).
+- [ ] **Şu an kalınan yer:** Cloudflare dağıtımı tamamlandığında `https://esmeda.ch` üzerinde her 7 dil sayfasında `youtube-nocookie.com` oynatıcısının açıldığını (tüm videolarda *"Yerleştirmeye izin ver"* açık olduğunu) ve YouTube’da sabitlenmiş yorumların eklendiğini doğrula.
 
 ### 4. Adım — Site İçi SEO / GEO Genişletmeleri (Kod Tarafı)
 - [ ] **SSS (FAQ) genişletmesi:** `src/i18n/locales/*.json` içindeki `faq.items` listesine kullanıcıların Google ve yapay zekâya sorduğu karşılaştırma ve teknik soruları ekle (bulut muhasebe farkı, desteklenen İsviçre belge/banka formatları, çevrimdışı Ollama kullanımı).
