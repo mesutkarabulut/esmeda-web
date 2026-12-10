@@ -8,12 +8,13 @@ Bu dosya `esmeda.ch` alan adının yayına alınması, Google ve yapay zekâ ara
 
 ## Tamamlananlar (Hazır Altyapı)
 
-- [x] **7 dilli statik site ve yasal sayfalar:** `/tr/`, `/de/`, `/en/`, `/fr/`, `/it/`, `/es/`, `/pt/` ana sayfaları ve 21 yasal sayfa (`impressum`, `privacy`, `terms`) dahil toplam `28` statik sayfa hazır (`npm run build` doğrulandı).
+- [x] **7 dilli statik site, yasal sayfalar ve rehberler (`2026-12-10`):** `/tr/`, `/de/`, `/en/`, `/fr/`, `/it/`, `/es/`, `/pt/` ana sayfaları (`7`), yasal sayfalar (`21`: `impressum`, `privacy`, `terms`), rehber merkezi + 4 konu rehberi (`35`: `/[lang]/guides/...`) ve tarayıcı dili algılayıcılı kök sayfa (`1`, `redirectToDefaultLocale: false`) dahil toplam `64` statik sayfa hazır ve canlıda (`npm run build`, `411` yaprak anahtar eşitliği doğrulandı).
 - [x] **Marka / sicil ön kontrolü (2026-12-08):** `zefix.admin.ch` ve `swissreg.ch` üzerinde `Esmeda` sorgulaması yapıldı, çakışan kayıt bulunmadı (`hedefler.md`).
 - [x] **Canlı alan adı tanımlandı (`2026-12-09`):** `https://esmeda.ch` (`astro.config.mjs`, `src/config/site.ts`, `BaseLayout.astro`, `index.astro`).
-- [x] **Tarayıcı ve yapay zekâ dosyaları (`2026-12-09`):** `public/robots.txt` (`Googlebot`, `Google-Extended`, `Bingbot`, `OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `anthropic-ai` ve `Sitemap: https://esmeda.ch/sitemap-index.xml`) ile `public/llms.txt` eklendi.
-- [x] **Yapısal veriler ve meta etiketleri (`2026-12-09`):** `src/lib/structuredData.ts` üzerinden ana sayfalara `Person`, `WebSite`, `WebPage`, `SoftwareApplication`, `FAQPage` (ve `youtubeId` eklendiğinde otomatik `VideoObject`) JSON-LD şemaları; yasal sayfalara `WebPage` + `BreadcrumbList` şemaları ve `og:locale` / `og:image` boyut etiketleri eklendi.
-- [x] **7 dilli görsel `alt` metinleri ve Hero optimizasyonu (`2026-12-09`):** Tüm görsel `alt` metinleri `src/i18n/locales/*.json` üzerinden 7 dile çevrildi (`258` yaprak anahtar eşitliği doğrulandı); `Hero.astro` arka plan efektleri `client:idle` seviyesine alındı.
+- [x] **Tarayıcı ve yapay zekâ dosyaları (`2026-12-09`, güncellendi `2026-12-10`):** `public/robots.txt` (`Googlebot`, `Google-Extended`, `Bingbot`, `OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `anthropic-ai` ve `Sitemap: https://esmeda.ch/sitemap-index.xml`) ile `public/llms.txt` (rehber bağlantıları dahil) eklendi.
+- [x] **Yapısal veriler, OG kartı ve meta etiketleri (`2026-12-09`, güncellendi `2026-12-10`):** `src/lib/structuredData.ts` üzerinden ana sayfalara `Person`, `WebSite`, `WebPage`, `SoftwareApplication`, `FAQPage` ve `VideoObject`; yasal sayfalara `WebPage` + `BreadcrumbList`; rehberlere `CollectionPage` / `TechArticle` + `BreadcrumbList` + `FAQPage` JSON-LD şemaları ile `src/assets/esmeda/00_Esmeda_OG.png` (`1200×630`) sosyal paylaşım kartı eklendi.
+- [x] **7 dilli görsel `alt` metinleri, üst menü ve Hero optimizasyonu (`2026-12-10`):** Tüm görsel `alt` metinleri 7 dile çevrildi; `Navbar.astro` (masaüstü + mobil) ve `Footer.astro` üzerine `Rehberler` bağlantısı eklendi; `Hero.astro` arka plan efektleri `client:idle` seviyesine alındı.
+- [x] **Otomatik sürüm senkronizasyonu (`2026-12-10`):** `.github/workflows/sync-release-deploy.yml` ve `.github/scripts/check-release-deploy.mjs` ile `esmeda-releases` (`latest.json`) sürümü her `30` dakikada bir (ve `repository_dispatch` / `workflow_dispatch` ile) canlı `esmeda.ch` ile karşılaştırılır ve yeni sürüm çıktığında Cloudflare Deploy Hook (`CLOUDFLARE_DEPLOY_HOOK_URL`) üzerinden otomatik yeniden derleme tetiklenir hale getirildi (`3e46361`, `v0.1.15` canlıda doğrulandı).
 
 ---
 
@@ -47,7 +48,7 @@ Bu dosya `esmeda.ch` alan adının yayına alınması, Google ve yapay zekâ ara
   - [x] `%100` yerel SQLite + çevrimdışı Ollama gizlilik mimarisi (`local-sqlite-ollama-privacy`)
 - [x] **Özel `1200×630` Open Graph görseli:** `src/assets/esmeda/00_Esmeda_OG.png` (`1200×630`) üretildi ve `BaseLayout.astro` sosyal paylaşım meta etiketlerine bağlandı (`2026-12-10`).
 
-### 5. Adım — Site Dışı Otorite ve Uzun Vadeli Büyüme *(Sıradaki Aşama)*
+### 5. Adım — Site Dışı Otorite ve Uzun Vadeli Büyüme *(Sonraki Aşama — Kullanıcı talebiyle sonraya bırakıldı, 2026-12-10)*
 - [ ] **`mesutkarabulut/esmeda-releases` GitHub `README.md`:** `https://esmeda.ch/` bağlantısı, modül özeti, 7 dil desteği ve ekran görüntüleriyle güncelle.
 - [ ] **Yazılım dizinleri:** `AlternativeTo`, `SaaSHub` ve lansman döneminde `Product Hunt` kaydı ekle ("local-first" alternatif aramalarında LLM’lerin kaynak bulması için).
 - [ ] **Shorts ve topluluk paylaşımları:** Her dilde `20–40` saniyelik Shorts kesitleri yayınla ve İsviçre yaşam topluluklarında (`r/askswitzerland` vb.) spam olmadan pratik rehberler paylaş.

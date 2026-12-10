@@ -70,11 +70,11 @@ YouTube Studio → **Oluştur** → **Video Yükle** ekranında sırayla şu ala
 
 - [x] **Marka ve sicil kontrolü:** `zefix.admin.ch` ve `swissreg.ch` kontrolleri yapıldı, çakışan kayıt bulunmadı (`2026-12-08`, `context/hedefler.md`).
 - [x] **Canlı alan adı (`esmeda.ch`):** `https://esmeda.ch` canlıda ve aşağıdaki tüm bağlantılar güncel.
-- [ ] **YouTube Kanal Doğrulaması:** Özel küçük resim (thumbnail) ve tıklanabilir dış linkler için YouTube Studio orta/gelişmiş doğrulamalar tamamlanmış olmalı.
-- [ ] **Yerleştirme (Embed) izni:** Her videoda *"Yerleştirmeye izin ver"* işaretli olmalı (`youtube-nocookie.com` oynatıcısı için şart).
-- [ ] **Swissness (`MSchG`) uyumu:** *"Swiss Precision / Schweizer Präzision"* gibi köken-kalite iddiaları yerine *"İsviçre belgeleri için"* odağı korunmalı.
-- [ ] **Platform ve fiyat doğruluğu:** Windows 10/11 (64-bit) indirilebilir, macOS *"Yakında"*, `14` gün ücretsiz deneme, `118.80 CHF/yıl` (`ohne MWST` / KDV muaf, manuel yenileme, otomatik abonelik yok).
-- [ ] **Danışmanlık reddi:** Her video açıklamasında hukuk, vergi veya sigorta danışmanlığı verilmediği yer almalı.
+- [ ] **YouTube Kanal Doğrulaması:** Özel küçük resim (thumbnail) ve açıklamalardaki tıklanabilir dış linkler için YouTube Studio orta/gelişmiş doğrulamanın tamamlandığını kontrol edin.
+- [x] **Yerleştirme (Embed) izni:** Her 7 videoda yerleştirme açık ve `https://esmeda.ch` üzerinde doğrulandı (`2026-12-10`).
+- [x] **Swissness (`MSchG`) uyumu:** *"Swiss Precision / Schweizer Präzision"* gibi köken-kalite iddiaları yerine *"İsviçre belgeleri için"* odağı korundu.
+- [x] **Platform ve fiyat doğruluğu:** Windows 10/11 (64-bit) indirilebilir, macOS *"Yakında"*, `14` gün ücretsiz deneme, `118.80 CHF/yıl` (`ohne MWST` / KDV muaf, manuel yenileme, otomatik abonelik yok) olarak işlendi.
+- [x] **Danışmanlık reddi:** Her video açıklamasında hukuk, vergi veya sigorta danışmanlığı verilmediği belirtildi.
 
 ---
 
