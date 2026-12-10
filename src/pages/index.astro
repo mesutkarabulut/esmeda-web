@@ -29,7 +29,7 @@ const siteBase = Astro.site ?? SITE_CONFIG.siteUrl;
           }
           var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || fallback];
           for (var i = 0; i < langs.length; i++) {
-            var code = String(langs[i]).toLowerCase().split('-')[0];
+            var code = String(langs[i]).toLowerCase().split(/[-_]/)[0];
             if (supported.indexOf(code) !== -1) {
               window.location.replace('/' + code + '/');
               return;
@@ -41,10 +41,11 @@ const siteBase = Astro.site ?? SITE_CONFIG.siteUrl;
     </script>
     <noscript>
       <meta http-equiv="refresh" content={`0;url=/${DEFAULT_LOCALE}/`} />
+      <style>#lang-picker{opacity:1!important}</style>
     </noscript>
   </head>
   <body style="margin:0;background:#080c16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;display:grid;min-height:100vh;place-items:center;padding:2rem;">
-    <main style="max-width:460px;width:100%;">
+    <main id="lang-picker" style="max-width:460px;width:100%;opacity:0;transition:opacity 0.15s ease;">
       <h1 style="font-size:1.5rem;font-weight:600;margin:0 0 0.75rem;">Esmeda — Document &amp; Finance OS</h1>
       <p style="color:#94a3b8;margin:0 0 1.25rem;line-height:1.5;">Select your preferred language:</p>
       <ul style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem;">
@@ -63,5 +64,11 @@ const siteBase = Astro.site ?? SITE_CONFIG.siteUrl;
         }
       </ul>
     </main>
+    <script is:inline>
+      setTimeout(function () {
+        var el = document.getElementById('lang-picker');
+        if (el) el.style.opacity = '1';
+      }, 450);
+    </script>
   </body>
 </html>
